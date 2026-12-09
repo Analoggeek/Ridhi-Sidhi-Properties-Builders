@@ -12,7 +12,7 @@ export default function StoriesPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-ink px-5 pb-20 pt-40 text-cream lg:px-8">
+      <section className="relative overflow-hidden bg-ink px-5 pb-14 pt-32 text-cream lg:px-8">
         <div className="pointer-events-none absolute inset-0 bg-blueprint" />
         <div className="relative mx-auto max-w-7xl">
           <Reveal>
@@ -36,7 +36,7 @@ export default function StoriesPage() {
       </section>
 
       {/* Feed */}
-      <section className="px-5 py-20 lg:px-8">
+      <section className="px-5 py-14 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Reels & Stories"

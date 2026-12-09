@@ -162,7 +162,7 @@ export default function Hero() {
                     <MagneticButton as={Link} href="/contact" className="btn-brass !px-6 !py-3.5 text-[13.5px] sm:!px-8 sm:!py-4 sm:text-[15px]">
                       Book Free Site Visit
                     </MagneticButton>
-                    <MagneticButton as={Link} href="/projects" className="btn border border-cream/35 bg-cream/10 px-6 py-3.5 text-[13.5px] font-semibold text-cream backdrop-blur-md hover:bg-cream/20 sm:px-8 sm:py-4 sm:text-[15px]">
+                    <MagneticButton as={Link} href="/projects" className="btn glass px-6 py-3.5 text-[13.5px] font-semibold text-cream hover:bg-white/20 sm:px-8 sm:py-4 sm:text-[15px]">
                       Explore Projects
                     </MagneticButton>
                   </div>

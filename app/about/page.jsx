@@ -42,7 +42,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero — minimal */}
-      <section className="relative overflow-hidden bg-ink px-5 pb-16 pt-36 text-cream lg:px-8">
+      <section className="relative overflow-hidden bg-ink px-5 pb-12 pt-32 text-cream lg:px-8">
         <div className="pointer-events-none absolute inset-0 bg-blueprint" />
         <div className="relative mx-auto max-w-7xl">
           <Reveal>
@@ -57,7 +57,7 @@ export default function AboutPage() {
       </section>
 
       {/* Founders */}
-      <section className="px-5 py-20 lg:px-8">
+      <section className="px-5 py-14 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brass">Founders</p>
@@ -109,7 +109,7 @@ export default function AboutPage() {
       </section>
 
       {/* Firm facts + journey — side by side */}
-      <section className="bg-[#efe6d2] px-5 py-20 lg:px-8">
+      <section className="bg-[#efe6d2] px-5 py-14 sm:py-20 lg:px-8">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
           {/* Facts */}
           <div>
@@ -162,7 +162,7 @@ export default function AboutPage() {
       </section>
 
       {/* Map + CTA */}
-      <section className="px-5 py-20 lg:px-8">
+      <section className="px-5 py-14 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-5xl">
           <Reveal>
             <div className="mb-10 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">

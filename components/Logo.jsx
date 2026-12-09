@@ -22,12 +22,12 @@ export function LogoMark({ size = 44, className = '' }) {
 export default function Logo({ light = false }) {
   return (
     <Link href="/" className="group inline-block">
-      <span className="inline-flex items-center justify-center rounded-2xl bg-white p-2.5 shadow-soft transition-transform duration-500 group-hover:-translate-y-0.5">
+      <span className="glass-light inline-flex items-center justify-center rounded-2xl p-2.5 transition-transform duration-500 group-hover:-translate-y-0.5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/brand/logo-full.png"
           alt="Ridhi Sidhi Properties & Builders — Building Your Better Tomorrow"
-          className="h-24 w-auto"
+          className="h-[72px] w-auto sm:h-24"
           draggable="false"
         />
       </span>

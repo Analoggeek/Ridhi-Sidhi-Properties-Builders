@@ -60,14 +60,14 @@ export default function MapSection({ dark = false }) {
         <iframe
           title="Ridhi Sidhi Properties & Builders location map"
           src={myMapSrc}
-          className="map-frame h-[380px] w-full md:h-[440px]"
+          className="map-frame h-[300px] w-full sm:h-[360px] md:h-[420px]"
           loading="lazy"
           allowFullScreen
           referrerPolicy="no-referrer-when-downgrade"
         />
         {/* Overlay card */}
-        <div className="absolute bottom-4 left-4 right-4 md:right-auto md:w-[340px]">
-          <div className="glass-panel p-4">
+        <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 md:right-auto md:w-[340px]">
+          <div className="glass-panel p-3.5 sm:p-4">
             <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-brass">Our Office</p>
             <p className="mt-1.5 text-[13.5px] font-semibold leading-snug text-ink">{OFFICE.address}</p>
 

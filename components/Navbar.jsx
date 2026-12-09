@@ -26,7 +26,7 @@ const bottomLinks = [
 function Wordmark({ dark }) {
   return (
     <Link href="/" className="flex items-center gap-2.5">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-[2.5px] shadow-soft">
+      <span className="glass-light flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[14px] p-[3px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/logo-emblem.png" alt="Ridhi Sidhi Properties & Builders" className="h-full w-full object-contain" draggable="false" />
       </span>
@@ -64,7 +64,7 @@ export default function Navbar() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          dark ? 'border-b border-ink/8 bg-cream/92 backdrop-blur-lg' : 'bg-gradient-to-b from-ink/35 to-transparent'
+          dark ? 'border-b border-white/55 bg-white/65 shadow-soft backdrop-blur-2xl' : 'bg-gradient-to-b from-ink/35 to-transparent'
         }`}
       >
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-5 lg:px-8">
@@ -98,26 +98,30 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile bottom navigation */}
+      {/* Mobile bottom navigation — liquid glass */}
       <nav className="fixed bottom-0 inset-x-0 z-50 lg:hidden">
-        <div className="mx-3 mb-3 flex items-center justify-between rounded-3xl border border-ink/10 bg-cream/95 px-2 py-2 shadow-lift backdrop-blur-xl">
+        <div className="glass-light mx-3 mb-3 flex items-center justify-between rounded-[26px] px-1.5 py-1.5">
           {bottomLinks.map(({ href, label, Icon }) => {
             const active = pathname === href;
             return (
               <Link
                 key={href}
                 href={href}
-                className="relative flex flex-1 flex-col items-center gap-1 rounded-2xl py-2"
+                className="relative flex flex-1 flex-col items-center gap-0.5 rounded-[18px] px-1 py-2.5"
               >
                 {active && (
                   <motion.span
                     layoutId="bottomNav"
-                    className="absolute inset-0 rounded-2xl bg-brass/14"
+                    className="absolute inset-0 rounded-[18px] border border-white/85"
+                    style={{
+                      background: 'linear-gradient(165deg, rgba(255,255,255,0.85), rgba(255,255,255,0.55) 55%, rgba(255,255,255,0.75))',
+                      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.95), 0 8px 20px rgba(20,17,13,0.10)',
+                    }}
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
                 <Icon size={19} className={`relative ${active ? 'text-brassDeep' : 'text-ink-3'}`} strokeWidth={active ? 2.4 : 1.9} />
-                <span className={`relative text-[9px] font-bold uppercase tracking-[0.12em] ${active ? 'text-brassDeep' : 'text-ink-3'}`}>
+                <span className={`relative text-[9px] font-bold uppercase tracking-[0.1em] ${active ? 'text-brassDeep' : 'text-ink-3'}`}>
                   {label}
                 </span>
               </Link>
