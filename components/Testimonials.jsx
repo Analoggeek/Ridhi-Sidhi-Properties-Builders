@@ -29,7 +29,7 @@ export default function Testimonials() {
   const [idx, setIdx] = useState(0);
 
   return (
-    <section className="relative overflow-hidden bg-[#efe6d2] px-5 py-28 lg:px-8">
+    <section className="relative overflow-hidden bg-[#efe6d2] px-5 py-16 sm:py-24 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           eyebrow="Client Reviews"
@@ -44,12 +44,12 @@ export default function Testimonials() {
               animate={{ opacity: 1, y: 0, rotateX: 0 }}
               exit={{ opacity: 0, y: -28, rotateX: -6 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="glass-panel p-9 sm:p-12"
+              className="glass-panel p-7 sm:p-12"
             >
               <svg width="42" height="42" viewBox="0 0 24 24" fill="none" className="text-brass">
                 <path d="M10 8v6a4 4 0 0 1-4 4H5a1 1 0 0 1 0-2h1a2 2 0 0 0 2-2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2zm10 0v6a4 4 0 0 1-4 4h-1a1 1 0 0 1 0-2h1a2 2 0 0 0 2-2h-3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2z" fill="currentColor"/>
               </svg>
-              <p className="mt-6 font-display text-[1.55rem] font-medium leading-[1.55] text-ink sm:text-[1.85rem]">
+              <p className="mt-5 font-display text-[1.35rem] font-medium leading-[1.55] text-ink sm:mt-6 sm:text-[1.85rem]">
                 "{ITEMS[idx].text}"
               </p>
               <div className="mt-9 flex items-center gap-4">

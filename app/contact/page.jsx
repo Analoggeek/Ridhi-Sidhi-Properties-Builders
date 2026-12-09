@@ -28,7 +28,7 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-ink px-5 pb-16 pt-40 text-cream lg:px-8">
+      <section className="relative overflow-hidden bg-ink px-5 pb-12 pt-32 text-cream lg:px-8">
         <div className="pointer-events-none absolute inset-0 bg-blueprint" />
         <div className="relative mx-auto max-w-7xl">
           <Reveal>
@@ -43,7 +43,7 @@ export default function ContactPage() {
       </section>
 
       {/* ============ Two big options: Mail / WhatsApp ============ */}
-      <section className="px-5 py-20 lg:px-8">
+      <section className="px-5 py-14 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-8 lg:grid-cols-2">
             {/* MAIL CARD */}
@@ -134,7 +134,7 @@ export default function ContactPage() {
       </section>
 
       {/* Contact info strip */}
-      <section className="bg-[#efe6d2] px-5 py-20 lg:px-8">
+      <section className="bg-[#efe6d2] px-5 py-14 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="Office Details"
@@ -180,7 +180,7 @@ export default function ContactPage() {
       </section>
 
       {/* Map with location */}
-      <section className="px-5 py-20 lg:px-8">
+      <section className="px-5 py-14 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="Location"

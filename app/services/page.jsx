@@ -90,7 +90,7 @@ export default function ServicesPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-ink px-5 pb-20 pt-40 text-cream lg:px-8">
+      <section className="relative overflow-hidden bg-ink px-5 pb-14 pt-32 text-cream lg:px-8">
         <div className="pointer-events-none absolute inset-0 bg-blueprint" />
         <div className="relative mx-auto max-w-7xl">
           <Reveal>
@@ -111,7 +111,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Services detail */}
-      <section className="px-5 py-24 lg:px-8">
+      <section className="px-5 py-16 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-7xl space-y-10">
           {SERVICES.map((s, i) => (
             <Reveal key={s.id} delay={0.05}>
@@ -185,7 +185,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Brands */}
-      <section className="bg-[#efe6d2] px-5 py-24 lg:px-8">
+      <section className="bg-[#efe6d2] px-5 py-16 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Material Partners"
@@ -219,7 +219,7 @@ export default function ServicesPage() {
       </section>
 
       {/* SEO content block */}
-      <section className="px-5 py-24 lg:px-8">
+      <section className="px-5 py-16 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <SectionHeading
             eyebrow="Why Ridhi Sidhi"

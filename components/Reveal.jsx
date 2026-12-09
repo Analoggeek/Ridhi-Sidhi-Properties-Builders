@@ -88,19 +88,19 @@ export function SectionHeading({ eyebrow, title, sub, center = true, light = fal
         </p>
       </Reveal>
       {typeof title === 'string' ? (
-        <h2 className={`mt-4 font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl ${light ? 'text-cream' : 'text-ink'}`}>
+        <h2 className={`mt-4 font-display text-[1.85rem] font-semibold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl ${light ? 'text-cream' : 'text-ink'}`}>
           <WordReveal text={title} />
         </h2>
       ) : (
         <Reveal delay={0.08}>
-          <h2 className={`mt-4 font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl ${light ? 'text-cream' : 'text-ink'}`}>
+          <h2 className={`mt-4 font-display text-[1.85rem] font-semibold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl ${light ? 'text-cream' : 'text-ink'}`}>
             {title}
           </h2>
         </Reveal>
       )}
       {sub && (
         <Reveal delay={0.16}>
-          <p className={`mt-5 text-[15.5px] leading-relaxed ${light ? 'text-cream/70' : 'text-ink/70'}`}>{sub}</p>
+          <p className={`mt-4 text-[14px] leading-relaxed sm:mt-5 sm:text-[15.5px] ${light ? 'text-cream/70' : 'text-ink/70'}`}>{sub}</p>
         </Reveal>
       )}
     </div>

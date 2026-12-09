@@ -20,7 +20,7 @@ export default async function ProjectsPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-ink px-5 pb-20 pt-40 text-cream lg:px-8">
+      <section className="relative overflow-hidden bg-ink px-5 pb-14 pt-32 text-cream lg:px-8">
         <div className="pointer-events-none absolute inset-0 bg-blueprint" />
         <div className="relative mx-auto max-w-7xl">
           <Reveal>
@@ -57,7 +57,7 @@ export default async function ProjectsPage() {
       </section>
 
       {/* Projects grid — live from the admin panel */}
-      <section className="px-5 py-24 lg:px-8">
+      <section className="px-5 py-16 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Portfolio"
@@ -84,7 +84,7 @@ export default async function ProjectsPage() {
       </section>
 
       {/* Live projects map */}
-      <section className="bg-[#efe6d2] px-5 py-24 lg:px-8">
+      <section className="bg-[#efe6d2] px-5 py-16 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="Live Projects Map"

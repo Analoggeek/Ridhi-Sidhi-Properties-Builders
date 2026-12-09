@@ -19,7 +19,7 @@ const PAGES = [
 export default function SitemapPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-ink px-5 pb-16 pt-40 text-cream lg:px-8">
+      <section className="relative overflow-hidden bg-ink px-5 pb-12 pt-32 text-cream lg:px-8">
         <div className="pointer-events-none absolute inset-0 bg-blueprint" />
         <div className="relative mx-auto max-w-7xl">
           <Reveal>
@@ -33,7 +33,7 @@ export default function SitemapPage() {
         </div>
       </section>
 
-      <section className="px-5 py-20 lg:px-8">
+      <section className="px-5 py-14 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <SectionHeading eyebrow="Quick Navigation" title="Where would you like to go?" />
           <div className="mt-12 space-y-4">
