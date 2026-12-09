@@ -1,0 +1,459 @@
+'use client';
+
+import { useMemo, useRef, Suspense, useEffect } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { OrbitControls, Sky, Float, Html } from '@react-three/drei';
+import * as THREE from 'three';
+
+/* ============================================================
+   Ridhi Sidhi — Stone Farmhouse 3D Scene
+   Stylized architectural model: farmhouse, pool, garden, parking
+   ============================================================ */
+
+function StoneHouse() {
+  const stone = { color: '#c9b291', roughness: 0.92, metalness: 0.02 };
+  const stoneDark = { color: '#a88e6d', roughness: 0.95 };
+  const roof = { color: '#3c3833', roughness: 0.7, metalness: 0.12 };
+  const glass = {
+    color: '#223642',
+    roughness: 0.12,
+    metalness: 0.55,
+    emissive: new THREE.Color('#ffb45e'),
+    emissiveIntensity: 0.55,
+  };
+
+  return (
+    <group position={[0, 0, -12]}>
+      {/* Main block */}
+      <mesh position={[0, 7, 0]} castShadow receiveShadow>
+        <boxGeometry args={[46, 14, 26]} />
+        <meshStandardMaterial {...stone} />
+      </mesh>
+      {/* Stone texture band */}
+      <mesh position={[0, 2.2, 13.1]} castShadow>
+        <boxGeometry args={[46, 4.4, 0.5]} />
+        <meshStandardMaterial {...stoneDark} />
+      </mesh>
+      {/* Main roof with overhang */}
+      <mesh position={[0, 15, 0]} castShadow>
+        <boxGeometry args={[50, 2.4, 30]} />
+        <meshStandardMaterial {...roof} />
+      </mesh>
+      <mesh position={[0, 16.8, 0]} castShadow>
+        <boxGeometry args={[30, 1.6, 18]} />
+        <meshStandardMaterial {...roof} />
+      </mesh>
+
+      {/* Side wing (L-shape) */}
+      <group position={[-32, 0, 12]}>
+        <mesh position={[0, 5, 0]} castShadow receiveShadow>
+          <boxGeometry args={[18, 10, 22]} />
+          <meshStandardMaterial {...stone} />
+        </mesh>
+        <mesh position={[0, 11, 0]} castShadow>
+          <boxGeometry args={[21, 1.8, 25]} />
+          <meshStandardMaterial {...roof} />
+        </mesh>
+        {/* wing windows */}
+        <mesh position={[9.2, 5.5, -4]} castShadow>
+          <boxGeometry args={[0.7, 5, 7]} />
+          <meshStandardMaterial {...glass} />
+        </mesh>
+      </group>
+
+      {/* Front porch slab */}
+      <mesh position={[2, 4.6, 17]} castShadow receiveShadow>
+        <boxGeometry args={[34, 1, 9]} />
+        <meshStandardMaterial color="#d8c6a4" roughness={0.85} />
+      </mesh>
+      {/* Porch columns */}
+      {[-12, -2, 8, 16].map((x) => (
+        <mesh key={x} position={[x, 2.3, 20.5]} castShadow>
+          <cylinderGeometry args={[0.9, 1.05, 4.6, 14]} />
+          <meshStandardMaterial color="#e2d2b2" roughness={0.8} />
+        </mesh>
+      ))}
+
+      {/* Windows — warm glow */}
+      {[-16, -7, 7, 16].map((x) => (
+        <mesh key={`w${x}`} position={[x, 8.4, 13.2]} castShadow>
+          <boxGeometry args={[6, 6.2, 0.6]} />
+          <meshStandardMaterial {...glass} />
+        </mesh>
+      ))}
+      {/* Door */}
+      <mesh position={[0, 5.6, 13.3]} castShadow>
+        <boxGeometry args={[5.4, 8.6, 0.7]} />
+        <meshStandardMaterial color="#4b3421" roughness={0.55} metalness={0.18} />
+      </mesh>
+      {/* Door light glow */}
+      <pointLight position={[0, 8, 18]} intensity={22} distance={26} color="#ffbe6e" />
+
+      {/* Chimney */}
+      <mesh position={[16, 18.5, -4]} castShadow>
+        <boxGeometry args={[3.4, 6, 3.4]} />
+        <meshStandardMaterial {...stoneDark} />
+      </mesh>
+    </group>
+  );
+}
+
+function PoolWater() {
+  const ref = useRef();
+  const uniforms = useMemo(() => ({ uTime: { value: 0 } }), []);
+
+  useFrame((_, delta) => {
+    if (ref.current) ref.current.uniforms.uTime.value += delta;
+  });
+
+  return (
+    <mesh rotation-x={-Math.PI / 2} position={[30, 0.42, 32]} ref={ref}>
+      <planeGeometry args={[34, 17, 64, 40]} />
+      <shaderMaterial
+        transparent
+        uniforms={uniforms}
+        vertexShader={`
+          uniform float uTime;
+          varying vec2 vUv;
+          varying float vWave;
+          void main() {
+            vUv = uv;
+            vec3 p = position;
+            float w = sin(p.x * 0.55 + uTime * 1.5) * 0.22
+                    + cos(p.y * 0.62 + uTime * 1.1) * 0.17
+                    + sin((p.x + p.y) * 0.32 + uTime * 0.75) * 0.12;
+            p.z += w;
+            vWave = w;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+          }
+        `}
+        fragmentShader={`
+          varying vec2 vUv;
+          varying float vWave;
+          uniform float uTime;
+          void main() {
+            vec3 deep = vec3(0.045, 0.22, 0.34);
+            vec3 shallow = vec3(0.24, 0.62, 0.72);
+            vec3 col = mix(deep, shallow, smoothstep(-0.32, 0.36, vWave));
+            float sparkle = pow(abs(sin(vUv.x * 42.0 + uTime * 1.2) * sin(vUv.y * 38.0 - uTime * 0.9)), 22.0);
+            col += sparkle * 0.85;
+            float edge = smoothstep(0.0, 0.12, vUv.x) * smoothstep(1.0, 0.88, vUv.x)
+                       * smoothstep(0.0, 0.12, vUv.y) * smoothstep(1.0, 0.88, vUv.y);
+            gl_FragColor = vec4(col, 0.93 * edge + 0.05);
+          }
+        `}
+      />
+    </mesh>
+  );
+}
+
+function Tree({ position, scale = 1, tone = '#3f6b43' }) {
+  return (
+    <group position={position} scale={scale}>
+      <mesh position={[0, 2.4, 0]} castShadow>
+        <cylinderGeometry args={[0.55, 0.85, 4.8, 10]} />
+        <meshStandardMaterial color="#5d452c" roughness={0.95} />
+      </mesh>
+      <mesh position={[0, 7.2, 0]} castShadow>
+        <icosahedronGeometry args={[3.6, 1]} />
+        <meshStandardMaterial color={tone} roughness={0.85} flatShading />
+      </mesh>
+      <mesh position={[1.3, 9.8, 0.6]} castShadow>
+        <icosahedronGeometry args={[2.4, 1]} />
+        <meshStandardMaterial color={tone} roughness={0.85} flatShading />
+      </mesh>
+    </group>
+  );
+}
+
+function Hedge({ position, args = [10, 2.2, 2.2], tone = '#33583a' }) {
+  return (
+    <mesh position={position} castShadow receiveShadow>
+      <boxGeometry args={args} />
+      <meshStandardMaterial color={tone} roughness={0.9} />
+    </mesh>
+  );
+}
+
+function Car({ position, rotation = 0, color = '#7e2f2a' }) {
+  return (
+    <group position={position} rotation={[0, rotation, 0]}>
+      <mesh position={[0, 1.25, 0]} castShadow>
+        <boxGeometry args={[5.6, 1.5, 2.6]} />
+        <meshStandardMaterial color={color} roughness={0.35} metalness={0.55} />
+      </mesh>
+      <mesh position={[-0.3, 2.35, 0]} castShadow>
+        <boxGeometry args={[2.9, 1.25, 2.25]} />
+        <meshStandardMaterial color="#20262c" roughness={0.18} metalness={0.6} />
+      </mesh>
+      {[
+        [-1.9, 0.62, 1.35],
+        [1.9, 0.62, 1.35],
+        [-1.9, 0.62, -1.35],
+        [1.9, 0.62, -1.35],
+      ].map((p, i) => (
+        <mesh key={i} position={p} rotation={[Math.PI / 2, 0, 0]} castShadow>
+          <cylinderGeometry args={[0.62, 0.62, 0.42, 14]} />
+          <meshStandardMaterial color="#15171a" roughness={0.85} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+function Birds() {
+  const g1 = useRef();
+  const g2 = useRef();
+  useFrame(({ clock }) => {
+    const t = clock.getElapsedTime();
+    if (g1.current) {
+      g1.current.position.set(Math.cos(t * 0.16) * 62, 36 + Math.sin(t * 0.7) * 2.2, Math.sin(t * 0.16) * 62 - 10);
+      g1.current.rotation.y = -t * 0.16;
+    }
+    if (g2.current) {
+      g2.current.position.set(Math.cos(t * 0.13 + 2.2) * 52, 31 + Math.sin(t * 0.6 + 1) * 2, Math.sin(t * 0.13 + 2.2) * 52 + 6);
+      g2.current.rotation.y = -t * 0.13;
+    }
+  });
+  const bird = (ref) => (
+    <group ref={ref}>
+      <mesh rotation={[0, 0, 0.5]} castShadow>
+        <coneGeometry args={[0.5, 2.4, 5]} />
+        <meshStandardMaterial color="#2b2b2b" roughness={0.9} />
+      </mesh>
+    </group>
+  );
+  return (
+    <>
+      {bird(g1)}
+      {bird(g2)}
+    </>
+  );
+}
+
+function Pin({ position, label, sub }) {
+  return (
+    <Float speed={1.6} rotationIntensity={0} floatIntensity={0.6} floatingRange={[-0.35, 0.35]}>
+      <Html position={position} center distanceFactor={82} zIndexRange={[20, 10]} style={{ pointerEvents: 'none' }}>
+        <div className="whitespace-nowrap rounded-full border border-white/70 bg-white/85 px-3.5 py-1.5 shadow-soft backdrop-blur-md">
+          <span className="text-[13px] font-bold text-ink">{label}</span>
+          {sub && <span className="ml-1.5 text-[10px] font-semibold uppercase tracking-wider text-brass">{sub}</span>}
+        </div>
+      </Html>
+    </Float>
+  );
+}
+
+function Scene() {
+  // Responsive camera: zoom out on phones/tablets so the model fits
+  const { camera, size } = useThree();
+  useEffect(() => {
+    const w = size.width;
+    if (w < 640) {
+      camera.position.set(105, 52, 132);
+      camera.fov = 46;
+    } else if (w < 1024) {
+      camera.position.set(88, 42, 112);
+      camera.fov = 42;
+    } else {
+      camera.position.set(72, 34, 96);
+      camera.fov = 38;
+    }
+    camera.updateProjectionMatrix();
+  }, [camera, size.width]);
+
+  return (
+    <>
+      {/* Sky + haze */}
+      <Sky
+        distance={480}
+        sunPosition={[70, 16, -46]}
+        inclination={0.52}
+        azimuth={0.24}
+        turbidity={7.5}
+        rayleigh={1.9}
+      />
+      <fog attach="fog" args={['#f2ddba', 170, 470]} />
+
+      {/* Golden-hour lighting */}
+      <ambientLight intensity={0.5} color="#cdd8ff" />
+      <hemisphereLight args={['#ffe2b0', '#5c6b48', 0.65]} />
+      <directionalLight
+        position={[70, 58, 26]}
+        intensity={2.35}
+        color="#ffdfae"
+        castShadow
+        shadow-mapSize-width={2048}
+        shadow-mapSize-height={2048}
+        shadow-camera-left={-130}
+        shadow-camera-right={130}
+        shadow-camera-top={130}
+        shadow-camera-bottom={-130}
+        shadow-camera-far={340}
+        shadow-bias={-0.0006}
+      />
+      <directionalLight position={[-50, 30, -40]} intensity={0.45} color="#a8c4ff" />
+
+      {/* Land */}
+      <mesh rotation-x={-Math.PI / 2} position={[0, 0, 0]} receiveShadow>
+        <planeGeometry args={[360, 360]} />
+        <meshStandardMaterial color="#69935b" roughness={1} />
+      </mesh>
+      {/* Lawn patch (inner plot) */}
+      <mesh rotation-x={-Math.PI / 2} position={[0, 0.06, 12]} receiveShadow>
+        <planeGeometry args={[150, 130]} />
+        <meshStandardMaterial color="#7ba464" roughness={1} />
+      </mesh>
+
+      <StoneHouse />
+
+      {/* Pool deck + water */}
+      <mesh rotation-x={-Math.PI / 2} position={[30, 0.16, 32]} receiveShadow>
+        <planeGeometry args={[46, 27]} />
+        <meshStandardMaterial color="#e7d8bb" roughness={0.85} />
+      </mesh>
+      <mesh rotation-x={-Math.PI / 2} position={[30, 0.3, 32]} receiveShadow>
+        <planeGeometry args={[35, 18]} />
+        <meshStandardMaterial color="#0e3346" roughness={0.35} metalness={0.2} />
+      </mesh>
+      <PoolWater />
+      {/* Poolside loungers */}
+      {[
+        [14, 0, 46],
+        [22, 0, 46],
+      ].map((p, i) => (
+        <group key={i} position={p}>
+          <mesh position={[0, 0.65, 0]} castShadow>
+            <boxGeometry args={[6, 0.5, 2.4]} />
+            <meshStandardMaterial color="#f2e8d4" roughness={0.8} />
+          </mesh>
+          <mesh position={[-2.2, 1.45, 0]} rotation={[0, 0, 0.62]} castShadow>
+            <boxGeometry args={[2.8, 0.45, 2.4]} />
+            <meshStandardMaterial color="#f2e8d4" roughness={0.8} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Garden path */}
+      {Array.from({ length: 8 }).map((_, i) => (
+        <mesh key={i} position={[2 + Math.sin(i * 0.7) * 2, 0.12, 26 + i * 5.6]} rotation-x={-Math.PI / 2} receiveShadow>
+          <planeGeometry args={[7.5, 4.2]} />
+          <meshStandardMaterial color="#cdb894" roughness={0.9} />
+        </mesh>
+      ))}
+
+      {/* Parking bay */}
+      <mesh rotation-x={-Math.PI / 2} position={[-46, 0.14, 38]} receiveShadow>
+        <planeGeometry args={[30, 34]} />
+        <meshStandardMaterial color="#a7a094" roughness={0.95} />
+      </mesh>
+      <Car position={[-52, 0, 32]} rotation={0.06} color="#24402F" />
+      <Car position={[-40, 0, 32]} rotation={-0.04} color="#7e2f2a" />
+
+      {/* Trees + hedges — peaceful greenery */}
+      <Tree position={[-20, 0, 34]} scale={1.15} tone="#3c6a41" />
+      <Tree position={[-34, 0, 12]} tone="#48784b" />
+      <Tree position={[56, 0, 8]} scale={1.3} tone="#3a6340" />
+      <Tree position={[62, 0, 46]} tone="#4b7d4e" />
+      <Tree position={[-64, 0, 2]} scale={1.1} tone="#3f6b43" />
+      <Tree position={[-58, 0, 58]} tone="#44724a" />
+      <Tree position={[46, 0, -26]} scale={1.2} tone="#39603e" />
+      <Tree position={[-12, 0, -32]} tone="#4a7a4d" />
+      <Tree position={[22, 0, 62]} scale={0.9} tone="#416c45" />
+
+      <Hedge position={[-6, 1.1, 42]} args={[22, 2.2, 2.2]} />
+      <Hedge position={[30, 1.1, 60]} args={[26, 2.2, 2.2]} tone="#2e5234" />
+      <Hedge position={[58, 1.1, 30]} args={[2.2, 2.2, 30]} tone="#33583a" />
+
+      {/* Flower dots */}
+      {[
+        [-14, 0.9, 44], [-8, 0.9, 45], [-2, 0.9, 44.4], [8, 0.9, 52], [14, 0.9, 52.6],
+        [42, 0.9, 58], [47, 0.9, 57.4], [52, 0.9, 58], [-30, 0.9, 44], [-36, 0.9, 45],
+      ].map((p, i) => (
+        <mesh key={i} position={p} castShadow>
+          <sphereGeometry args={[0.75, 8, 8]} />
+          <meshStandardMaterial color={i % 2 ? '#d9784f' : '#e0b13c'} roughness={0.7} />
+        </mesh>
+      ))}
+
+      {/* Boundary wall + gate */}
+      <mesh position={[0, 1.6, 74]} castShadow receiveShadow>
+        <boxGeometry args={[150, 3.2, 1.2]} />
+        <meshStandardMaterial color="#c2ab87" roughness={0.95} />
+      </mesh>
+      <mesh position={[0, 1.6, -46]} castShadow receiveShadow>
+        <boxGeometry args={[150, 3.2, 1.2]} />
+        <meshStandardMaterial color="#c2ab87" roughness={0.95} />
+      </mesh>
+      <mesh position={[-75, 1.6, 14]} castShadow receiveShadow>
+        <boxGeometry args={[1.2, 3.2, 122]} />
+        <meshStandardMaterial color="#c2ab87" roughness={0.95} />
+      </mesh>
+      <mesh position={[75, 1.6, 14]} castShadow receiveShadow>
+        <boxGeometry args={[1.2, 3.2, 122]} />
+        <meshStandardMaterial color="#c2ab87" roughness={0.95} />
+      </mesh>
+      {/* Gate pillars + arch */}
+      <mesh position={[-8, 4, 74]} castShadow>
+        <boxGeometry args={[3, 8, 3]} />
+        <meshStandardMaterial color="#8f6a34" roughness={0.75} />
+      </mesh>
+      <mesh position={[8, 4, 74]} castShadow>
+        <boxGeometry args={[3, 8, 3]} />
+        <meshStandardMaterial color="#8f6a34" roughness={0.75} />
+      </mesh>
+      <mesh position={[0, 8.8, 74]} castShadow>
+        <boxGeometry args={[19, 1.8, 2.6]} />
+        <meshStandardMaterial color="#8f6a34" roughness={0.75} />
+      </mesh>
+
+      {/* Driveway */}
+      <mesh rotation-x={-Math.PI / 2} position={[0, 0.13, 60]} receiveShadow>
+        <planeGeometry args={[16, 30]} />
+        <meshStandardMaterial color="#b3a58c" roughness={0.95} />
+      </mesh>
+
+      {/* Info pins */}
+      <Pin position={[30, 10, 32]} label="Swimming Pool" sub="40 x 125" />
+      <Pin position={[-46, 9, 38]} label="Covered Parking" />
+      <Pin position={[0, 24, -12]} label="Stone Farmhouse" sub="Coming Soon" />
+
+      <Birds />
+
+      {/* Camera controls */}
+      <OrbitControls
+        autoRotate
+        autoRotateSpeed={0.38}
+        enablePan={false}
+        enableZoom={false}
+        minPolarAngle={Math.PI * 0.24}
+        maxPolarAngle={Math.PI * 0.46}
+        target={[0, 8, 6]}
+        dampingFactor={0.06}
+        enableDamping
+        rotateSpeed={0.45}
+      />
+    </>
+  );
+}
+
+export default function Hero3D() {
+  return (
+    <div className="absolute inset-0">
+      <Canvas
+        shadows
+        dpr={[1, 1.75]}
+        gl={{ antialias: true, powerPreference: 'high-performance' }}
+        camera={{ position: [72, 34, 96], fov: 38, near: 1, far: 700 }}
+        onCreated={({ gl }) => {
+          gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMappingExposure = 1.06;
+        }}
+      >
+        <Suspense fallback={null}>
+          <Scene />
+        </Suspense>
+      </Canvas>
+    </div>
+  );
+}

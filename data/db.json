@@ -1,0 +1,104 @@
+{
+  "settings": {
+    "firmName": "Ridhi Sidhi Properties & Builders",
+    "email": "ridhisidhiproperties@gmail.com",
+    "whatsappPrimary": "7454077778",
+    "whatsappSecondary": "8239000098",
+    "phoneSudhir": "7454077778",
+    "phoneKuldeep": "8239000098",
+    "gstin": "08APRPG2966F1ZK",
+    "address": "C-12, Ridhi Sidhi 2nd, near Pari Chowk, Sri Ganganagar, Rajasthan 335001",
+    "lat": 29.9227,
+    "lng": 73.878,
+    "downloadBase": 1284,
+    "adminPassword": "admin@ridhi2026"
+  },
+  "stories": [
+    {
+      "id": "st-demo-1",
+      "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "title": "Site walkthrough — demo reel (admin se replace karein)",
+      "platform": "youtube",
+      "likes": 43,
+      "pinned": true,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "st-demo-2",
+      "url": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+      "title": "Farmhouse elevation teaser — demo",
+      "platform": "youtube",
+      "likes": 18,
+      "pinned": false,
+      "createdAt": "2026-12-03T10:00:00.000Z"
+    },
+    {
+      "id": "st-demo-3",
+      "url": "https://www.instagram.com/reel/C8MDEMO1234/",
+      "title": "Instagram reel — demo (apna link admin se paste karein)",
+      "platform": "instagram",
+      "likes": 7,
+      "pinned": false,
+      "createdAt": "2026-12-05T10:00:00.000Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "pj-stone-farmhouse",
+      "title": "Stone Farmhouse",
+      "status": "Coming Soon",
+      "size": "40 x 125 sq. yard",
+      "location": "Sri Ganganagar, Rajasthan",
+      "description": "Private stone-elevation farmhouse with swimming pool, landscaped garden, covered parking and 24x7 security. Peaceful green surroundings — booking interest open.",
+      "features": [
+        "Swimming Pool",
+        "Landscaped Garden",
+        "Covered Parking",
+        "Stone Elevation",
+        "40 x 125 Plot"
+      ],
+      "lat": 29.9227,
+      "lng": 73.878,
+      "featured": true,
+      "tone": "forest"
+    },
+    {
+      "id": "pj-ridhi-enclave",
+      "title": "Ridhi Sidhi Enclave — Phase 2",
+      "status": "Plots Available",
+      "size": "100 - 200 sq. yard",
+      "location": "Near Pari Chowk, Sri Ganganagar",
+      "description": "JDA-approved residential plots with wide roads, underground electrification and park-facing options. Loan assistance available on spot.",
+      "features": [
+        "JDA Approved",
+        "Wide Roads",
+        "Park Facing",
+        "Loan Assistance"
+      ],
+      "lat": 29.9251,
+      "lng": 73.8812,
+      "featured": false,
+      "tone": "sand"
+    },
+    {
+      "id": "pj-commercial-hub",
+      "title": "Commercial Hub, Pari Chowk",
+      "status": "Under Construction",
+      "size": "Shops 250 - 1200 sq. ft",
+      "location": "Pari Chowk, Sri Ganganagar",
+      "description": "High-footfall commercial shops on main road frontage. Structure work in progress — possession targeted soon.",
+      "features": [
+        "Main Road",
+        "High Footfall",
+        "Modern Elevation"
+      ],
+      "lat": 29.9198,
+      "lng": 73.8757,
+      "featured": false,
+      "tone": "clay"
+    }
+  ],
+  "downloads": {
+    "count": 1284
+  }
+}
