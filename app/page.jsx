@@ -213,7 +213,25 @@ export default async function HomePage() {
             title="A simple, transparent process"
             sub="Four clear steps — no surprises between first call and final handover."
           />
-          <div className="relative mt-16 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          {/* mobile: compact rows */}
+          <div className="mt-12 space-y-7 sm:hidden">
+            {steps.map((s, i) => (
+              <Reveal key={s.n} delay={i * 0.08}>
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-brass/35 bg-white shadow-soft">
+                    <span className="font-display text-[15px] font-semibold text-brassDeep">{s.n}</span>
+                  </div>
+                  <div>
+                    <h3 className="font-display text-[18px] font-semibold tracking-tight text-ink">{s.title}</h3>
+                    <p className="mt-1 text-[13.5px] leading-relaxed text-ink-3">{s.desc}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* sm+: card grid */}
+          <div className="relative mt-16 hidden gap-10 sm:grid sm:grid-cols-2 lg:grid-cols-4">
             <div className="absolute left-[12%] right-[12%] top-[46px] hidden h-[2px] bg-gradient-to-r from-brass/20 via-brass/45 to-brass/20 lg:block" />
             {steps.map((s) => (
               <Reveal key={s.n}>

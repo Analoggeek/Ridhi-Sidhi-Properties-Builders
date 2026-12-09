@@ -1,360 +1,297 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
-function parseUrl(url = '') {
-  try {
-    const u = new URL(url);
-    const host = u.hostname.replace('www.', '');
-    let id = null;
-    let platform = host.includes('youtu') ? 'youtube' : host.includes('instagram') ? 'instagram' : 'other';
+/* ============================================================
+   Reel-style story feed
+   - vertical scroll-snap: scroll = next story comes up and plays
+   - YouTube videos autoplay (muted) when they snap into view
+   - every story has: Like button + Chat button (opens WhatsApp)
+   ============================================================ */
 
-    if (host.includes('youtu.be')) id = u.pathname.slice(1).split('/')[0];
-    else if (u.pathname.includes('/shorts/')) id = u.pathname.split('/shorts/')[1].split('/')[0].split('?')[0];
-    else if (u.pathname.includes('/embed/')) id = u.pathname.split('/embed/')[1].split('/')[0].split('?')[0];
-    else if (u.pathname.includes('/reel/')) id = u.pathname.split('/reel/')[1].split('/')[0];
-    else if (u.pathname.includes('/p/')) id = u.pathname.split('/p/')[1].split('/')[0];
-    else if (u.searchParams.get('v')) id = u.searchParams.get('v');
+const WA_DEFAULT = '7454077778';
 
-    return { platform, id };
-  } catch {
-    return { platform: 'other', id: null };
-  }
-}
-
-function thumbFor(story) {
-  const { platform, id } = parseUrl(story.url);
-  if (platform === 'youtube' && id) return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
-  return null;
-}
-
-function embedSrc(story) {
-  const { platform, id } = parseUrl(story.url);
-  if (platform === 'youtube' && id) {
-    return `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&autoplay=1&playsinline=1`;
-  }
-  if (platform === 'instagram' && id) {
-    return `https://www.instagram.com/reel/${id}/embed/?autoplay=1`;
-  }
-  return null;
-}
-
-const likedKey = (id) => `rsp_liked_${id}`;
-
-function PlatformBadge({ platform }) {
-  const isYt = platform === 'youtube';
+function HeartIcon({ filled }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.16em] text-white ${isYt ? 'bg-[#ff2d2d]/90' : 'bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045]/90'}`}>
-      {isYt ? (
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-      ) : (
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
-      )}
-      {isYt ? 'YouTube' : 'Instagram'}
-    </span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 22l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" />
+    </svg>
   );
 }
 
-function StoryCard({ story, index, onOpen, onLike, liked, likes, onShare, shared }) {
-  const thumb = thumbFor(story);
+function ChatIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  );
+}
+
+function Player({ story, active }) {
+  const isYT = story.platform === 'youtube' && story.videoId;
+  const isIG = story.platform === 'instagram' && story.videoId;
+
+  if (isYT) {
+    return (
+      <div className={`relative w-full overflow-hidden bg-black ${isIG ? '' : 'aspect-video'}`}>
+        {active ? (
+          <iframe
+            key={story.id}
+            src={`https://www.youtube-nocookie.com/embed/${story.videoId}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`}
+            title={story.title}
+            className="absolute inset-0 h-full w-full"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowFullScreen
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-white/40 bg-white/15 text-white backdrop-blur">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z" /></svg>
+            </span>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (isIG) {
+    return (
+      <div className="relative mx-auto w-full max-w-[420px] overflow-hidden bg-black" style={{ aspectRatio: '4 / 5' }}>
+        {active ? (
+          <iframe
+            key={story.id}
+            src={`https://www.instagram.com/reel/${story.videoId}/embed/`}
+            title={story.title}
+            className="absolute inset-0 h-full w-full border-0"
+            scrolling="no"
+            allowFullScreen
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-white/40 bg-white/15 text-white backdrop-blur">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z" /></svg>
+            </span>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40, rotateX: 10 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, delay: (index % 4) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="group"
-    >
-      <div className="reel-card border border-ink/10 shadow-soft transition-shadow duration-500 group-hover:shadow-lift">
-        {/* Media */}
-        <button onClick={() => onOpen(story)} className="absolute inset-0 z-0 block h-full w-full" aria-label={`Play ${story.title}`}>
-          {thumb ? (
-            <img src={thumb} alt={story.title} className="h-full w-full object-cover" loading="lazy" />
-          ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#2b2030] via-[#3a2430] to-[#1d1620]">
-              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="rgba(247,242,232,0.5)" strokeWidth="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="rgba(247,242,232,0.5)"/></svg>
-              <p className="mt-3 px-6 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/60">Instagram Reel</p>
-            </div>
-          )}
-        </button>
+    <div className="relative w-full bg-ink aspect-video">
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-cream">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-white/40 bg-white/15 backdrop-blur">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z" /></svg>
+        </span>
+        <a href={story.url} target="_blank" rel="noopener noreferrer" className="text-[12px] font-bold uppercase tracking-[0.24em] text-brassLight underline underline-offset-4">
+          Open video
+        </a>
+      </div>
+    </div>
+  );
+}
 
-        {/* Gradient + play button */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
-        <button
-          onClick={() => onOpen(story)}
-          className="absolute inset-0 z-10 flex items-center justify-center"
-          aria-label="Play"
-        >
-          <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/40 bg-white/20 text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:opacity-100">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13l11-6.5-11-6.5z" /></svg>
-          </span>
-        </button>
+function StoryCard({ story, active, liked, delta = 0, onLike, whatsapp }) {
+  const waText = encodeURIComponent(
+    `Hello! I have a question about this story: "${story.title}"\n${story.url}`
+  );
 
-        {/* Top badge */}
-        <div className="pointer-events-none absolute left-3 top-3 z-20">
-          <PlatformBadge platform={story.platform || parseUrl(story.url).platform} />
-        </div>
+  return (
+    <div className="mx-auto w-full max-w-3xl">
+      <div className="overflow-hidden rounded-[26px] border border-ink/10 bg-white shadow-soft">
+        <Player story={story} active={active} />
 
-        {/* Bottom info */}
-        <div className="absolute inset-x-0 bottom-0 z-20 p-4">
-          <p className="line-clamp-2 pr-12 text-[13px] font-semibold leading-snug text-white drop-shadow">{story.title}</p>
-          <div className="mt-2.5 flex items-center gap-2.5">
-            {/* LIKE */}
-            <button
-              onClick={(e) => { e.stopPropagation(); onLike(story.id); }}
-              className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 backdrop-blur-md transition-all ${
-                liked ? 'border-[#ff4d6d] bg-[#ff4d6d]/25 text-white' : 'border-white/25 bg-white/10 text-white hover:border-white/50'
+        <div className="p-5 sm:p-6">
+          <div className="flex items-center gap-2">
+            <span
+              className={`rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-white ${
+                story.platform === 'youtube' ? 'bg-[#ff2d2d]' : story.platform === 'instagram' ? 'bg-[#c13584]' : 'bg-ink-3'
               }`}
-              aria-label="Like"
             >
-              <svg className={liked ? 'heart-pop' : ''} width="15" height="15" viewBox="0 0 24 24" fill={liked ? '#ff4d6d' : 'none'} stroke="currentColor" strokeWidth="2">
-                <path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.6 4.5 6.3 4.5c2.2 0 3.8 1.2 4.7 2.7.9-1.5 2.5-2.7 4.7-2.7 3.7 0 5.7 3.9 4.3 7.2C19.5 16.4 12 21 12 21z"/>
-              </svg>
-              <span className="text-[11.5px] font-bold tabular-nums">{likes}</span>
+              {story.platform || 'video'}
+            </span>
+            {story.category && (
+              <span className="rounded-full bg-brass/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-brassDeep">
+                {story.category}
+              </span>
+            )}
+          </div>
+
+          <h3 className="mt-3 font-display text-[19px] font-semibold leading-snug text-ink sm:text-[22px]">
+            {story.title}
+          </h3>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <button
+              onClick={() => onLike(story)}
+              aria-label="Like this story"
+              className={`flex items-center gap-2 rounded-full border px-4.5 py-2.5 text-[12.5px] font-bold transition-all active:scale-95 ${
+                liked
+                  ? 'border-clay/40 bg-clay/12 text-clay'
+                  : 'border-ink/12 bg-white text-ink-2 hover:border-clay/45 hover:text-clay'
+              }`}
+              style={{ paddingLeft: 18, paddingRight: 18 }}
+            >
+              <HeartIcon filled={liked} />
+              <span className="tabular-nums">{Math.max(0, (story.likes || 0) + delta)}</span>
             </button>
 
-            {/* SHARE */}
-            <button
-              onClick={(e) => { e.stopPropagation(); onShare(story); }}
-              className="flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-white backdrop-blur-md transition-all hover:border-white/50"
-              aria-label="Share"
+            <a
+              href={`https://wa.me/91${whatsapp}?text=${waText}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat about this story on WhatsApp"
+              className="flex items-center gap-2 rounded-full border border-[#25D366]/45 bg-[#25D366]/12 px-4.5 py-2.5 text-[12.5px] font-bold text-[#128C4B] transition-all hover:bg-[#25D366]/20 active:scale-95"
+              style={{ paddingLeft: 18, paddingRight: 18 }}
             >
-              {shared ? (
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8ce99a" strokeWidth="2.6" strokeLinecap="round"><path d="m5 13 4 4L19 7"/></svg>
-              ) : (
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                  <circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.3M8.3 13.3l7.4 4.3"/>
-                </svg>
-              )}
-              <span className="text-[11.5px] font-bold">{shared ? 'Copied!' : 'Share'}</span>
-            </button>
+              <ChatIcon />
+              Chat
+            </a>
+
+            <a
+              href={story.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-full border border-ink/12 px-4.5 py-2.5 text-[12.5px] font-bold text-ink-2 transition-colors hover:border-brass hover:text-brassDeep"
+              style={{ paddingLeft: 18, paddingRight: 18 }}
+            >
+              Open Original
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+            </a>
           </div>
         </div>
       </div>
-
-      <p className="mt-3 line-clamp-1 px-1 text-[12px] font-medium text-ink/55">{story.title}</p>
-    </motion.div>
+    </div>
   );
 }
 
 export default function StoriesFeed() {
-  const [stories, setStories] = useState(null);
-  const [openStory, setOpenStory] = useState(null);
-  const [likedMap, setLikedMap] = useState({});
+  const [stories, setStories] = useState([]);
+  const [loaded, setLoaded] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [whatsapp, setWhatsapp] = useState(WA_DEFAULT);
   const [likes, setLikes] = useState({});
-  const [sharedId, setSharedId] = useState(null);
-  const [filter, setFilter] = useState('all');
+  const [deltas, setDeltas] = useState({});
+  const containerRef = useRef(null);
+  const itemRefs = useRef([]);
 
-  useEffect(() => {
+  const load = useCallback(() => {
     fetch('/api/stories')
       .then((r) => r.json())
       .then((d) => {
-        const list = d.stories || [];
+        const list = (d.stories || []);
+        list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
         setStories(list);
-        const lm = {};
-        const likesInit = {};
-        list.forEach((s) => {
-          try {
-            lm[s.id] = localStorage.getItem(likedKey(s.id)) === '1';
-          } catch {
-            lm[s.id] = false;
-          }
-          likesInit[s.id] = s.likes || 0;
-        });
-        setLikedMap(lm);
-        setLikes(likesInit);
+        setLoaded(true);
       })
-      .catch(() => setStories([]));
+      .catch(() => setLoaded(true));
   }, []);
 
-  const onLike = useCallback((id) => {
-    const nowLiked = !likedMap[id];
-    setLikedMap((m) => ({ ...m, [id]: nowLiked }));
-    setLikes((l) => ({ ...l, [id]: Math.max(0, (l[id] || 0) + (nowLiked ? 1 : -1)) }));
+  useEffect(() => {
+    load();
+    fetch('/api/settings')
+      .then((r) => r.json())
+      .then((d) => d?.settings?.whatsappPrimary && setWhatsapp(d.settings.whatsappPrimary))
+      .catch(() => {});
+  }, [load]);
+
+  /* restore like state from this device */
+  useEffect(() => {
     try {
-      if (nowLiked) localStorage.setItem(likedKey(id), '1');
-      else localStorage.removeItem(likedKey(id));
-    } catch {}
+      const map = {};
+      stories.forEach((s) => {
+        if (localStorage.getItem(`rsp_liked_${s.id}`)) map[s.id] = true;
+      });
+      setLikes(map);
+    } catch {
+      /* private mode */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stories.length]);
+
+  /* track which story is snapped into view -> that one plays */
+  useEffect(() => {
+    if (!stories.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting && e.intersectionRatio > 0.55) {
+            const idx = Number(e.target.getAttribute('data-idx'));
+            if (!Number.isNaN(idx)) setActiveIdx(idx);
+          }
+        });
+      },
+      { root: containerRef.current, threshold: [0.55] }
+    );
+    itemRefs.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, [stories.length]);
+
+  const onLike = async (story) => {
+    const already = !!likes[story.id];
+    // one like per device; tapping again removes it
+    setLikes((m) => ({ ...m, [story.id]: !already }));
+    setDeltas((m) => ({ ...m, [story.id]: (m[story.id] || 0) + (already ? -1 : 1) }));
+    try {
+      if (already) localStorage.removeItem(`rsp_liked_${story.id}`);
+      else localStorage.setItem(`rsp_liked_${story.id}`, '1');
+    } catch {
+      /* private mode */
+    }
     fetch('/api/stories', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'like', id, delta: nowLiked ? 1 : -1 }),
+      body: JSON.stringify({ action: 'like', id: story.id, delta: already ? -1 : 1 }),
     }).catch(() => {});
-  }, [likedMap]);
+  };
 
-  const onShare = useCallback((story) => {
-    const url = typeof window !== 'undefined' ? `${window.location.origin}/stories?s=${story.id}` : '';
-    if (navigator.share) {
-      navigator.share({ title: story.title, url }).catch(() => {});
-    } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(story.url).then(() => {
-        setSharedId(story.id);
-        setTimeout(() => setSharedId(null), 1800);
-      }).catch(() => {});
-    }
-  }, []);
-
-  // ESC to close modal
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && setOpenStory(null);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  const visible = (stories || []).filter((s) => {
-    if (filter === 'all') return true;
-    return (s.platform || parseUrl(s.url).platform) === filter;
-  });
+  if (loaded && stories.length === 0) {
+    return (
+      <div className="card-3d mx-auto max-w-lg p-12 text-center">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brass/15 text-brass">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9 5 3-5 3V9z" /></svg>
+        </div>
+        <h3 className="mt-5 font-display text-xl font-semibold">No stories yet</h3>
+        <p className="mt-2 text-[13.5px] leading-relaxed text-ink/62">
+          Fresh site reels and construction updates are on the way — check back soon.
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <>
-      {/* Filters */}
-      <div className="mb-9 flex flex-wrap items-center justify-center gap-2.5">
-        {[
-          { id: 'all', label: 'Sabhi' },
-          { id: 'youtube', label: 'YouTube' },
-          { id: 'instagram', label: 'Instagram' },
-        ].map((f) => (
-          <button
-            key={f.id}
-            onClick={() => setFilter(f.id)}
-            className={`rounded-full px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.16em] transition-all ${
-              filter === f.id
-                ? 'bg-ink text-cream shadow-soft'
-                : 'border border-ink/12 bg-white/50 text-ink/65 hover:border-brass/50 hover:text-ink'
-            }`}
+    <div>
+      {/* reel feed — scroll for the next story */}
+      <div
+        ref={containerRef}
+        className="snap-y snap-mandatory overflow-y-auto rounded-[28px] bg-cream-2 pb-2"
+        style={{ height: 'min(78svh, 760px)', scrollPaddingTop: 8 }}
+      >
+        {stories.map((s, i) => (
+          <div
+            key={s.id}
+            data-idx={i}
+            ref={(el) => (itemRefs.current[i] = el)}
+            className="flex h-full snap-start items-center justify-center px-2 py-3 sm:px-4"
           >
-            {f.label}
-          </button>
+            <StoryCard
+              story={s}
+              active={i === activeIdx}
+              liked={!!likes[s.id]}
+              delta={deltas[s.id] || 0}
+              onLike={onLike}
+              whatsapp={whatsapp}
+            />
+          </div>
         ))}
       </div>
 
-      {/* Loading */}
-      {stories === null && (
-        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="reel-card animate-pulse border border-ink/8 bg-ink/[0.06]" />
-          ))}
-        </div>
-      )}
-
-      {/* Empty */}
-      {stories !== null && visible.length === 0 && (
-        <div className="card-3d mx-auto max-w-lg p-12 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brass/15 text-brass">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9z"/></svg>
-          </div>
-          <h3 className="mt-5 font-display text-xl font-semibold">No stories yet</h3>
-          <p className="mt-2 text-[13.5px] leading-relaxed text-ink/62">
-            Fresh site reels and construction updates are on the way — check back soon.
-          </p>
-        </div>
-      )}
-
-      {/* Grid */}
-      {visible.length > 0 && (
-        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
-          {visible.map((s, i) => (
-            <StoryCard
-              key={s.id}
-              story={s}
-              index={i}
-              onOpen={setOpenStory}
-              onLike={onLike}
-              liked={!!likedMap[s.id]}
-              likes={likes[s.id] ?? s.likes ?? 0}
-              onShare={onShare}
-              shared={sharedId === s.id}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* Player modal */}
-      <AnimatePresence>
-        {openStory && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/85 p-4 backdrop-blur-md"
-            onClick={() => setOpenStory(null)}
-          >
-            <motion.div
-              initial={{ scale: 0.88, y: 34, opacity: 0 }}
-              animate={{ scale: 1, y: 0, opacity: 1 }}
-              exit={{ scale: 0.92, y: 24, opacity: 0 }}
-              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-3xl overflow-hidden rounded-3xl border border-white/12 bg-ink2 shadow-lift"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Header */}
-              <div className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-4">
-                <div className="flex items-center gap-3">
-                  <PlatformBadge platform={openStory.platform || parseUrl(openStory.url).platform} />
-                  <p className="line-clamp-1 text-[13.5px] font-semibold text-cream">{openStory.title}</p>
-                </div>
-                <button
-                  onClick={() => setOpenStory(null)}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-cream/80 transition-colors hover:border-white/40 hover:text-cream"
-                  aria-label="Close"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-                </button>
-              </div>
-
-              {/* Player */}
-              <div className="relative bg-black" style={{ aspectRatio: '16 / 9' }}>
-                {embedSrc(openStory) ? (
-                  <iframe
-                    key={openStory.id}
-                    src={embedSrc(openStory)}
-                    title={openStory.title}
-                    className="absolute inset-0 h-full w-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    referrerPolicy="strict-origin-when-cross-origin"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8 text-center">
-                    <p className="text-[14px] text-cream/70">This link does not support embedded playback.</p>
-                    <a href={openStory.url} target="_blank" rel="noopener noreferrer" className="btn-brass">
-                      Original Link Par Dekhein
-                    </a>
-                  </div>
-                )}
-              </div>
-
-              {/* Footer actions */}
-              <div className="flex items-center justify-between gap-4 px-6 py-4">
-                <button
-                  onClick={() => onLike(openStory.id)}
-                  className={`flex items-center gap-2 rounded-full border px-5 py-2.5 text-[12.5px] font-bold transition-all ${
-                    likedMap[openStory.id]
-                      ? 'border-[#ff4d6d] bg-[#ff4d6d]/20 text-white'
-                      : 'border-white/15 text-cream/80 hover:border-white/40'
-                  }`}
-                >
-                  <svg className={likedMap[openStory.id] ? 'heart-pop' : ''} width="17" height="17" viewBox="0 0 24 24" fill={likedMap[openStory.id] ? '#ff4d6d' : 'none'} stroke="currentColor" strokeWidth="2">
-                    <path d="M12 21s-7.5-4.6-10-9.3C.6 8.4 2.6 4.5 6.3 4.5c2.2 0 3.8 1.2 4.7 2.7.9-1.5 2.5-2.7 4.7-2.7 3.7 0 5.7 3.9 4.3 7.2C19.5 16.4 12 21 12 21z"/>
-                  </svg>
-                  {likedMap[openStory.id] ? 'Liked' : 'Like'} · <span className="tabular-nums">{likes[openStory.id] ?? 0}</span>
-                </button>
-                <a
-                  href={openStory.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn border border-white/15 px-5 py-2.5 text-[12px] font-bold text-cream/80 hover:border-white/40"
-                >
-                  Open original ↗
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+      {/* scroll hint */}
+      <div className="mt-4 flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[0.3em] text-ink-3">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+        Scroll for the next story
+      </div>
+    </div>
   );
 }

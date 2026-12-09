@@ -120,7 +120,7 @@ export default function Hero() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-cream/70 via-cream/20 to-transparent" />
 
         {/* Phase HUD */}
-        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-24 pt-28 lg:justify-center lg:pb-24 lg:pt-24">
+        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-36 pt-28 sm:pb-28 lg:justify-center lg:pb-24 lg:pt-24">
           <div className="max-w-2xl">
             <AnimatePresence mode="wait">
               <motion.div
@@ -159,10 +159,10 @@ export default function Hero() {
 
                 {(PHASES[phase].intro || PHASES[phase].cta) && (
                   <div className="mt-8 flex flex-wrap items-center gap-4">
-                    <MagneticButton as={Link} href="/contact" className="btn-brass !px-8 !py-4 text-[15px]">
+                    <MagneticButton as={Link} href="/contact" className="btn-brass !px-6 !py-3.5 text-[13.5px] sm:!px-8 sm:!py-4 sm:text-[15px]">
                       Book Free Site Visit
                     </MagneticButton>
-                    <MagneticButton as={Link} href="/projects" className="btn border border-cream/35 bg-cream/10 px-8 py-4 text-[15px] font-semibold text-cream backdrop-blur-md hover:bg-cream/20">
+                    <MagneticButton as={Link} href="/projects" className="btn border border-cream/35 bg-cream/10 px-6 py-3.5 text-[13.5px] font-semibold text-cream backdrop-blur-md hover:bg-cream/20 sm:px-8 sm:py-4 sm:text-[15px]">
                       Explore Projects
                     </MagneticButton>
                   </div>
@@ -218,7 +218,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2">
+        <div className="absolute bottom-10 left-1/2 z-10 hidden -translate-x-1/2 lg:block">
           <div className="flex flex-col items-center gap-2">
             <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-cream/75">Scroll</span>
             <div className="h-11 w-[26px] rounded-full border-2 border-cream/35 p-1">

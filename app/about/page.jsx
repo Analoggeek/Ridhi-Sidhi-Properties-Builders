@@ -53,11 +53,6 @@ export default function AboutPage() {
               Sri Ganganagar’s own name — <span className="text-brass">since 2014</span>.
             </h1>
           </Reveal>
-          <Reveal delay={0.14}>
-            <p className="mt-5 max-w-xl text-[15.5px] leading-[1.8] text-cream/70">
-              Two partners, one goal — building homes on trust. Plots, loans, construction — all from one place.
-            </p>
-          </Reveal>
         </div>
       </section>
 
@@ -176,7 +171,6 @@ export default function AboutPage() {
                 <h2 className="mt-3 font-display text-[1.9rem] font-semibold leading-tight">
                   Office: Near Pari Chowk
                 </h2>
-                <p className="mt-2 text-[14px] text-ink/65">Give us a call before visiting — our team will be ready.</p>
               </div>
               <Link href="/contact" className="btn-primary shrink-0">Contact Us</Link>
             </div>

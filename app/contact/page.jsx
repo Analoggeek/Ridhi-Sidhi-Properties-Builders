@@ -39,12 +39,6 @@ export default function ContactPage() {
               One click. <span className="text-brass">The conversation starts.</span>
             </h1>
           </Reveal>
-          <Reveal delay={0.14}>
-            <p className="mt-6 max-w-xl text-[16px] leading-[1.85] text-cream/72">
-              Two ways to reach us — choose what suits you. Email us or send a WhatsApp message.
-              Our team replies at the earliest.
-            </p>
-          </Reveal>
         </div>
       </section>
 
@@ -67,18 +61,14 @@ export default function ContactPage() {
                   </svg>
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-cream/40 bg-cream/15 text-cream backdrop-blur-md transition-transform duration-500 group-hover:scale-110">
-                      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7 10-7"/></svg>
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 3.4-8 5.3-8-5.3V6l8 5.3L20 6v1.4z"/><path d="M12 12.7 20 7.4V18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7.4l8 5.3z" opacity="0.55"/></svg>
                     </span>
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/35 to-transparent" />
                 </div>
                 <div className="p-9">
                   <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-brass">Option 1</p>
-                  <h2 className="mt-3 font-display text-[1.9rem] font-semibold leading-tight">Mail Karein</h2>
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-ink/68">
-                    One click opens your mail app — our email id is already filled in.
-                    Describe your requirement in detail and we will reply.
-                  </p>
+                  <h2 className="mt-3 font-display text-[1.9rem] font-semibold leading-tight">Email Us</h2>
                   <div className="mt-6 flex items-center gap-3 rounded-2xl border border-ink/10 bg-white/60 px-5 py-4">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-brass"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7 10-7"/></svg>
                     <span className="break-all text-[13.5px] font-semibold text-ink">{EMAIL}</span>
@@ -116,10 +106,6 @@ export default function ContactPage() {
                 <div className="p-9">
                   <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-[#128C4B]">Option 2</p>
                   <h2 className="mt-3 font-display text-[1.9rem] font-semibold leading-tight">WhatsApp Chat</h2>
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-ink/68">
-                    One click opens a WhatsApp chat with our builder directly.
-                    Quick answers, no waiting.
-                  </p>
                   <div className="mt-6 space-y-2.5">
                     <div className="flex items-center gap-3 rounded-2xl border border-ink/10 bg-white/60 px-5 py-3.5">
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest text-[11px] font-bold text-cream">SG</span>
@@ -153,13 +139,12 @@ export default function ContactPage() {
           <SectionHeading
             eyebrow="Office Details"
             title="You can reach us here"
-            sub="Office timing: Mon – Sat, 9:30 AM to 7:30 PM. Please call before you visit."
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 label: 'Office Address',
-                value: ['C-12, Ridhi Sidhi 2nd,', 'near Pari Chowk,', 'Sri Ganganagar,', 'Rajasthan 335001'],
+                value: ['C-12, Ridhi Sidhi 2nd,', 'near Pari Chowk,', 'Sri Ganganagar,', 'Rajasthan 335001', 'Mon – Sat · 9:30 AM – 7:30 PM'],
                 icon: <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>,
               },
               {
@@ -200,7 +185,6 @@ export default function ContactPage() {
           <SectionHeading
             eyebrow="Location"
             title="Where you are, where we are"
-            sub="Click “Find My Location” — your location appears on the map along with the distance to our office."
           />
           <Reveal delay={0.12}>
             <div className="mt-12">

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { House, Building2, Newspaper, Info, Phone } from 'lucide-react';
 import { MagneticButton } from './Reveal';
 
@@ -25,16 +25,16 @@ const bottomLinks = [
 
 function Wordmark({ dark }) {
   return (
-    <Link href="/" className="flex items-center gap-3">
-      <div className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-brass shadow-brass">
-        <div className="absolute inset-[3px] rounded-[13px] border border-white/35" />
-        <span className="font-display text-[17px] font-semibold text-white">RS</span>
-      </div>
+    <Link href="/" className="flex items-center gap-2.5">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-[2.5px] shadow-soft">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/logo-mark.png" alt="Ridhi Sidhi Properties & Builders" className="h-full w-full object-contain" draggable="false" />
+      </span>
       <div className="leading-tight">
-        <p className={`font-display text-[16px] font-semibold tracking-tight ${dark ? 'text-ink' : 'text-cream'}`}>
+        <p className={`font-display text-[15px] font-semibold tracking-tight ${dark ? 'text-ink' : 'text-cream'}`}>
           Ridhi Sidhi
         </p>
-        <p className={`text-[9.5px] font-bold uppercase tracking-[0.32em] ${dark ? 'text-ink-3' : 'text-cream/70'}`}>
+        <p className={`text-[8.5px] font-bold uppercase tracking-[0.28em] ${dark ? 'text-ink-3' : 'text-cream/70'}`}>
           Properties & Builders
         </p>
       </div>
@@ -44,7 +44,6 @@ function Wordmark({ dark }) {
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -53,8 +52,6 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  useEffect(() => setOpen(false), [pathname]);
 
   /* Icons stay visible at every scroll position:
      cream over the dark hero at the very top, ink once a light background scrolls under. */
@@ -94,53 +91,11 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <MagneticButton as={Link} href="/contact" className="hidden btn-brass items-center gap-2 px-5 py-2.5 text-[13px] sm:inline-flex">
+            <MagneticButton as={Link} href="/contact" className="btn-brass whitespace-nowrap !px-4 !py-2 text-[11.5px]">
               Book Free Site Visit
             </MagneticButton>
-            <button
-              onClick={() => setOpen((o) => !o)}
-              aria-label="Menu"
-              className={`flex h-11 w-11 items-center justify-center rounded-2xl border transition-colors lg:hidden ${
-                dark ? 'border-ink/12 text-ink' : 'border-cream/30 text-cream'
-              }`}
-            >
-              <div className="flex w-5 flex-col gap-[5px]">
-                <span className={`h-[2px] w-full rounded bg-current transition-transform ${open ? 'translate-y-[7px] rotate-45' : ''}`} />
-                <span className={`h-[2px] w-full rounded bg-current transition-opacity ${open ? 'opacity-0' : ''}`} />
-                <span className={`h-[2px] w-full rounded bg-current transition-transform ${open ? '-translate-y-[7px] -rotate-45' : ''}`} />
-              </div>
-            </button>
           </div>
         </div>
-
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden border-t border-ink/8 bg-cream/97 backdrop-blur-xl lg:hidden"
-            >
-              <nav className="flex flex-col gap-1 px-5 py-5">
-                {links.map((l) => (
-                  <Link
-                    key={l.href}
-                    href={l.href}
-                    className={`rounded-2xl px-4 py-3 text-[15px] font-semibold ${
-                      pathname === l.href ? 'bg-brass/12 text-brassDeep' : 'text-ink-2'
-                    }`}
-                  >
-                    {l.label}
-                  </Link>
-                ))}
-                <Link href="/contact" className="btn-brass mt-2 inline-flex items-center justify-center gap-2 py-3 text-[14px]">
-                  Book Free Site Visit
-                </Link>
-              </nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </header>
 
       {/* Mobile bottom navigation */}
