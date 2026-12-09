@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
@@ -67,11 +67,20 @@ const LINKS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      // hide on scroll down, reveal on scroll up (like a floating header)
+      if (y > lastY.current + 4 && y > 260) setHidden(true);
+      else if (y < lastY.current - 4) setHidden(false);
+      lastY.current = y;
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -86,6 +95,8 @@ export default function Navbar() {
       {/* ===== Top bar ===== */}
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+          hidden ? '-translate-y-full' : 'translate-y-0'
+        } ${
           scrolled
             ? 'border-b border-ink/10 bg-cream/88 py-2.5 shadow-soft backdrop-blur-xl'
             : 'border-b border-transparent bg-transparent py-4'

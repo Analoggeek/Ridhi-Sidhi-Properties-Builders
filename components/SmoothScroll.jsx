@@ -9,9 +9,10 @@ export default function SmoothScroll({ children }) {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
       smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.4,
     });
 
     let frame;
@@ -30,7 +31,7 @@ export default function SmoothScroll({ children }) {
         const el = document.querySelector(id);
         if (el) {
           e.preventDefault();
-          lenis.scrollTo(el, { offset: -90 });
+          lenis.scrollTo(el, { offset: -90, duration: 1.8 });
         }
       }
     };

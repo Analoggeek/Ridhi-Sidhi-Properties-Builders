@@ -178,6 +178,26 @@ body {
   animation: ripple 2.2s ease-out infinite;
 }
 
+/* Lerped cursor ring */
+.cursor-ring {
+  will-change: transform;
+}
+.cursor-ring-inner {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(185, 139, 75, 0.5);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cursor-big .cursor-ring-inner {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-color: rgba(185, 139, 75, 0.9);
+  background: rgba(185, 139, 75, 0.08);
+}
+
 /* Bottom-nav clearance (mobile only) */
 @media (max-width: 1023px) {
   .footer-nav-pad {

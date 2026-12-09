@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import SmoothScroll from '@/components/SmoothScroll';
 import PWARegister from '@/components/PWARegister';
 import FloatingActions from '@/components/FloatingActions';
+import Cursor from '@/components/Cursor';
 
 export const metadata = {
   metadataBase: new URL('https://ridhisidhiproperties.com'),
@@ -122,6 +123,7 @@ export default function RootLayout({ children }) {
           <main>{children}</main>
           <Footer />
           <FloatingActions />
+          <Cursor />
           <PWARegister />
         </SmoothScroll>
       </body>

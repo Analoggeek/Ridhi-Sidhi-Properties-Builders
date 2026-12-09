@@ -1,14 +1,52 @@
 'use client';
 
-import { useMemo, useRef, Suspense, useEffect } from 'react';
+import { useMemo, useRef, Suspense, useEffect, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls, Sky, Float, Html } from '@react-three/drei';
+import { Sky, Float, Html } from '@react-three/drei';
 import * as THREE from 'three';
+import { heroProgress, heroDrag, camAt } from '@/lib/heroScroll';
 
 /* ============================================================
-   Ridhi Sidhi — Stone Farmhouse 3D Scene
-   Stylized architectural model: farmhouse, pool, garden, parking
+   Ridhi Sidhi — Stone Farmhouse 3D Scroll Film
+   Camera is driven by scroll progress (lib/heroScroll) with
+   smooth damping + a drag-azimuth offset for interaction.
    ============================================================ */
+
+function CameraRig() {
+  const { camera, size } = useThree();
+  const tmp = useMemo(() => new Float32Array(6), []);
+  const look = useMemo(() => new THREE.Vector3(0, 8, 6), []);
+  const pos = useMemo(() => new THREE.Vector3(72, 34, 96), []);
+  const drift = useRef(0);
+
+  useFrame((_, delta) => {
+    const mobile = size.width < 640;
+    const p = heroProgress.current;
+
+    // gentle auto-orbit while resting at the very top
+    if (p < 0.03 && !heroDrag.active) drift.current += delta * 0.045;
+
+    camAt(p, mobile, tmp);
+
+    // apply drag + drift azimuth around the look target
+    const az = heroDrag.az + drift.current;
+    const lx = tmp[3], ly = tmp[4], lz = tmp[5];
+    let dx = tmp[0] - lx, dz = tmp[2] - lz;
+    const cos = Math.cos(az), sin = Math.sin(az);
+    const rx = dx * cos - dz * sin;
+    const rz = dx * sin + dz * cos;
+
+    pos.set(lx + rx, tmp[1], lz + rz);
+    look.set(lx, ly, lz);
+
+    // frame-rate independent damping
+    const k = 1 - Math.exp(-delta * 3.4);
+    camera.position.lerp(pos, k);
+    camera.lookAt(look);
+  });
+
+  return null;
+}
 
 function StoneHouse() {
   const stone = { color: '#c9b291', roughness: 0.92, metalness: 0.02 };
@@ -24,17 +62,14 @@ function StoneHouse() {
 
   return (
     <group position={[0, 0, -12]}>
-      {/* Main block */}
       <mesh position={[0, 7, 0]} castShadow receiveShadow>
         <boxGeometry args={[46, 14, 26]} />
         <meshStandardMaterial {...stone} />
       </mesh>
-      {/* Stone texture band */}
       <mesh position={[0, 2.2, 13.1]} castShadow>
         <boxGeometry args={[46, 4.4, 0.5]} />
         <meshStandardMaterial {...stoneDark} />
       </mesh>
-      {/* Main roof with overhang */}
       <mesh position={[0, 15, 0]} castShadow>
         <boxGeometry args={[50, 2.4, 30]} />
         <meshStandardMaterial {...roof} />
@@ -44,7 +79,6 @@ function StoneHouse() {
         <meshStandardMaterial {...roof} />
       </mesh>
 
-      {/* Side wing (L-shape) */}
       <group position={[-32, 0, 12]}>
         <mesh position={[0, 5, 0]} castShadow receiveShadow>
           <boxGeometry args={[18, 10, 22]} />
@@ -54,19 +88,16 @@ function StoneHouse() {
           <boxGeometry args={[21, 1.8, 25]} />
           <meshStandardMaterial {...roof} />
         </mesh>
-        {/* wing windows */}
         <mesh position={[9.2, 5.5, -4]} castShadow>
           <boxGeometry args={[0.7, 5, 7]} />
           <meshStandardMaterial {...glass} />
         </mesh>
       </group>
 
-      {/* Front porch slab */}
       <mesh position={[2, 4.6, 17]} castShadow receiveShadow>
         <boxGeometry args={[34, 1, 9]} />
         <meshStandardMaterial color="#d8c6a4" roughness={0.85} />
       </mesh>
-      {/* Porch columns */}
       {[-12, -2, 8, 16].map((x) => (
         <mesh key={x} position={[x, 2.3, 20.5]} castShadow>
           <cylinderGeometry args={[0.9, 1.05, 4.6, 14]} />
@@ -74,22 +105,18 @@ function StoneHouse() {
         </mesh>
       ))}
 
-      {/* Windows — warm glow */}
       {[-16, -7, 7, 16].map((x) => (
         <mesh key={`w${x}`} position={[x, 8.4, 13.2]} castShadow>
           <boxGeometry args={[6, 6.2, 0.6]} />
           <meshStandardMaterial {...glass} />
         </mesh>
       ))}
-      {/* Door */}
       <mesh position={[0, 5.6, 13.3]} castShadow>
         <boxGeometry args={[5.4, 8.6, 0.7]} />
         <meshStandardMaterial color="#4b3421" roughness={0.55} metalness={0.18} />
       </mesh>
-      {/* Door light glow */}
       <pointLight position={[0, 8, 18]} intensity={22} distance={26} color="#ffbe6e" />
 
-      {/* Chimney */}
       <mesh position={[16, 18.5, -4]} castShadow>
         <boxGeometry args={[3.4, 6, 3.4]} />
         <meshStandardMaterial {...stoneDark} />
@@ -245,26 +272,8 @@ function Pin({ position, label, sub }) {
 }
 
 function Scene() {
-  // Responsive camera: zoom out on phones/tablets so the model fits
-  const { camera, size } = useThree();
-  useEffect(() => {
-    const w = size.width;
-    if (w < 640) {
-      camera.position.set(105, 52, 132);
-      camera.fov = 46;
-    } else if (w < 1024) {
-      camera.position.set(88, 42, 112);
-      camera.fov = 42;
-    } else {
-      camera.position.set(72, 34, 96);
-      camera.fov = 38;
-    }
-    camera.updateProjectionMatrix();
-  }, [camera, size.width]);
-
   return (
     <>
-      {/* Sky + haze */}
       <Sky
         distance={480}
         sunPosition={[70, 16, -46]}
@@ -275,7 +284,6 @@ function Scene() {
       />
       <fog attach="fog" args={['#f2ddba', 170, 470]} />
 
-      {/* Golden-hour lighting */}
       <ambientLight intensity={0.5} color="#cdd8ff" />
       <hemisphereLight args={['#ffe2b0', '#5c6b48', 0.65]} />
       <directionalLight
@@ -294,12 +302,10 @@ function Scene() {
       />
       <directionalLight position={[-50, 30, -40]} intensity={0.45} color="#a8c4ff" />
 
-      {/* Land */}
       <mesh rotation-x={-Math.PI / 2} position={[0, 0, 0]} receiveShadow>
         <planeGeometry args={[360, 360]} />
         <meshStandardMaterial color="#69935b" roughness={1} />
       </mesh>
-      {/* Lawn patch (inner plot) */}
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.06, 12]} receiveShadow>
         <planeGeometry args={[150, 130]} />
         <meshStandardMaterial color="#7ba464" roughness={1} />
@@ -307,7 +313,6 @@ function Scene() {
 
       <StoneHouse />
 
-      {/* Pool deck + water */}
       <mesh rotation-x={-Math.PI / 2} position={[30, 0.16, 32]} receiveShadow>
         <planeGeometry args={[46, 27]} />
         <meshStandardMaterial color="#e7d8bb" roughness={0.85} />
@@ -317,7 +322,6 @@ function Scene() {
         <meshStandardMaterial color="#0e3346" roughness={0.35} metalness={0.2} />
       </mesh>
       <PoolWater />
-      {/* Poolside loungers */}
       {[
         [14, 0, 46],
         [22, 0, 46],
@@ -334,7 +338,6 @@ function Scene() {
         </group>
       ))}
 
-      {/* Garden path */}
       {Array.from({ length: 8 }).map((_, i) => (
         <mesh key={i} position={[2 + Math.sin(i * 0.7) * 2, 0.12, 26 + i * 5.6]} rotation-x={-Math.PI / 2} receiveShadow>
           <planeGeometry args={[7.5, 4.2]} />
@@ -342,7 +345,6 @@ function Scene() {
         </mesh>
       ))}
 
-      {/* Parking bay */}
       <mesh rotation-x={-Math.PI / 2} position={[-46, 0.14, 38]} receiveShadow>
         <planeGeometry args={[30, 34]} />
         <meshStandardMaterial color="#a7a094" roughness={0.95} />
@@ -350,7 +352,6 @@ function Scene() {
       <Car position={[-52, 0, 32]} rotation={0.06} color="#24402F" />
       <Car position={[-40, 0, 32]} rotation={-0.04} color="#7e2f2a" />
 
-      {/* Trees + hedges — peaceful greenery */}
       <Tree position={[-20, 0, 34]} scale={1.15} tone="#3c6a41" />
       <Tree position={[-34, 0, 12]} tone="#48784b" />
       <Tree position={[56, 0, 8]} scale={1.3} tone="#3a6340" />
@@ -365,7 +366,6 @@ function Scene() {
       <Hedge position={[30, 1.1, 60]} args={[26, 2.2, 2.2]} tone="#2e5234" />
       <Hedge position={[58, 1.1, 30]} args={[2.2, 2.2, 30]} tone="#33583a" />
 
-      {/* Flower dots */}
       {[
         [-14, 0.9, 44], [-8, 0.9, 45], [-2, 0.9, 44.4], [8, 0.9, 52], [14, 0.9, 52.6],
         [42, 0.9, 58], [47, 0.9, 57.4], [52, 0.9, 58], [-30, 0.9, 44], [-36, 0.9, 45],
@@ -376,7 +376,6 @@ function Scene() {
         </mesh>
       ))}
 
-      {/* Boundary wall + gate */}
       <mesh position={[0, 1.6, 74]} castShadow receiveShadow>
         <boxGeometry args={[150, 3.2, 1.2]} />
         <meshStandardMaterial color="#c2ab87" roughness={0.95} />
@@ -393,7 +392,6 @@ function Scene() {
         <boxGeometry args={[1.2, 3.2, 122]} />
         <meshStandardMaterial color="#c2ab87" roughness={0.95} />
       </mesh>
-      {/* Gate pillars + arch */}
       <mesh position={[-8, 4, 74]} castShadow>
         <boxGeometry args={[3, 8, 3]} />
         <meshStandardMaterial color="#8f6a34" roughness={0.75} />
@@ -407,42 +405,63 @@ function Scene() {
         <meshStandardMaterial color="#8f6a34" roughness={0.75} />
       </mesh>
 
-      {/* Driveway */}
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.13, 60]} receiveShadow>
         <planeGeometry args={[16, 30]} />
         <meshStandardMaterial color="#b3a58c" roughness={0.95} />
       </mesh>
 
-      {/* Info pins */}
       <Pin position={[30, 10, 32]} label="Swimming Pool" sub="40 x 125" />
       <Pin position={[-46, 9, 38]} label="Covered Parking" />
       <Pin position={[0, 24, -12]} label="Stone Farmhouse" sub="Coming Soon" />
 
       <Birds />
-
-      {/* Camera controls */}
-      <OrbitControls
-        autoRotate
-        autoRotateSpeed={0.38}
-        enablePan={false}
-        enableZoom={false}
-        minPolarAngle={Math.PI * 0.24}
-        maxPolarAngle={Math.PI * 0.46}
-        target={[0, 8, 6]}
-        dampingFactor={0.06}
-        enableDamping
-        rotateSpeed={0.45}
-      />
+      <CameraRig />
     </>
   );
 }
 
 export default function Hero3D() {
+  const wrapRef = useRef(null);
+  const lastX = useRef(0);
+  const [dragging, setDragging] = useState(false);
+
+  /* drag-to-rotate: azimuth offset around the film's look target */
+  const onDown = (e) => {
+    heroDrag.active = true;
+    setDragging(true);
+    lastX.current = e.clientX;
+  };
+  const onMove = (e) => {
+    if (!heroDrag.active) return;
+    const dx = e.clientX - lastX.current;
+    lastX.current = e.clientX;
+    heroDrag.az = Math.max(-1.1, Math.min(1.1, heroDrag.az + dx * 0.0038));
+  };
+  const onUp = () => {
+    heroDrag.active = false;
+    setDragging(false);
+  };
+
+  useEffect(() => {
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerup', onUp);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
-    <div className="absolute inset-0">
+    <div
+      ref={wrapRef}
+      className="absolute inset-0"
+      onPointerDown={onDown}
+      style={{ cursor: dragging ? 'grabbing' : 'grab', touchAction: 'pan-y' }}
+    >
       <Canvas
         shadows
-        dpr={[1, 1.75]}
+        dpr={[1, 1.5]}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
         camera={{ position: [72, 34, 96], fov: 38, near: 1, far: 700 }}
         onCreated={({ gl }) => {
