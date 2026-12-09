@@ -8,9 +8,33 @@ import { heroProgress, heroDrag, camAt } from '@/lib/heroScroll';
 
 /* ============================================================
    Ridhi Sidhi — Stone Farmhouse 3D Scroll Film
-   Camera is driven by scroll progress (lib/heroScroll) with
-   smooth damping + a drag-azimuth offset for interaction.
+   "THE RISE": the farmhouse builds up as you scroll —
+   foundation -> structure -> roof -> pool -> garden -> complete.
+   Camera is driven by scroll progress with smooth damping.
    ============================================================ */
+
+const smoothstep = (a, b, x) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/* Wraps scene parts and builds them in at a scroll range.
+   mode: 'rise' (grow up from ground) | 'pop' (scale in) | 'grow' (spread flat) */
+function Build({ range, out, mode = 'rise', children }) {
+  const ref = useRef();
+  useFrame(() => {
+    if (!ref.current) return;
+    const p = heroProgress.current;
+    let g = smoothstep(range[0], range[1], p);
+    if (out) g = Math.min(g, 1 - smoothstep(out[0], out[1], p));
+    const e = g < 0.001 ? 0.001 : g;
+    if (mode === 'rise') ref.current.scale.set(1, e, 1);
+    else if (mode === 'pop') ref.current.scale.setScalar(e);
+    else ref.current.scale.set(e, 1, e);
+    ref.current.visible = g > 0.002;
+  });
+  return <group ref={ref}>{children}</group>;
+}
 
 function CameraRig() {
   const { camera, size } = useThree();
@@ -23,23 +47,18 @@ function CameraRig() {
     const mobile = size.width < 640;
     const p = heroProgress.current;
 
-    // gentle auto-orbit while resting at the very top
     if (p < 0.03 && !heroDrag.active) drift.current += delta * 0.045;
 
     camAt(p, mobile, tmp);
 
-    // apply drag + drift azimuth around the look target
     const az = heroDrag.az + drift.current;
     const lx = tmp[3], ly = tmp[4], lz = tmp[5];
-    let dx = tmp[0] - lx, dz = tmp[2] - lz;
+    const dx = tmp[0] - lx, dz = tmp[2] - lz;
     const cos = Math.cos(az), sin = Math.sin(az);
-    const rx = dx * cos - dz * sin;
-    const rz = dx * sin + dz * cos;
 
-    pos.set(lx + rx, tmp[1], lz + rz);
+    pos.set(lx + dx * cos - dz * sin, tmp[1], lz + dx * sin + dz * cos);
     look.set(lx, ly, lz);
 
-    // frame-rate independent damping
     const k = 1 - Math.exp(-delta * 3.4);
     camera.position.lerp(pos, k);
     camera.lookAt(look);
@@ -62,66 +81,119 @@ function StoneHouse() {
 
   return (
     <group position={[0, 0, -12]}>
-      <mesh position={[0, 7, 0]} castShadow receiveShadow>
-        <boxGeometry args={[46, 14, 26]} />
-        <meshStandardMaterial {...stone} />
-      </mesh>
-      <mesh position={[0, 2.2, 13.1]} castShadow>
-        <boxGeometry args={[46, 4.4, 0.5]} />
-        <meshStandardMaterial {...stoneDark} />
-      </mesh>
-      <mesh position={[0, 15, 0]} castShadow>
-        <boxGeometry args={[50, 2.4, 30]} />
-        <meshStandardMaterial {...roof} />
-      </mesh>
-      <mesh position={[0, 16.8, 0]} castShadow>
-        <boxGeometry args={[30, 1.6, 18]} />
-        <meshStandardMaterial {...roof} />
-      </mesh>
+      {/* foundation */}
+      <Build range={[0.12, 0.24]}>
+        <mesh position={[0, 0.5, 0]} castShadow receiveShadow>
+          <boxGeometry args={[50, 1, 30]} />
+          <meshStandardMaterial color="#b5a184" roughness={0.95} />
+        </mesh>
+      </Build>
 
-      <group position={[-32, 0, 12]}>
-        <mesh position={[0, 5, 0]} castShadow receiveShadow>
-          <boxGeometry args={[18, 10, 22]} />
+      {/* main structure */}
+      <Build range={[0.18, 0.42]}>
+        <mesh position={[0, 7, 0]} castShadow receiveShadow>
+          <boxGeometry args={[46, 14, 26]} />
           <meshStandardMaterial {...stone} />
         </mesh>
-        <mesh position={[0, 11, 0]} castShadow>
-          <boxGeometry args={[21, 1.8, 25]} />
+        <mesh position={[0, 2.2, 13.1]} castShadow>
+          <boxGeometry args={[46, 4.4, 0.5]} />
+          <meshStandardMaterial {...stoneDark} />
+        </mesh>
+      </Build>
+
+      {/* roof */}
+      <Build range={[0.38, 0.53]} mode="pop">
+        <mesh position={[0, 15, 0]} castShadow>
+          <boxGeometry args={[50, 2.4, 30]} />
           <meshStandardMaterial {...roof} />
         </mesh>
-        <mesh position={[9.2, 5.5, -4]} castShadow>
-          <boxGeometry args={[0.7, 5, 7]} />
-          <meshStandardMaterial {...glass} />
+        <mesh position={[0, 16.8, 0]} castShadow>
+          <boxGeometry args={[30, 1.6, 18]} />
+          <meshStandardMaterial {...roof} />
+        </mesh>
+        <mesh position={[16, 18.5, -4]} castShadow>
+          <boxGeometry args={[3.4, 6, 3.4]} />
+          <meshStandardMaterial {...stoneDark} />
+        </mesh>
+      </Build>
+
+      {/* side wing */}
+      <Build range={[0.45, 0.6]}>
+        <group position={[-32, 0, 12]}>
+          <mesh position={[0, 5, 0]} castShadow receiveShadow>
+            <boxGeometry args={[18, 10, 22]} />
+            <meshStandardMaterial {...stone} />
+          </mesh>
+          <mesh position={[0, 11, 0]} castShadow>
+            <boxGeometry args={[21, 1.8, 25]} />
+            <meshStandardMaterial {...roof} />
+          </mesh>
+          <mesh position={[9.2, 5.5, -4]} castShadow>
+            <boxGeometry args={[0.7, 5, 7]} />
+            <meshStandardMaterial {...glass} />
+          </mesh>
+        </group>
+      </Build>
+
+      {/* porch + windows + door */}
+      <Build range={[0.52, 0.67]} mode="pop">
+        <mesh position={[2, 4.6, 17]} castShadow receiveShadow>
+          <boxGeometry args={[34, 1, 9]} />
+          <meshStandardMaterial color="#d8c6a4" roughness={0.85} />
+        </mesh>
+        {[-12, -2, 8, 16].map((x) => (
+          <mesh key={x} position={[x, 2.3, 20.5]} castShadow>
+            <cylinderGeometry args={[0.9, 1.05, 4.6, 14]} />
+            <meshStandardMaterial color="#e2d2b2" roughness={0.8} />
+          </mesh>
+        ))}
+        {[-16, -7, 7, 16].map((x) => (
+          <mesh key={`w${x}`} position={[x, 8.4, 13.2]} castShadow>
+            <boxGeometry args={[6, 6.2, 0.6]} />
+            <meshStandardMaterial {...glass} />
+          </mesh>
+        ))}
+        <mesh position={[0, 5.6, 13.3]} castShadow>
+          <boxGeometry args={[5.4, 8.6, 0.7]} />
+          <meshStandardMaterial color="#4b3421" roughness={0.55} metalness={0.18} />
+        </mesh>
+        <pointLight position={[0, 8, 18]} intensity={22} distance={26} color="#ffbe6e" />
+      </Build>
+    </group>
+  );
+}
+
+/* Simple tower crane — rises with the structure, leaves when done */
+function Crane() {
+  return (
+    <Build range={[0.1, 0.26]} out={[0.7, 0.82]}>
+      <group position={[58, 0, -20]}>
+        <mesh position={[0, 26, 0]} castShadow>
+          <boxGeometry args={[2.6, 52, 2.6]} />
+          <meshStandardMaterial color="#c9a23f" roughness={0.6} metalness={0.35} />
+        </mesh>
+        <mesh position={[-16, 51, 0]} castShadow>
+          <boxGeometry args={[34, 1.8, 1.8]} />
+          <meshStandardMaterial color="#c9a23f" roughness={0.6} metalness={0.35} />
+        </mesh>
+        <mesh position={[10, 51, 0]} castShadow>
+          <boxGeometry args={[16, 1.8, 1.8]} />
+          <meshStandardMaterial color="#c9a23f" roughness={0.6} metalness={0.35} />
+        </mesh>
+        <mesh position={[17, 48.5, 0]} castShadow>
+          <boxGeometry args={[3, 3.2, 3]} />
+          <meshStandardMaterial color="#3c3833" roughness={0.8} />
+        </mesh>
+        <mesh position={[-8, 38, 0]}>
+          <boxGeometry args={[0.35, 24, 0.35]} />
+          <meshStandardMaterial color="#5a5148" roughness={0.8} />
+        </mesh>
+        <mesh position={[-8, 25.5, 0]} castShadow>
+          <boxGeometry args={[2.4, 1.6, 2.4]} />
+          <meshStandardMaterial color="#3c3833" roughness={0.8} />
         </mesh>
       </group>
-
-      <mesh position={[2, 4.6, 17]} castShadow receiveShadow>
-        <boxGeometry args={[34, 1, 9]} />
-        <meshStandardMaterial color="#d8c6a4" roughness={0.85} />
-      </mesh>
-      {[-12, -2, 8, 16].map((x) => (
-        <mesh key={x} position={[x, 2.3, 20.5]} castShadow>
-          <cylinderGeometry args={[0.9, 1.05, 4.6, 14]} />
-          <meshStandardMaterial color="#e2d2b2" roughness={0.8} />
-        </mesh>
-      ))}
-
-      {[-16, -7, 7, 16].map((x) => (
-        <mesh key={`w${x}`} position={[x, 8.4, 13.2]} castShadow>
-          <boxGeometry args={[6, 6.2, 0.6]} />
-          <meshStandardMaterial {...glass} />
-        </mesh>
-      ))}
-      <mesh position={[0, 5.6, 13.3]} castShadow>
-        <boxGeometry args={[5.4, 8.6, 0.7]} />
-        <meshStandardMaterial color="#4b3421" roughness={0.55} metalness={0.18} />
-      </mesh>
-      <pointLight position={[0, 8, 18]} intensity={22} distance={26} color="#ffbe6e" />
-
-      <mesh position={[16, 18.5, -4]} castShadow>
-        <boxGeometry args={[3.4, 6, 3.4]} />
-        <meshStandardMaterial {...stoneDark} />
-      </mesh>
-    </group>
+    </Build>
   );
 }
 
@@ -271,6 +343,23 @@ function Pin({ position, label, sub }) {
   );
 }
 
+/* Labels appear only AFTER construction completes (scroll near the end) */
+function PinsGate() {
+  const [show, setShow] = useState(false);
+  useFrame(() => {
+    const want = heroProgress.current > 0.82;
+    if (want !== show) setShow(want);
+  });
+  if (!show) return null;
+  return (
+    <group>
+      <Pin position={[30, 10, 32]} label="Swimming Pool" sub="40 x 125" />
+      <Pin position={[-46, 9, 38]} label="Covered Parking" />
+      <Pin position={[0, 24, -12]} label="Stone Farmhouse" sub="Coming Soon" />
+    </group>
+  );
+}
+
 function Scene() {
   return (
     <>
@@ -302,6 +391,7 @@ function Scene() {
       />
       <directionalLight position={[-50, 30, -40]} intensity={0.45} color="#a8c4ff" />
 
+      {/* land */}
       <mesh rotation-x={-Math.PI / 2} position={[0, 0, 0]} receiveShadow>
         <planeGeometry args={[360, 360]} />
         <meshStandardMaterial color="#69935b" roughness={1} />
@@ -312,108 +402,134 @@ function Scene() {
       </mesh>
 
       <StoneHouse />
+      <Crane />
 
-      <mesh rotation-x={-Math.PI / 2} position={[30, 0.16, 32]} receiveShadow>
-        <planeGeometry args={[46, 27]} />
-        <meshStandardMaterial color="#e7d8bb" roughness={0.85} />
-      </mesh>
-      <mesh rotation-x={-Math.PI / 2} position={[30, 0.3, 32]} receiveShadow>
-        <planeGeometry args={[35, 18]} />
-        <meshStandardMaterial color="#0e3346" roughness={0.35} metalness={0.2} />
-      </mesh>
-      <PoolWater />
-      {[
-        [14, 0, 46],
-        [22, 0, 46],
-      ].map((p, i) => (
-        <group key={i} position={p}>
-          <mesh position={[0, 0.65, 0]} castShadow>
-            <boxGeometry args={[6, 0.5, 2.4]} />
-            <meshStandardMaterial color="#f2e8d4" roughness={0.8} />
-          </mesh>
-          <mesh position={[-2.2, 1.45, 0]} rotation={[0, 0, 0.62]} castShadow>
-            <boxGeometry args={[2.8, 0.45, 2.4]} />
-            <meshStandardMaterial color="#f2e8d4" roughness={0.8} />
-          </mesh>
-        </group>
-      ))}
-
-      {Array.from({ length: 8 }).map((_, i) => (
-        <mesh key={i} position={[2 + Math.sin(i * 0.7) * 2, 0.12, 26 + i * 5.6]} rotation-x={-Math.PI / 2} receiveShadow>
-          <planeGeometry args={[7.5, 4.2]} />
-          <meshStandardMaterial color="#cdb894" roughness={0.9} />
+      {/* pool */}
+      <Build range={[0.58, 0.74]} mode="grow">
+        <mesh rotation-x={-Math.PI / 2} position={[30, 0.16, 32]} receiveShadow>
+          <planeGeometry args={[46, 27]} />
+          <meshStandardMaterial color="#e7d8bb" roughness={0.85} />
         </mesh>
-      ))}
-
-      <mesh rotation-x={-Math.PI / 2} position={[-46, 0.14, 38]} receiveShadow>
-        <planeGeometry args={[30, 34]} />
-        <meshStandardMaterial color="#a7a094" roughness={0.95} />
-      </mesh>
-      <Car position={[-52, 0, 32]} rotation={0.06} color="#24402F" />
-      <Car position={[-40, 0, 32]} rotation={-0.04} color="#7e2f2a" />
-
-      <Tree position={[-20, 0, 34]} scale={1.15} tone="#3c6a41" />
-      <Tree position={[-34, 0, 12]} tone="#48784b" />
-      <Tree position={[56, 0, 8]} scale={1.3} tone="#3a6340" />
-      <Tree position={[62, 0, 46]} tone="#4b7d4e" />
-      <Tree position={[-64, 0, 2]} scale={1.1} tone="#3f6b43" />
-      <Tree position={[-58, 0, 58]} tone="#44724a" />
-      <Tree position={[46, 0, -26]} scale={1.2} tone="#39603e" />
-      <Tree position={[-12, 0, -32]} tone="#4a7a4d" />
-      <Tree position={[22, 0, 62]} scale={0.9} tone="#416c45" />
-
-      <Hedge position={[-6, 1.1, 42]} args={[22, 2.2, 2.2]} />
-      <Hedge position={[30, 1.1, 60]} args={[26, 2.2, 2.2]} tone="#2e5234" />
-      <Hedge position={[58, 1.1, 30]} args={[2.2, 2.2, 30]} tone="#33583a" />
-
-      {[
-        [-14, 0.9, 44], [-8, 0.9, 45], [-2, 0.9, 44.4], [8, 0.9, 52], [14, 0.9, 52.6],
-        [42, 0.9, 58], [47, 0.9, 57.4], [52, 0.9, 58], [-30, 0.9, 44], [-36, 0.9, 45],
-      ].map((p, i) => (
-        <mesh key={i} position={p} castShadow>
-          <sphereGeometry args={[0.75, 8, 8]} />
-          <meshStandardMaterial color={i % 2 ? '#d9784f' : '#e0b13c'} roughness={0.7} />
+        <mesh rotation-x={-Math.PI / 2} position={[30, 0.3, 32]} receiveShadow>
+          <planeGeometry args={[35, 18]} />
+          <meshStandardMaterial color="#0e3346" roughness={0.35} metalness={0.2} />
         </mesh>
-      ))}
+        <PoolWater />
+      </Build>
 
-      <mesh position={[0, 1.6, 74]} castShadow receiveShadow>
-        <boxGeometry args={[150, 3.2, 1.2]} />
-        <meshStandardMaterial color="#c2ab87" roughness={0.95} />
-      </mesh>
-      <mesh position={[0, 1.6, -46]} castShadow receiveShadow>
-        <boxGeometry args={[150, 3.2, 1.2]} />
-        <meshStandardMaterial color="#c2ab87" roughness={0.95} />
-      </mesh>
-      <mesh position={[-75, 1.6, 14]} castShadow receiveShadow>
-        <boxGeometry args={[1.2, 3.2, 122]} />
-        <meshStandardMaterial color="#c2ab87" roughness={0.95} />
-      </mesh>
-      <mesh position={[75, 1.6, 14]} castShadow receiveShadow>
-        <boxGeometry args={[1.2, 3.2, 122]} />
-        <meshStandardMaterial color="#c2ab87" roughness={0.95} />
-      </mesh>
-      <mesh position={[-8, 4, 74]} castShadow>
-        <boxGeometry args={[3, 8, 3]} />
-        <meshStandardMaterial color="#8f6a34" roughness={0.75} />
-      </mesh>
-      <mesh position={[8, 4, 74]} castShadow>
-        <boxGeometry args={[3, 8, 3]} />
-        <meshStandardMaterial color="#8f6a34" roughness={0.75} />
-      </mesh>
-      <mesh position={[0, 8.8, 74]} castShadow>
-        <boxGeometry args={[19, 1.8, 2.6]} />
-        <meshStandardMaterial color="#8f6a34" roughness={0.75} />
-      </mesh>
+      {/* poolside loungers */}
+      <Build range={[0.72, 0.85]} mode="pop">
+        {[
+          [14, 0, 46],
+          [22, 0, 46],
+        ].map((p, i) => (
+          <group key={i} position={p}>
+            <mesh position={[0, 0.65, 0]} castShadow>
+              <boxGeometry args={[6, 0.5, 2.4]} />
+              <meshStandardMaterial color="#f2e8d4" roughness={0.8} />
+            </mesh>
+            <mesh position={[-2.2, 1.45, 0]} rotation={[0, 0, 0.62]} castShadow>
+              <boxGeometry args={[2.8, 0.45, 2.4]} />
+              <meshStandardMaterial color="#f2e8d4" roughness={0.8} />
+            </mesh>
+          </group>
+        ))}
+      </Build>
 
-      <mesh rotation-x={-Math.PI / 2} position={[0, 0.13, 60]} receiveShadow>
-        <planeGeometry args={[16, 30]} />
-        <meshStandardMaterial color="#b3a58c" roughness={0.95} />
-      </mesh>
+      {/* garden path */}
+      <Build range={[0.62, 0.78]} mode="grow">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <mesh key={i} position={[2 + Math.sin(i * 0.7) * 2, 0.12, 26 + i * 5.6]} rotation-x={-Math.PI / 2} receiveShadow>
+            <planeGeometry args={[7.5, 4.2]} />
+            <meshStandardMaterial color="#cdb894" roughness={0.9} />
+          </mesh>
+        ))}
+      </Build>
 
-      <Pin position={[30, 10, 32]} label="Swimming Pool" sub="40 x 125" />
-      <Pin position={[-46, 9, 38]} label="Covered Parking" />
-      <Pin position={[0, 24, -12]} label="Stone Farmhouse" sub="Coming Soon" />
+      {/* parking */}
+      <Build range={[0.66, 0.8]} mode="grow">
+        <mesh rotation-x={-Math.PI / 2} position={[-46, 0.14, 38]} receiveShadow>
+          <planeGeometry args={[30, 34]} />
+          <meshStandardMaterial color="#a7a094" roughness={0.95} />
+        </mesh>
+      </Build>
+      <Build range={[0.72, 0.85]} mode="pop">
+        <Car position={[-52, 0, 32]} rotation={0.06} color="#24402F" />
+        <Car position={[-40, 0, 32]} rotation={-0.04} color="#7e2f2a" />
+      </Build>
 
+      {/* greenery */}
+      <Build range={[0.64, 0.82]} mode="pop">
+        <Tree position={[-20, 0, 34]} scale={1.15} tone="#3c6a41" />
+        <Tree position={[-34, 0, 12]} tone="#48784b" />
+        <Tree position={[56, 0, 8]} scale={1.3} tone="#3a6340" />
+        <Tree position={[62, 0, 46]} tone="#4b7d4e" />
+        <Tree position={[-64, 0, 2]} scale={1.1} tone="#3f6b43" />
+        <Tree position={[-58, 0, 58]} tone="#44724a" />
+        <Tree position={[46, 0, -26]} scale={1.2} tone="#39603e" />
+        <Tree position={[-12, 0, -32]} tone="#4a7a4d" />
+        <Tree position={[22, 0, 62]} scale={0.9} tone="#416c45" />
+      </Build>
+
+      <Build range={[0.68, 0.84]} mode="rise">
+        <Hedge position={[-6, 1.1, 42]} args={[22, 2.2, 2.2]} />
+        <Hedge position={[30, 1.1, 60]} args={[26, 2.2, 2.2]} tone="#2e5234" />
+        <Hedge position={[58, 1.1, 30]} args={[2.2, 2.2, 30]} tone="#33583a" />
+      </Build>
+
+      <Build range={[0.74, 0.88]} mode="pop">
+        {[
+          [-14, 0.9, 44], [-8, 0.9, 45], [-2, 0.9, 44.4], [8, 0.9, 52], [14, 0.9, 52.6],
+          [42, 0.9, 58], [47, 0.9, 57.4], [52, 0.9, 58], [-30, 0.9, 44], [-36, 0.9, 45],
+        ].map((p, i) => (
+          <mesh key={i} position={p} castShadow>
+            <sphereGeometry args={[0.75, 8, 8]} />
+            <meshStandardMaterial color={i % 2 ? '#d9784f' : '#e0b13c'} roughness={0.7} />
+          </mesh>
+        ))}
+      </Build>
+
+      {/* boundary + gate */}
+      <Build range={[0.06, 0.22]} mode="rise">
+        <mesh position={[0, 1.6, 74]} castShadow receiveShadow>
+          <boxGeometry args={[150, 3.2, 1.2]} />
+          <meshStandardMaterial color="#c2ab87" roughness={0.95} />
+        </mesh>
+        <mesh position={[0, 1.6, -46]} castShadow receiveShadow>
+          <boxGeometry args={[150, 3.2, 1.2]} />
+          <meshStandardMaterial color="#c2ab87" roughness={0.95} />
+        </mesh>
+        <mesh position={[-75, 1.6, 14]} castShadow receiveShadow>
+          <boxGeometry args={[1.2, 3.2, 122]} />
+          <meshStandardMaterial color="#c2ab87" roughness={0.95} />
+        </mesh>
+        <mesh position={[75, 1.6, 14]} castShadow receiveShadow>
+          <boxGeometry args={[1.2, 3.2, 122]} />
+          <meshStandardMaterial color="#c2ab87" roughness={0.95} />
+        </mesh>
+        <mesh position={[-8, 4, 74]} castShadow>
+          <boxGeometry args={[3, 8, 3]} />
+          <meshStandardMaterial color="#8f6a34" roughness={0.75} />
+        </mesh>
+        <mesh position={[8, 4, 74]} castShadow>
+          <boxGeometry args={[3, 8, 3]} />
+          <meshStandardMaterial color="#8f6a34" roughness={0.75} />
+        </mesh>
+        <mesh position={[0, 8.8, 74]} castShadow>
+          <boxGeometry args={[19, 1.8, 2.6]} />
+          <meshStandardMaterial color="#8f6a34" roughness={0.75} />
+        </mesh>
+      </Build>
+
+      {/* driveway */}
+      <Build range={[0.08, 0.2]} mode="grow">
+        <mesh rotation-x={-Math.PI / 2} position={[0, 0.13, 60]} receiveShadow>
+          <planeGeometry args={[16, 30]} />
+          <meshStandardMaterial color="#b3a58c" roughness={0.95} />
+        </mesh>
+      </Build>
+
+      <PinsGate />
       <Birds />
       <CameraRig />
     </>
@@ -425,7 +541,6 @@ export default function Hero3D() {
   const lastX = useRef(0);
   const [dragging, setDragging] = useState(false);
 
-  /* drag-to-rotate: azimuth offset around the film's look target */
   const onDown = (e) => {
     heroDrag.active = true;
     setDragging(true);

@@ -94,20 +94,20 @@ export default function PWARegister() {
       {open && (
         <div className="fixed inset-0 z-[70] flex items-end justify-center bg-ink/60 p-4 backdrop-blur-sm sm:items-center" onClick={() => setOpen(false)}>
           <div className="glass-panel w-full max-w-md p-6" onClick={(e) => e.stopPropagation()}>
-            <h3 className="font-display text-xl font-semibold">App install karein</h3>
+            <h3 className="font-display text-xl font-semibold">Install the App</h3>
             {isIOS ? (
               <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-ink/80">
-                <li>Safari mein yeh website kholein</li>
-                <li>Bottom par <strong>Share</strong> icon dabayein</li>
-                <li><strong>Add to Home Screen</strong> select karein</li>
-                <li>Add par tap karein — icon aa jayega!</li>
+                <li>Open this website in Safari</li>
+                <li>Tap the <strong>Share</strong> icon at the bottom</li>
+                <li>Select <strong>Add to Home Screen</strong></li>
+                <li>Tap Add — the icon will appear on your home screen</li>
               </ol>
             ) : (
               <p className="mt-3 text-sm text-ink/75">
-                Chrome menu (⋮) mein jayein aur <strong>Install app</strong> / <strong>Add to Home screen</strong> select karein. Ek click mein app install ho jayega.
+                Open the Chrome menu (⋮) and select <strong>Install app</strong> / <strong>Add to Home screen</strong>. The app installs in one click.
               </p>
             )}
-            <button className="btn-primary mt-5 w-full" onClick={() => setOpen(false)}>Samajh gaya</button>
+            <button className="btn-primary mt-5 w-full" onClick={() => setOpen(false)}>Got It</button>
           </div>
         </div>
       )}

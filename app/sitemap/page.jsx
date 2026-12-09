@@ -3,7 +3,7 @@ import { Reveal, SectionHeading } from '@/components/Reveal';
 
 export const metadata = {
   title: 'Sitemap — All Pages',
-  description: 'Ridhi Sidhi Properties & Builders website ki saari pages ki list — Home, About, Services, Projects, Stories, Contact.',
+  description: 'Complete list of Ridhi Sidhi Properties & Builders website pages — Home, About, Services, Projects, Stories, Contact.',
   alternates: { canonical: '/sitemap' },
 };
 
@@ -11,9 +11,9 @@ const PAGES = [
   { href: '/', label: 'Home', desc: '3D hero, services overview, Stone Farmhouse teaser, testimonials.' },
   { href: '/about', label: 'About Us', desc: 'Founders Sudhir Goswami & Kuldeep Godara, firm details, GSTIN, journey.' },
   { href: '/services', label: 'Services', desc: 'Plot purchase, loan assistance, turnkey construction, renovation, dealing, legal.' },
-  { href: '/projects', label: 'Our Projects', desc: 'Live & upcoming projects with map — Stone Farmhouse, Enclave, Commercial Hub.' },
-  { href: '/stories', label: 'Stories', desc: 'YouTube & Instagram reels — dekhein, like karein, share karein.' },
-  { href: '/contact', label: 'Contact Us', desc: 'Mail, WhatsApp, phone numbers, office address aur Google Map location.' },
+  { href: '/projects', label: 'Our Projects', desc: 'Current & upcoming projects with map — Stone Farmhouse, plots, commercial.' },
+  { href: '/stories', label: 'Stories', desc: 'YouTube & Instagram reels — watch, like and share.' },
+  { href: '/contact', label: 'Contact Us', desc: 'Mail, WhatsApp, phone numbers, office address and Google Map location.' },
 ];
 
 export default function SitemapPage() {
@@ -27,7 +27,7 @@ export default function SitemapPage() {
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="mt-5 font-display text-[clamp(2.4rem, 5.5vw, 4.2rem)] font-semibold leading-[1.05]">
-              Sitemap — <span className="text-brass">saari pages</span>
+              Sitemap — <span className="text-brass">all pages</span>
             </h1>
           </Reveal>
         </div>
@@ -35,7 +35,7 @@ export default function SitemapPage() {
 
       <section className="px-5 py-20 lg:px-8">
         <div className="mx-auto max-w-4xl">
-          <SectionHeading eyebrow="Quick Navigation" title="Kahan jaana hai?" />
+          <SectionHeading eyebrow="Quick Navigation" title="Where would you like to go?" />
           <div className="mt-12 space-y-4">
             {PAGES.map((p, i) => (
               <Reveal key={p.href} delay={i * 0.06}>

@@ -8,19 +8,19 @@ const ITEMS = [
   {
     name: 'Rakesh Sharma',
     role: 'Homeowner, Sri Ganganagar',
-    text: 'Plot ki registry mein koi jhanjhat nahi hui. Kuldeep ji ne bank ka kaam bhi sambhal liya — hum sirf ek baar gaye the office.',
+    text: 'The plot registry was completely hassle-free. Kuldeep ji even handled the bank work — we visited the office just once.',
     initials: 'RS',
   },
   {
     name: 'Meena Verma',
     role: 'Investor, Pari Chowk',
-    text: 'Pehle socha dealer log pressure karte hain, yahan aisa nahi tha. Options dikhaye, faisla humne liya. Loan bhi jaldi pass ho gaya.',
+    text: 'We thought dealers only push you here and there — that was not the case. They showed us options and the decision was ours. The loan was approved quickly too.',
     initials: 'MV',
   },
   {
     name: 'Anil Bishnoi',
     role: 'Plot Owner, Enclave Phase 1',
-    text: 'Ghar ka kaam time par hua aur material bhi wahi laga jo decide hua tha. Sudhir ji har hafte site se photos bhejte the.',
+    text: 'The house was completed on time and exactly the material we decided was used. Sudhir ji sent photos from the site every week.',
     initials: 'AB',
   },
 ];
@@ -33,7 +33,7 @@ export default function Testimonials() {
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           eyebrow="Client Reviews"
-          title="Log kya kehte hain"
+          title="What our clients say"
         />
 
         <div className="relative mt-14">

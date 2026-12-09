@@ -4,7 +4,7 @@ import { Reveal, TiltCard, SectionHeading, Marquee } from '@/components/Reveal';
 export const metadata = {
   title: 'Services — Plot, Loan, Construction & Property Dealing',
   description:
-    'Ridhi Sidhi Properties & Builders ki complete services: plot purchase & registry, plot/home loan assistance, turnkey construction, renovation, interior, property dealing aur legal documentation — Sri Ganganagar, Rajasthan.',
+    'Complete services by Ridhi Sidhi Properties & Builders: plot purchase & registry, plot/home loan assistance, turnkey construction, renovation, interior, property dealing and legal documentation — Sri Ganganagar, Rajasthan.',
   alternates: { canonical: '/services' },
 };
 
@@ -13,7 +13,7 @@ const SERVICES = [
     id: 'plot',
     title: 'Plot Purchase & Registry',
     short: 'Verified plots, clear titles, complete registry support.',
-    desc: 'Sri Ganganagar aur aas-paas ke verified residential, commercial aur agricultural plots. Har property ki legal jaanch (search report, mutation status, encumbrance check) — phir registry tak complete support. Aap sirf plot pasand kijiye, baaki sab hum.',
+    desc: 'Verified residential, commercial and agricultural plots in and around Sri Ganganagar. Every property is legally checked (search report, mutation status, encumbrance check) — then complete registry support. You just choose the plot, we handle the rest.',
     points: ['Legal title verification', 'Search report & mutation check', 'Registry & stamp duty support', 'Loan-ready documentation', 'Negotiation & deal closure'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01"/></svg>
@@ -23,7 +23,7 @@ const SERVICES = [
     id: 'loan',
     title: 'Plot / Home Loan Assistance',
     short: 'Top banks, fastest approval, full documentation help.',
-    desc: 'Plot kharidna ho ya ghar banana — loan ki tension hum lete hain. Leading banks aur NBFCs ke saath tie-ups, sahi lender ki selection, file processing aur approval follow-up — sab kuch handled. Aapke EMI budget ke hisaab se best plan.',
+    desc: 'Buying a plot or building a home — we take the loan pressure off you. Tie-ups with leading banks and NBFCs, the right lender selection, file processing and approval follow-up — all handled. The best plan for your EMI budget.',
     points: ['Bank & NBFC tie-ups', 'Eligibility check in 24 hours', 'Documentation & valuation', 'Approval follow-up till disbursal', 'Balance transfer support'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M7 15h4"/><circle cx="17" cy="15" r="1.4"/></svg>
@@ -32,8 +32,8 @@ const SERVICES = [
   {
     id: 'construction',
     title: 'Turnkey Construction',
-    short: 'Foundation se finish tak — fixed timeline, transparent costing.',
-    desc: 'Residential ghar, farmhouse, ya commercial construction — complete turnkey. Architectural drawing, structure, plumbing, electrical, flooring aur finishing — ek hi contract, ek hi team. Weekly progress reports aur site photos aapke phone par.',
+    short: 'Foundation to finish — fixed timeline, transparent costing.',
+    desc: 'Residential homes, farmhouses or commercial construction — complete turnkey. Architectural drawing, structure, plumbing, electrical, flooring and finishing — one contract, one team. Weekly progress reports and site photos on your phone.',
     points: ['Architectural & structural design', 'Branded material (UltraTech, Tata Steel, Astral, Finolex)', 'Weekly site updates', 'Fixed timeline commitment', '1-year post-delivery support'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-7h6v7"/><path d="M2 10h20"/><path d="M12 3v3"/></svg>
@@ -42,8 +42,8 @@ const SERVICES = [
   {
     id: 'renovation',
     title: 'Renovation & Interior',
-    short: 'Purane ghar ko naya avatar — modular to complete makeover.',
-    desc: 'Ghar ka renovation, ya naye ghar ka complete interior — modular kitchen, wardrobes, false ceiling, lighting, flooring aur painting. Design se execution tak, budget ke andar.',
+    short: 'A new look for the old home — modular to complete makeover.',
+    desc: 'Home renovation, or complete interiors for a new home — modular kitchen, wardrobes, false ceiling, lighting, flooring and painting. From design to execution, within budget.',
     points: ['Modular kitchen & wardrobes', 'False ceiling & lighting', 'Flooring, tiles & painting', 'Space planning & 3D views', 'Budget-friendly packages'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M12 3 4 9v12h16V9l-8-6z"/><path d="M9 21v-8h6v8"/><path d="M4 9h16"/><path d="M12 12v3"/></svg>
@@ -52,8 +52,8 @@ const SERVICES = [
   {
     id: 'dealing',
     title: 'Property Dealing',
-    short: 'Buy, sell ya rent — sahi daam, sahi time, sahi party.',
-    desc: 'Residential plots, builder floors, kothe, commercial shops, agricultural land — kharidna ho ya bechna ho. Hamari local network aur market knowledge se aapko best value milti hai. Rental properties ke liye tenant screening bhi.',
+    short: 'Buy, sell or rent — the right price, the right time, the right party.',
+    desc: 'Residential plots, builder floors, kothis, commercial shops, agricultural land — buying or selling. Our local network and market knowledge get you the best value. Tenant screening for rental properties as well.',
     points: ['Residential & commercial deals', 'Agricultural land transactions', 'Rental & tenant services', 'Market valuation guidance', 'NRI client support'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg>
@@ -62,8 +62,8 @@ const SERVICES = [
   {
     id: 'legal',
     title: 'Legal & Documentation',
-    short: 'Registry, mutation, NOC, POA — har kaagaz expert haathon mein.',
-    desc: 'Property ke har kaagaz ki jaanch aur taiyari. Registry, mutation (intikal), NA/NOC approvals, power of attorney, will aur partition documents — experienced legal team ke saath, without the usual confusion.',
+    short: 'Registry, mutation, NOC, POA — every document in expert hands.',
+    desc: 'Checking and preparing every property document. Registry, mutation, NA/NOC approvals, power of attorney, will and partition documents — with an experienced legal team, without the usual confusion.',
     points: ['Title search & opinion', 'Registry & mutation filing', 'NA / NOC approvals', 'Power of Attorney drafting', 'Succession & partition support'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/><circle cx="9" cy="6" r="0.5"/></svg>
@@ -72,10 +72,10 @@ const SERVICES = [
 ];
 
 const PROCESS = [
-  { step: '01', title: 'Baithak & Requirement', desc: 'Aapki zaroorat, budget aur timeline samajhna — bina kisi pressure ke.' },
-  { step: '02', title: 'Options & Site Visit', desc: 'Verified options dikhana aur free site visit arrange karna.' },
-  { step: '03', title: 'Documentation & Loan', desc: 'Legal jaanch, agreement, registry aur loan processing — parallel mein.' },
-  { step: '04', title: 'Execution & Delivery', desc: 'Construction/possession ke dauran regular updates aur quality checks.' },
+  { step: '01', title: 'Discussion & Requirement', desc: 'Understanding your needs, budget and timeline — with zero pressure.' },
+  { step: '02', title: 'Options & Site Visit', desc: 'Showing verified options and arranging a free site visit.' },
+  { step: '03', title: 'Documentation & Loan', desc: 'Legal checks, agreement, registry and loan processing — in parallel.' },
+  { step: '04', title: 'Execution & Delivery', desc: 'Regular updates and quality checks during construction and possession.' },
 ];
 
 const BRANDS = [
@@ -98,13 +98,13 @@ export default function ServicesPage() {
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.5rem, 6vw, 4.6rem)] font-semibold leading-[1.03]">
-              Property ki duniya ki <span className="text-brass">har service</span> — ek hi jagah.
+              Every property service <span className="text-brass">under one roof</span>.
             </h1>
           </Reveal>
           <Reveal delay={0.15}>
             <p className="mt-7 max-w-2xl text-[16.5px] leading-[1.9] text-cream/72">
-              Plot dhoondhna ho, loan karana ho, ghar banana ho ya property bechni ho —
-              Ridhi Sidhi ki team har step par aapke saath hai. Ek firm, poora solution.
+              Looking for a plot, a loan, a home to build or a property to sell —
+              the Ridhi Sidhi team stands with you at every step. One firm, the complete solution.
             </p>
           </Reveal>
         </div>
@@ -127,18 +127,18 @@ export default function ServicesPage() {
                       </h2>
                       <p className="mt-4 text-[15px] leading-[1.9] text-ink/72">{s.desc}</p>
                       <a
-                        href={`https://wa.me/917454077778?text=${encodeURIComponent(`Namaste! Mujhe "${s.title}" ke baare mein jaankari chahiye.`)}`}
+                        href={`https://wa.me/917454077778?text=${encodeURIComponent(`Hello! I would like to know more about "${s.title}".`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-primary mt-7"
                       >
-                        Is Service Ke Baare Mein Poochhein
+                        Ask About This Service
                       </a>
                     </div>
 
                     <div className="[direction:ltr]">
                       <div className="h-full rounded-2xl border border-ink/10 bg-gradient-to-b from-white/80 to-cream/60 p-7">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-brass">Isme kya milta hai</p>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-brass">What you get</p>
                         <ul className="mt-5 space-y-3.5">
                           {s.points.map((p) => (
                             <li key={p} className="flex items-start gap-3">
@@ -189,8 +189,8 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Material Partners"
-            title={<>Hum use karte hain <span className="text-brass">sabse behtar</span></>}
-            sub="Har construction mein certified, branded material — quality jisme compromise nahi hota."
+            title={<>We use <span className="text-brass">the very best</span></>}
+            sub="Certified, branded material in every construction — quality we never compromise on."
           />
           <div className="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
             {BRANDS.map((b, i) => (
@@ -210,7 +210,7 @@ export default function ServicesPage() {
           <Reveal delay={0.3}>
             <div className="card-3d mt-12 p-9 text-center">
               <p className="font-display text-[1.45rem] font-semibold leading-relaxed">
-                "Har eent ka hisaab, har sariya ka certificate — aapko milega."
+                "An account of every brick, a certificate for every steel bar — you will get it all."
               </p>
               <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.26em] text-brass">— Our quality promise</p>
             </div>
@@ -223,36 +223,36 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-4xl">
           <SectionHeading
             eyebrow="Why Ridhi Sidhi"
-            title="Sri Ganganagar mein property ke liye sahi partner"
+            title="The right partner for property in Sri Ganganagar"
           />
           <Reveal delay={0.12}>
             <div className="prose-lg mt-10 space-y-5 text-[15px] leading-[1.95] text-ink/72">
               <p>
-                Sri Ganganagar aur Ganganagar district mein property ki demand tezi se badh rahi hai —
-                chahe residential plots hon, commercial shops ya agricultural land. Is growth ke beech
-                sabse badi chunauti hai <strong className="text-ink">bharosemand deal</strong> aur
+                Property demand in Sri Ganganagar and the Ganganagar district is growing fast —
+                whether it is residential plots, commercial shops or agricultural land. In the middle of this growth,
+                the biggest challenge is a <strong className="text-ink">trustworthy deal</strong> and
                 <strong className="text-ink"> clean documentation</strong>. Ridhi Sidhi Properties & Builders
-                2014 se isi kaam mein lage hain — legal verification, loan assistance aur quality construction ke saath.
+                has been working on exactly this since 2014 — with legal verification, loan assistance and quality construction.
               </p>
               <p>
-                Hamari speciality hai end-to-end support: aap requirement batate hain, hum verified options
-                dikhate hain, site visit arrange karte hain, loan file process karte hain, registry karate hain
-                — aur agar ghar banana hai, toh turnkey construction bhi hum sambhalte hain. UltraTech cement,
-                Tata steel, Astral pipes, Jaquar bathware aur Finolex pipes jaise brands ka use karte hain,
-                taaki aapka ghar saalon tak mazboot rahe.
+                Our specialty is end-to-end support: you tell us the requirement, we show verified options,
+                arrange the site visit, process the loan file and complete the registry
+                — and if you want to build a home, we handle turnkey construction too. We use brands like UltraTech cement,
+                Tata Steel, Astral pipes, Jaquar bathware and Finolex pipes,
+                so your home stays strong for years.
               </p>
               <p>
-                Pari Chowk, Sri Ganganagar mein hamara office hai — aap kabhi bhi milne aa sakte hain.
-                Sudhir Goswami ji (7454077778) construction aur execution sambhalte hain, aur Kuldeep Godara ji
-                (8239000098) property deals, loans aur legal documentation. Ek call, aur aapki property ki
-                journey shuru.
+                Our office is at Pari Chowk, Sri Ganganagar — you can visit us any time.
+                Sudhir Goswami (7454077778) handles construction and execution, and Kuldeep Godara
+                (8239000098) handles property deals, loans and legal documentation. One call, and your property
+                journey begins.
               </p>
             </div>
           </Reveal>
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <Link href="/contact" className="btn-primary !px-9 !py-4">Free Consultation Book Karein</Link>
-              <Link href="/projects" className="btn-ghost !px-9 !py-4">Projects Dekhein</Link>
+              <Link href="/contact" className="btn-primary !px-9 !py-4">Book a Free Consultation</Link>
+              <Link href="/projects" className="btn-ghost !px-9 !py-4">View Projects</Link>
             </div>
           </Reveal>
         </div>

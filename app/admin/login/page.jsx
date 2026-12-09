@@ -25,11 +25,11 @@ export default function AdminLogin() {
       if (data.ok) {
         router.push('/admin');
       } else {
-        setError(data.error || 'Galat password. Dobara koshish karein.');
+        setError(data.error || 'Incorrect password. Please try again.');
         setLoading(false);
       }
     } catch {
-      setError('Network error. Dobara koshish karein.');
+      setError('Network error. Please try again.');
       setLoading(false);
     }
   };
@@ -85,13 +85,8 @@ export default function AdminLogin() {
               disabled={loading}
               className="btn-brass mt-6 w-full !py-4 text-[15px] disabled:opacity-60"
             >
-              {loading ? 'Checking…' : 'Login Karein'}
+              {loading ? 'Checking…' : 'Log In'}
             </button>
-
-            <p className="mt-6 text-center text-[11px] leading-relaxed text-cream/40">
-              Demo password: <code className="rounded bg-white/10 px-2 py-0.5 text-brassLight">admin@ridhi2026</code>
-              <br />Settings tab se change karein.
-            </p>
           </form>
         </div>
       </motion.div>

@@ -24,17 +24,17 @@ export default function FloatingActions() {
             exit={{ opacity: 0, y: 16, scale: 0.92 }}
             className="glass-panel w-64 p-4"
           >
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-brass">WhatsApp पर बात करें</p>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-brass">Chat on WhatsApp</p>
             <p className="mt-2 text-[13px] leading-relaxed text-ink/70">
-              Ek click mein hamari team se judiye. Aapka sawal, hamara jawab — turant.
+              Connect with our team in one click. Your question, our answer — right away.
             </p>
             <a
-              href={`https://wa.me/91${whatsapp}?text=${encodeURIComponent('Namaste! Mujhe Ridhi Sidhi Properties & Builders ki services ke baare mein jaankari chahiye.')}`}
+              href={`https://wa.me/91${whatsapp}?text=${encodeURIComponent('Hello! I would like to know more about Ridhi Sidhi Properties & Builders services.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn mt-3 w-full bg-[#25D366] py-3 text-sm font-bold text-white hover:brightness-110"
             >
-              Chat Shuru Karein
+              Start Chat
             </a>
           </motion.div>
         )}

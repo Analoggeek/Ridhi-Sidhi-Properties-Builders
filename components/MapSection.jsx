@@ -26,7 +26,7 @@ export default function MapSection({ dark = false }) {
   const findMe = () => {
     setError('');
     if (!navigator.geolocation) {
-      setError('Aapka browser location support nahi karta.');
+      setError('Your browser does not support location access.');
       return;
     }
     setLoading(true);
@@ -37,7 +37,7 @@ export default function MapSection({ dark = false }) {
       },
       () => {
         setLoading(false);
-        setError('Location permission chahiye — browser mein allow karein.');
+        setError('Please allow location permission in your browser.');
       },
       { enableHighAccuracy: true, timeout: 10000 }
     );
@@ -77,7 +77,7 @@ export default function MapSection({ dark = false }) {
                   <circle cx="12" cy="12" r="9" />
                   <path d="M12 7v5l3 2" />
                 </svg>
-                Aap {distance < 1 ? `${Math.round(distance * 1000)} m` : `${distance.toFixed(1)} km`} door hain
+                You are {distance < 1 ? `${Math.round(distance * 1000)} m` : `${distance.toFixed(1)} km`} away
               </p>
             )}
 
@@ -85,10 +85,10 @@ export default function MapSection({ dark = false }) {
 
             <div className="mt-3 flex flex-wrap gap-2">
               <button onClick={findMe} disabled={loading} className="btn bg-ink px-4 py-2.5 text-[12px] text-cream disabled:opacity-60">
-                {loading ? 'Dhoondh rahe hain…' : me ? 'Refresh Location' : 'Meri Location Par Click Karein'}
+                {loading ? 'Locating…' : me ? 'Refresh Location' : 'Find My Location'}
               </button>
               <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="btn border border-brass/50 bg-brass/10 px-4 py-2.5 text-[12px] text-ink hover:bg-brass/20">
-                {me ? 'Direction' : 'Open in Maps'}
+                {me ? 'Get Directions' : 'Open in Maps'}
               </a>
             </div>
           </div>

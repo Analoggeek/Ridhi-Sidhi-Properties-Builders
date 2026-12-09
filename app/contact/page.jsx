@@ -4,7 +4,7 @@ import MapSection from '@/components/MapSection';
 export const metadata = {
   title: 'Contact Us — Mail, WhatsApp & Location',
   description:
-    'Ridhi Sidhi Properties & Builders se contact karein — email karein ya WhatsApp par baat karein. Sudhir Goswami +91 7454077778, Kuldeep Godara +91 8239000098. Office: C-12, Ridhi Sidhi 2nd, near Pari Chowk, Sri Ganganagar, Rajasthan 335001.',
+    'Contact Ridhi Sidhi Properties & Builders — email us or chat on WhatsApp. Sudhir Goswami +91 7454077778, Kuldeep Godara +91 8239000098. Office: C-12, Ridhi Sidhi 2nd, near Pari Chowk, Sri Ganganagar, Rajasthan 335001.',
   alternates: { canonical: '/contact' },
 };
 
@@ -13,16 +13,16 @@ const WA1 = '7454077778'; // Sudhir Goswami
 const WA2 = '8239000098'; // Kuldeep Godara
 
 const mailSubject = 'Enquiry — Ridhi Sidhi Properties & Builders';
-const mailBody = `Namaste,
+const mailBody = `Hello,
 
-Mujhe aapki services ke baare mein jaankari chahiye.
+I would like to know more about your services.
 
-Naam:
+Name:
 Mobile:
 Requirement (Plot / Loan / Construction / Other):
 
-Dhanyavaad!`;
-const waText = encodeURIComponent('Namaste! Mujhe Ridhi Sidhi Properties & Builders ki services ke baare mein jaankari chahiye.');
+Thank you!`;
+const waText = encodeURIComponent('Hello! I would like to know more about Ridhi Sidhi Properties & Builders services.');
 
 export default function ContactPage() {
   return (
@@ -36,13 +36,13 @@ export default function ContactPage() {
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.5rem, 6vw, 4.4rem)] font-semibold leading-[1.03]">
-              Ek click. <span className="text-brass">Baat shuru.</span>
+              One click. <span className="text-brass">The conversation starts.</span>
             </h1>
           </Reveal>
           <Reveal delay={0.14}>
             <p className="mt-6 max-w-xl text-[16px] leading-[1.85] text-cream/72">
-              Do tarike — jo aapko sahi lage. Mail karein ya seedha WhatsApp par message karein.
-              Hamari team jaldi se jaldi reply karegi.
+              Two ways to reach us — choose what suits you. Email us or send a WhatsApp message.
+              Our team replies at the earliest.
             </p>
           </Reveal>
         </div>
@@ -76,15 +76,15 @@ export default function ContactPage() {
                   <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-brass">Option 1</p>
                   <h2 className="mt-3 font-display text-[1.9rem] font-semibold leading-tight">Mail Karein</h2>
                   <p className="mt-3 text-[14.5px] leading-relaxed text-ink/68">
-                    Click karte hi aapka mail app khulega — hamari mail id already filled.
-                    Detail mein apni requirement likhein, hum reply karenge.
+                    One click opens your mail app — our email id is already filled in.
+                    Describe your requirement in detail and we will reply.
                   </p>
                   <div className="mt-6 flex items-center gap-3 rounded-2xl border border-ink/10 bg-white/60 px-5 py-4">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-brass"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7 10-7"/></svg>
                     <span className="break-all text-[13.5px] font-semibold text-ink">{EMAIL}</span>
                   </div>
                   <span className="btn-primary mt-7 w-full">
-                    Mail App Kholein
+                    Open Mail App
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="transition-transform duration-300 group-hover:translate-x-1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                   </span>
                 </div>
@@ -117,8 +117,8 @@ export default function ContactPage() {
                   <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-[#128C4B]">Option 2</p>
                   <h2 className="mt-3 font-display text-[1.9rem] font-semibold leading-tight">WhatsApp Chat</h2>
                   <p className="mt-3 text-[14.5px] leading-relaxed text-ink/68">
-                    Click karte hi WhatsApp chat khulega — hamare builder ke number par.
-                    Turant jawab, bina kisi wait ke.
+                    One click opens a WhatsApp chat with our builder directly.
+                    Quick answers, no waiting.
                   </p>
                   <div className="mt-6 space-y-2.5">
                     <div className="flex items-center gap-3 rounded-2xl border border-ink/10 bg-white/60 px-5 py-3.5">
@@ -137,7 +137,7 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <span className="btn mt-7 w-full bg-[#25D366] py-4 text-[15px] font-bold text-white shadow-soft hover:brightness-110">
-                    WhatsApp Chat Kholein
+                    Open WhatsApp Chat
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="transition-transform duration-300 group-hover:translate-x-1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                   </span>
                 </div>
@@ -152,8 +152,8 @@ export default function ContactPage() {
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="Office Details"
-            title="Yahan mil sakte hain"
-            sub="Office timing: Mon – Sat, 9:30 AM se 7:30 PM. Visit se pehle call kar lein."
+            title="You can reach us here"
+            sub="Office timing: Mon – Sat, 9:30 AM to 7:30 PM. Please call before you visit."
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -199,8 +199,8 @@ export default function ContactPage() {
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="Location"
-            title="Aap kahan hain, hum kahan hain"
-            sub="'Meri Location' par click karein — aapki location map par aa jayegi aur aapko hamari office ka distance bhi dikhega."
+            title="Where you are, where we are"
+            sub="Click “Find My Location” — your location appears on the map along with the distance to our office."
           />
           <Reveal delay={0.12}>
             <div className="mt-12">
