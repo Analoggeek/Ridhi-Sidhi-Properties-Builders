@@ -57,6 +57,28 @@ export function Counter({ to, suffix = '', prefix = '', duration = 1.8, classNam
   return <motion.span ref={ref} className={`tabular-nums ${className}`}>{display}</motion.span>;
 }
 
+export function WordReveal({ text, className = '', delay = 0 }) {
+  const words = String(text).split(' ');
+  return (
+    <span className={className}>
+      {words.map((w, i) => (
+        <span key={`${w}-${i}`} className="inline-block overflow-hidden align-bottom" style={{ paddingBottom: '0.08em' }}>
+          <motion.span
+            className="inline-block"
+            initial={{ y: '115%', opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.72, delay: delay + i * 0.055, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {w}
+            {i < words.length - 1 ? '\u00A0' : ''}
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function SectionHeading({ eyebrow, title, sub, center = true, light = false }) {
   return (
     <div className={`${center ? 'mx-auto text-center' : ''} max-w-3xl`}>
@@ -65,11 +87,17 @@ export function SectionHeading({ eyebrow, title, sub, center = true, light = fal
           {eyebrow}
         </p>
       </Reveal>
-      <Reveal delay={0.08}>
+      {typeof title === 'string' ? (
         <h2 className={`mt-4 font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl ${light ? 'text-cream' : 'text-ink'}`}>
-          {title}
+          <WordReveal text={title} />
         </h2>
-      </Reveal>
+      ) : (
+        <Reveal delay={0.08}>
+          <h2 className={`mt-4 font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl ${light ? 'text-cream' : 'text-ink'}`}>
+            {title}
+          </h2>
+        </Reveal>
+      )}
       {sub && (
         <Reveal delay={0.16}>
           <p className={`mt-5 text-[15.5px] leading-relaxed ${light ? 'text-cream/70' : 'text-ink/70'}`}>{sub}</p>
