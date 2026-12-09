@@ -41,6 +41,9 @@ export default function Footer() {
 
   if (pathname?.startsWith('/admin')) return null;
 
+  /* These pages carry their own map section — keep only one map per page. */
+  const hasPageMap = ['/about', '/contact', '/projects'].some((p) => pathname?.startsWith(p));
+
   return (
     <footer className="footer-nav-pad relative overflow-hidden bg-ink text-cream">
       {/* Brass top edge */}
@@ -60,11 +63,11 @@ export default function Footer() {
         </Marquee>
       </div>
 
-      {/* Map */}
+      {/* Map (only on pages that don't already show one) */}
       <div className="mx-auto max-w-7xl px-5 pb-12 pt-12 lg:px-8">
-        <MapSection dark />
+        {!hasPageMap && <MapSection dark />}
 
-        <div className="mt-14 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+        <div className={`${hasPageMap ? '' : 'mt-14'} grid gap-12 md:grid-cols-2 lg:grid-cols-4`}>
           {/* Brand */}
           <div>
             <Logo light />
