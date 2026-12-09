@@ -79,7 +79,7 @@ export default function BrandStrip() {
           <div className="text-center">
             <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brass">Materials We Trust</p>
             <h2 className="mx-auto mt-4 max-w-2xl font-display text-4xl font-semibold leading-[1.1] sm:text-5xl">
-              Sirf <span className="text-gradient-brass">bharosemand brands</span> — compromise zero
+              Sirf <span className="text-brass">bharosemand brands</span> — compromise zero
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-ink/68">
               Har eent, har sariya, har pipe — certified brands ke. Kyunki aapka ghar sirf aaj ke liye nahi, peedhiyon ke liye banta hai.

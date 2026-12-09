@@ -66,7 +66,7 @@ export default function PWARegister() {
   return (
     <>
       {/* Floating install pill — download icon + live download count */}
-      <div className="fixed bottom-5 left-5 z-50 print:hidden">
+      <div className="fixed bottom-24 left-5 z-50 print:hidden lg:bottom-5">
         <button
           onClick={install}
           aria-label="Download our app"

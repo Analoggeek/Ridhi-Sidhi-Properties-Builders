@@ -36,10 +36,9 @@ export default function AdminLogin() {
 
   return (
     <div className="flex min-h-[100svh] items-center justify-center bg-ink px-5 py-28">
-      {/* ambient glow */}
+      {/* ambient blueprint */}
       <div className="pointer-events-none fixed inset-0">
-        <div className="absolute -right-20 top-10 h-96 w-96 rounded-full bg-brass/20 blur-[110px]" />
-        <div className="absolute -left-20 bottom-10 h-96 w-96 rounded-full bg-forest/40 blur-[110px]" />
+        <div className="absolute inset-0 bg-blueprint" />
       </div>
 
       <motion.div

@@ -20,16 +20,14 @@ export default function SitemapPage() {
   return (
     <>
       <section className="relative overflow-hidden bg-ink px-5 pb-16 pt-40 text-cream lg:px-8">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute right-0 top-0 h-[22rem] w-[22rem] rounded-full bg-brass/20 blur-[110px]" />
-        </div>
+        <div className="pointer-events-none absolute inset-0 bg-blueprint" />
         <div className="relative mx-auto max-w-7xl">
           <Reveal>
             <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brassLight">Navigation</p>
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="mt-5 font-display text-[clamp(2.4rem, 5.5vw, 4.2rem)] font-semibold leading-[1.05]">
-              Sitemap — <span className="text-gradient-brass">saari pages</span>
+              Sitemap — <span className="text-brass">saari pages</span>
             </h1>
           </Reveal>
         </div>

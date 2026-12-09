@@ -29,17 +29,14 @@ export default function ContactPage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-ink px-5 pb-16 pt-40 text-cream lg:px-8">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute right-0 top-0 h-[24rem] w-[24rem] rounded-full bg-brass/22 blur-[110px]" />
-          <div className="absolute -left-24 bottom-0 h-[20rem] w-[20rem] rounded-full bg-forest/45 blur-[100px]" />
-        </div>
+        <div className="pointer-events-none absolute inset-0 bg-blueprint" />
         <div className="relative mx-auto max-w-7xl">
           <Reveal>
             <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brassLight">Contact Us</p>
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.5rem, 6vw, 4.4rem)] font-semibold leading-[1.03]">
-              Ek click. <span className="text-gradient-brass">Baat shuru.</span>
+              Ek click. <span className="text-brass">Baat shuru.</span>
             </h1>
           </Reveal>
           <Reveal delay={0.14}>

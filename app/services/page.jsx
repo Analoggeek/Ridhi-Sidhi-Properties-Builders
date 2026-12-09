@@ -91,17 +91,14 @@ export default function ServicesPage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-ink px-5 pb-20 pt-40 text-cream lg:px-8">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute right-0 top-0 h-[26rem] w-[26rem] rounded-full bg-brass/20 blur-[110px]" />
-          <div className="absolute -left-20 bottom-0 h-[20rem] w-[20rem] rounded-full bg-forest/45 blur-[100px]" />
-        </div>
+        <div className="pointer-events-none absolute inset-0 bg-blueprint" />
         <div className="relative mx-auto max-w-7xl">
           <Reveal>
             <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brassLight">What We Do</p>
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.5rem, 6vw, 4.6rem)] font-semibold leading-[1.03]">
-              Property ki duniya ki <span className="text-gradient-brass">har service</span> — ek hi jagah.
+              Property ki duniya ki <span className="text-brass">har service</span> — ek hi jagah.
             </h1>
           </Reveal>
           <Reveal delay={0.15}>
@@ -167,7 +164,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="How We Work"
-            title={<>Simple process, <span className="text-gradient-brass">zero stress</span></>}
+            title={<>Simple process, <span className="text-brass">zero stress</span></>}
             light
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -192,7 +189,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Material Partners"
-            title={<>Hum use karte hain <span className="text-gradient-brass">sabse behtar</span></>}
+            title={<>Hum use karte hain <span className="text-brass">sabse behtar</span></>}
             sub="Har construction mein certified, branded material — quality jisme compromise nahi hota."
           />
           <div className="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">

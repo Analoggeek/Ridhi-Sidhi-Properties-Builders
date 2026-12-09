@@ -15,7 +15,7 @@ export default function FloatingActions() {
   }, []);
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 print:hidden">
+    <div className="fixed bottom-24 right-5 z-50 flex flex-col items-end gap-3 print:hidden lg:bottom-5">
       <AnimatePresence>
         {open && (
           <motion.div

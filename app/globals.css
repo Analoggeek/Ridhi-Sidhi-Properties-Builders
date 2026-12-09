@@ -58,7 +58,24 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmer 6s linear infinite;
+}
+
+/* Blueprint grid texture (replaces soft blobs) */
+.bg-blueprint {
+  background-image:
+    linear-gradient(rgba(217, 180, 119, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217, 180, 119, 0.10) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 90% 80% at 72% 18%, black 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 72% 18%, black 25%, transparent 78%);
+}
+.bg-blueprint-ink {
+  background-image:
+    linear-gradient(rgba(20, 17, 13, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 17, 13, 0.07) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 90% 80% at 72% 18%, black 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 72% 18%, black 25%, transparent 78%);
 }
 
 .headline-underline {
@@ -159,6 +176,13 @@ body {
 }
 .ripple-ring {
   animation: ripple 2.2s ease-out infinite;
+}
+
+/* Bottom-nav clearance (mobile only) */
+@media (max-width: 1023px) {
+  .footer-nav-pad {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  }
 }
 
 /* Map iframe cleanliness */

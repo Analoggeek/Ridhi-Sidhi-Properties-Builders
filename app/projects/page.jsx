@@ -95,17 +95,14 @@ export default function ProjectsPage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-ink px-5 pb-20 pt-40 text-cream lg:px-8">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -right-16 top-4 h-[24rem] w-[24rem] rounded-full bg-brass/22 blur-[110px]" />
-          <div className="absolute -left-24 bottom-0 h-[22rem] w-[22rem] rounded-full bg-forest/45 blur-[100px]" />
-        </div>
+        <div className="pointer-events-none absolute inset-0 bg-blueprint" />
         <div className="relative mx-auto max-w-7xl">
           <Reveal>
             <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brassLight">Our Projects</p>
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.5rem, 6vw, 4.6rem)] font-semibold leading-[1.03]">
-              Jo ban rahe hain. <span className="text-gradient-brass">Jo ban chuke hain.</span>
+              Jo ban rahe hain. <span className="text-brass">Jo ban chuke hain.</span>
             </h1>
           </Reveal>
           <Reveal delay={0.15}>
@@ -138,7 +135,7 @@ export default function ProjectsPage() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Portfolio"
-            title={<>Hamare <span className="text-gradient-brass">projects</span></>}
+            title={<>Hamare <span className="text-brass">projects</span></>}
             sub="Admin panel se projects update hote rahenge — ye live list hai."
           />
           <div className="mt-14 grid gap-8 lg:grid-cols-3">

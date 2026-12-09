@@ -48,14 +48,13 @@ export default function Hero() {
           </div>
 
           <h1 className="mt-6 font-display text-[clamp(2.6rem, 7vw, 5.4rem)] font-semibold leading-[0.98] tracking-tight text-cream drop-shadow-[0_10px_35px_rgba(20,17,13,0.45)]">
-            Aapka Plot. Aapka Ghar.
-            <span className="mt-1 block text-gradient-brass">Aapka Bharosa.</span>
+            Plot, Loan, Ghar —
+            <span className="mt-1 block text-gradient-brass">sab kuch ek jagah.</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-cream/90 sm:text-[17.5px]">
-            Plot purchase & registry, loan assistance aur turnkey construction — sab kuch ek hi
-            chhat ke neeche. <strong className="text-brassLight">Sri Ganganagar</strong> ki trusted
-            property firm.
+            Plot purchase & registry, loan assistance aur turnkey construction —
+            <strong className="text-brassLight"> Sri Ganganagar</strong> ki apni firm ke saath.
           </p>
 
           {/* CTAs */}
@@ -105,7 +104,7 @@ export default function Hero() {
       </motion.div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2">
+      <div className="absolute bottom-24 left-1/2 z-10 -translate-x-1/2 lg:bottom-10">
         <div className="flex flex-col items-center gap-2">
           <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-ink/55">Scroll</span>
           <div className="h-11 w-[26px] rounded-full border-2 border-ink/25 p-1">

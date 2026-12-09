@@ -8,19 +8,19 @@ const ITEMS = [
   {
     name: 'Rakesh Sharma',
     role: 'Homeowner, Sri Ganganagar',
-    text: 'Plot dhoondhne se lekar ghar banne tak — Ridhi Sidhi team ne har step sambhala. Material ki quality dekh kar pata chalta hai ki ye log compromise nahi karte.',
+    text: 'Plot ki registry mein koi jhanjhat nahi hui. Kuldeep ji ne bank ka kaam bhi sambhal liya — hum sirf ek baar gaye the office.',
     initials: 'RS',
   },
   {
     name: 'Meena Verma',
     role: 'Investor, Pari Chowk',
-    text: 'Loan ki process itni smooth hogi socha nahi tha. Kuldeep ji ne personally bank ke saath coordinate kiya aur 15 din mein approval aa gaya.',
+    text: 'Pehle socha dealer log pressure karte hain, yahan aisa nahi tha. Options dikhaye, faisla humne liya. Loan bhi jaldi pass ho gaya.',
     initials: 'MV',
   },
   {
     name: 'Anil Bishnoi',
     role: 'Plot Owner, Enclave Phase 1',
-    text: 'Registry aur mutation ka saara kaam inhone hi karwaya. Na koi hidden charge, na koi tension. Dost ko bhi yahi se plot dilwaya.',
+    text: 'Ghar ka kaam time par hua aur material bhi wahi laga jo decide hua tha. Sudhir ji har hafte site se photos bhejte the.',
     initials: 'AB',
   },
 ];
@@ -32,8 +32,8 @@ export default function Testimonials() {
     <section className="relative overflow-hidden bg-[#efe6d2] px-5 py-28 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <SectionHeading
-          eyebrow="Client Stories"
-          title={<>Log kya kehte hain, <span className="text-gradient-brass">yeh kahaniyan</span></>}
+          eyebrow="Client Reviews"
+          title="Log kya kehte hain"
         />
 
         <div className="relative mt-14">

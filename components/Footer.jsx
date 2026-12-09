@@ -2,16 +2,17 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Logo from './Logo';
 import MapSection from './MapSection';
 import { Marquee } from './Reveal';
 
 const BRANDS = [
-  { name: 'UltraTech Cement', tag: 'Cement' },
-  { name: 'Tata Steel', tag: 'Steel' },
-  { name: 'Astral Pipes', tag: 'Pipes' },
-  { name: 'Jaquar', tag: 'Bathware' },
-  { name: 'Finolex Pipes', tag: 'Pipes' },
+  { name: 'UltraTech Cement', logo: '/brands/ultratech.png' },
+  { name: 'Tata Steel', logo: '/brands/tatasteel.png' },
+  { name: 'Astral Pipes', logo: '/brands/astral.png' },
+  { name: 'Jaquar', logo: '/brands/jaquar.png' },
+  { name: 'Finolex Pipes', logo: '/brands/finolex.png' },
 ];
 
 const QUICK = [
@@ -25,6 +26,7 @@ const QUICK = [
 
 export default function Footer() {
   const [settings, setSettings] = useState(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     fetch('/api/settings')
@@ -37,26 +39,22 @@ export default function Footer() {
   const wa1 = settings?.whatsappPrimary || '7454077778';
   const wa2 = settings?.whatsappSecondary || '8239000098';
 
+  if (pathname?.startsWith('/admin')) return null;
+
   return (
-    <footer className="relative overflow-hidden bg-ink text-cream">
+    <footer className="footer-nav-pad relative overflow-hidden bg-ink text-cream">
       {/* Brass top edge */}
       <div className="h-1 w-full bg-gradient-to-r from-transparent via-brass to-transparent" />
 
       {/* Brand marquee */}
       <div className="border-b border-white/10 py-7">
         <p className="mb-5 text-center text-[10px] font-bold uppercase tracking-[0.42em] text-cream/45">
-          Trusted materials, premium finish
+          Har material branded — UltraTech, Tata Steel, Astral, Jaquar, Finolex
         </p>
         <Marquee speed={42}>
           {BRANDS.map((b) => (
-            <div key={b.name} className="flex shrink-0 items-center gap-3 opacity-70 transition-opacity hover:opacity-100">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-brass/30 bg-white/5 font-display text-lg text-brassLight">
-                {b.name[0]}
-              </span>
-              <div>
-                <p className="text-[15px] font-semibold tracking-wide">{b.name}</p>
-                <p className="text-[10px] uppercase tracking-[0.24em] text-cream/45">{b.tag}</p>
-              </div>
+            <div key={b.name} className="flex h-12 shrink-0 items-center opacity-65 transition-opacity hover:opacity-100">
+              <img src={b.logo} alt={b.name} className="h-full w-auto max-w-[150px] rounded-lg object-contain bg-white/90 px-3 py-1.5" loading="lazy" />
             </div>
           ))}
         </Marquee>
