@@ -156,7 +156,11 @@ export default function StoriesFeed() {
         const lm = {};
         const likesInit = {};
         list.forEach((s) => {
-          lm[s.id] = localStorage.getItem(likedKey(s.id)) === '1';
+          try {
+            lm[s.id] = localStorage.getItem(likedKey(s.id)) === '1';
+          } catch {
+            lm[s.id] = false;
+          }
           likesInit[s.id] = s.likes || 0;
         });
         setLikedMap(lm);

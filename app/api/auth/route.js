@@ -1,16 +1,20 @@
 import { NextResponse } from 'next/server';
 import { readDB, SESSION_COOKIE, SESSION_TOKEN } from '@/lib/store';
 
+export const dynamic = 'force-dynamic';
+
 export async function POST(req) {
   const { password } = await req.json().catch(() => ({}));
   const db = await readDB();
-  if (password && password === db.settings.adminPassword) {
+  const valid = process.env.ADMIN_PASSWORD || db.settings.adminPassword;
+  if (password && password === valid) {
     const res = NextResponse.json({ ok: true });
     res.cookies.set(SESSION_COOKIE, SESSION_TOKEN, {
       httpOnly: true,
       sameSite: 'lax',
       path: '/',
       maxAge: 60 * 60 * 24 * 7,
+      secure: process.env.NODE_ENV === 'production',
     });
     return res;
   }
