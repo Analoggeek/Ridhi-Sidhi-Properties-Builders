@@ -9,14 +9,14 @@ const BRANDS = [
     tag: 'Cement',
     logo: '/brands/ultratech.png',
     color: '#0F4C81',
-    desc: "India's #1 cement — strength jo saalon chale.",
+    desc: "India's #1 cement — strength that lasts for years.",
   },
   {
     name: 'Tata Steel',
     tag: 'Steel',
     logo: '/brands/tatasteel.png',
     color: '#1B4F9C',
-    desc: 'Tata Tiscon — sariya bharose ka.',
+    desc: 'Tata Tiscon — TMT steel you can trust.',
   },
   {
     name: 'Astral Pipes',
@@ -79,10 +79,10 @@ export default function BrandStrip() {
           <div className="text-center">
             <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brass">Materials We Trust</p>
             <h2 className="mx-auto mt-4 max-w-2xl font-display text-4xl font-semibold leading-[1.1] sm:text-5xl">
-              Sirf <span className="text-brass">bharosemand brands</span> — compromise zero
+              Only <span className="text-brass">trusted brands</span> — zero compromise
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-ink/68">
-              Har eent, har sariya, har pipe — certified brands ke. Kyunki aapka ghar sirf aaj ke liye nahi, peedhiyon ke liye banta hai.
+              Every brick, every steel bar, every pipe — from certified brands. Because your home is not built just for today, it is built for generations.
             </p>
           </div>
         </Reveal>

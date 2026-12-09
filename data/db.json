@@ -13,35 +13,7 @@
     "downloadBase": 1284,
     "adminPassword": "admin@ridhi2026"
   },
-  "stories": [
-    {
-      "id": "st-demo-1",
-      "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-      "title": "Site walkthrough — demo reel (admin se replace karein)",
-      "platform": "youtube",
-      "likes": 44,
-      "pinned": true,
-      "createdAt": "2026-12-01T10:00:00.000Z"
-    },
-    {
-      "id": "st-demo-2",
-      "url": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
-      "title": "Farmhouse elevation teaser — demo",
-      "platform": "youtube",
-      "likes": 18,
-      "pinned": false,
-      "createdAt": "2026-12-03T10:00:00.000Z"
-    },
-    {
-      "id": "st-demo-3",
-      "url": "https://www.instagram.com/reel/C8MDEMO1234/",
-      "title": "Instagram reel — demo (apna link admin se paste karein)",
-      "platform": "instagram",
-      "likes": 7,
-      "pinned": false,
-      "createdAt": "2026-12-05T10:00:00.000Z"
-    }
-  ],
+  "stories": [],
   "projects": [
     {
       "id": "pj-stone-farmhouse",
@@ -57,10 +29,11 @@
         "Stone Elevation",
         "40 x 125 Plot"
       ],
+      "featured": true,
+      "tone": "forest",
       "lat": 29.9227,
       "lng": 73.878,
-      "featured": true,
-      "tone": "forest"
+      "image": "/images/projects/farmhouse.jpg"
     },
     {
       "id": "pj-ridhi-enclave",
@@ -75,10 +48,11 @@
         "Park Facing",
         "Loan Assistance"
       ],
-      "lat": 29.9251,
-      "lng": 73.8812,
       "featured": false,
-      "tone": "sand"
+      "tone": "sand",
+      "lat": 29.9227,
+      "lng": 73.878,
+      "image": "/images/projects/plots.jpg"
     },
     {
       "id": "pj-commercial-hub",
@@ -92,10 +66,29 @@
         "High Footfall",
         "Modern Elevation"
       ],
-      "lat": 29.9198,
-      "lng": 73.8757,
       "featured": false,
-      "tone": "clay"
+      "tone": "clay",
+      "lat": 29.9227,
+      "lng": 73.878,
+      "image": "/images/projects/commercial.jpg"
+    },
+    {
+      "id": "pj-turnkey-construction",
+      "title": "Turnkey Construction",
+      "status": "In Progress",
+      "size": "Residential & Commercial",
+      "location": "Sri Ganganagar, Rajasthan",
+      "description": "Complete turnkey construction — structure, plumbing, electrical and finishing with branded material and weekly site supervision.",
+      "features": [
+        "Branded Material",
+        "Weekly Updates",
+        "Fixed Timeline"
+      ],
+      "featured": false,
+      "tone": "forest",
+      "lat": 29.9227,
+      "lng": 73.878,
+      "image": "/images/projects/construction.jpg"
     }
   ],
   "downloads": {

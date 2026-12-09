@@ -16,7 +16,7 @@ const FOUNDERS = [
     phone: '7454077778',
     initials: 'SG',
     tone: 'from-[#24402F] to-[#31543D]',
-    bio: 'Site execution aur construction quality inke zimme. Material se finishing tak — har cheez ki jaanch khud karte hain.',
+    bio: 'Site execution and construction quality are his responsibility. From material to finishing — he personally checks everything.',
     focus: ['Site Execution', 'Quality Check', 'Timely Delivery'],
   },
   {
@@ -25,16 +25,16 @@ const FOUNDERS = [
     phone: '8239000098',
     initials: 'KG',
     tone: 'from-[#B98B4B] to-[#8f6a34]',
-    bio: 'Property deals, loans aur registry. Bank aur tehsil ke saath seedha kaam — matlab aapka kaam jaldi.',
+    bio: 'Property deals, loans and registry. He works directly with banks and the tehsil — so your work moves faster.',
     focus: ['Plot Dealing', 'Loan Assistance', 'Registry & Legal'],
   },
 ];
 
 const TIMELINE = [
-  { year: '2014', title: 'Shuruaat', desc: 'Property dealing se shuruaat — Sri Ganganagar mein.' },
+  { year: '2014', title: 'The Beginning', desc: 'Started with property dealing — in Sri Ganganagar.' },
   { year: '2017', title: 'Construction Division', desc: 'Turnkey construction services launch.' },
   { year: '2020', title: 'Brand Tie-ups', desc: 'UltraTech, Tata Steel, Astral, Jaquar, Finolex — official sourcing.' },
-  { year: '2023', title: '250+ Families', desc: '250+ families, 18+ projects ka aankda paar.' },
+  { year: '2023', title: '250+ Families', desc: 'Crossed the mark of 250+ families and 18+ projects.' },
   { year: '2026', title: 'Stone Farmhouse', desc: '40×125 farmhouse project — coming soon.' },
 ];
 
@@ -46,16 +46,16 @@ export default function AboutPage() {
         <div className="pointer-events-none absolute inset-0 bg-blueprint" />
         <div className="relative mx-auto max-w-7xl">
           <Reveal>
-            <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brassLight">Hamari Pehchaan</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brassLight">Our Identity</p>
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.3rem, 5.5vw, 4.2rem)] font-semibold leading-[1.05]">
-              Sri Ganganagar ka apna naam — <span className="text-brass">2014 se</span>.
+              Sri Ganganagar’s own name — <span className="text-brass">since 2014</span>.
             </h1>
           </Reveal>
           <Reveal delay={0.14}>
             <p className="mt-5 max-w-xl text-[15.5px] leading-[1.8] text-cream/70">
-              Do partner, ek hi kaam — bharose se ghar banana. Plot, loan, construction — sab yahin se.
+              Two partners, one goal — building homes on trust. Plots, loans, construction — all from one place.
             </p>
           </Reveal>
         </div>
@@ -73,7 +73,7 @@ export default function AboutPage() {
                 <TiltCard strength={6}>
                   <div className="card-3d overflow-hidden">
                     <div className={`relative flex h-48 items-end bg-gradient-to-br ${f.tone}`}>
-                      {/* Photo frame — client image baad mein yahan aayega */}
+                      {/* Photo frame — client photo will be placed here later */}
                       <div className="absolute left-7 top-1/2 flex h-24 w-24 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-cream/30 bg-cream/10 font-display text-[1.9rem] font-semibold text-cream backdrop-blur-sm">
                         {f.initials}
                       </div>
@@ -97,7 +97,7 @@ export default function AboutPage() {
                       </div>
 
                       <a
-                        href={`https://wa.me/91${f.phone}?text=${encodeURIComponent(`Namaste ${f.name} ji! Services ke baare mein jaankari chahiye.`)}`}
+                        href={`https://wa.me/91${f.phone}?text=${encodeURIComponent(`Hello ${f.name}! I would like to know more about your services.`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-primary mt-6 w-full"
@@ -144,7 +144,7 @@ export default function AboutPage() {
           {/* Journey */}
           <div>
             <Reveal delay={0.08}>
-              <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brass">Safar</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brass">Our Journey</p>
             </Reveal>
             <div className="relative mt-7">
               <div className="absolute bottom-3 left-[21px] top-3 w-[2px] bg-gradient-to-b from-brass via-brass/45 to-transparent" />
@@ -174,11 +174,11 @@ export default function AboutPage() {
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brass">Location</p>
                 <h2 className="mt-3 font-display text-[1.9rem] font-semibold leading-tight">
-                  Office: Pari Chowk ke paas
+                  Office: Near Pari Chowk
                 </h2>
-                <p className="mt-2 text-[14px] text-ink/65">Visit se pehle ek call kar lijiye — team ready rahegi.</p>
+                <p className="mt-2 text-[14px] text-ink/65">Give us a call before visiting — our team will be ready.</p>
               </div>
-              <Link href="/contact" className="btn-primary shrink-0">Contact Karein</Link>
+              <Link href="/contact" className="btn-primary shrink-0">Contact Us</Link>
             </div>
           </Reveal>
           <Reveal delay={0.1}>

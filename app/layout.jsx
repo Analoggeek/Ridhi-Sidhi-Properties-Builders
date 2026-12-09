@@ -15,7 +15,7 @@ export const metadata = {
     template: '%s | Ridhi Sidhi Properties & Builders',
   },
   description:
-    'Ridhi Sidhi Properties & Builders — Sri Ganganagar ki trusted property firm. Plot purchase & registry, plot/home loan assistance, turnkey construction, renovation aur property dealing — sab kuch ek hi chhat ke neeche. GSTIN 08APRPG2966F1ZK.',
+    'Ridhi Sidhi Properties & Builders — Sri Ganganagar’s trusted property firm. Plot purchase & registry, plot/home loan assistance, turnkey construction, renovation and property dealing — everything under one roof. GSTIN 08APRPG2966F1ZK.',
   keywords: [
     'Ridhi Sidhi Properties and Builders',
     'plot purchase Sri Ganganagar',

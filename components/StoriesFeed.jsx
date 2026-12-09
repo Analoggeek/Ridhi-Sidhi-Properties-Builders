@@ -246,9 +246,9 @@ export default function StoriesFeed() {
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brass/15 text-brass">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9z"/></svg>
           </div>
-          <h3 className="mt-5 font-display text-xl font-semibold">Abhi koi story nahi hai</h3>
+          <h3 className="mt-5 font-display text-xl font-semibold">No stories yet</h3>
           <p className="mt-2 text-[13.5px] leading-relaxed text-ink/62">
-            Admin panel se YouTube / Instagram ka link paste karein — turant yahan dikhne lagegi.
+            Fresh site reels and construction updates are on the way — check back soon.
           </p>
         </div>
       )}
@@ -319,7 +319,7 @@ export default function StoriesFeed() {
                   />
                 ) : (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8 text-center">
-                    <p className="text-[14px] text-cream/70">Ye link embedded playback support nahi karta.</p>
+                    <p className="text-[14px] text-cream/70">This link does not support embedded playback.</p>
                     <a href={openStory.url} target="_blank" rel="noopener noreferrer" className="btn-brass">
                       Original Link Par Dekhein
                     </a>
@@ -348,7 +348,7 @@ export default function StoriesFeed() {
                   rel="noopener noreferrer"
                   className="btn border border-white/15 px-5 py-2.5 text-[12px] font-bold text-cream/80 hover:border-white/40"
                 >
-                  Original par kholein ↗
+                  Open original ↗
                 </a>
               </div>
             </motion.div>

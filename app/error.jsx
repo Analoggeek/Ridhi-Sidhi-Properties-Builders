@@ -13,19 +13,19 @@ export default function ErrorPage({ error, reset }) {
           </svg>
         </div>
         <h1 className="mt-7 font-display text-[1.9rem] font-semibold leading-tight text-ink">
-          Kuch technical problem aa gayi
+          Something went wrong
         </h1>
         <p className="mt-3 text-[14.5px] leading-relaxed text-ink/65">
-          Page load karne mein dikkat hui. Refresh karke dobara koshish karein —
-          ya seedha WhatsApp par baat karein, hum madad karenge.
+          The page failed to load. Please refresh and try again —
+          or message us on WhatsApp and we will help.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
           <button onClick={reset} className="btn-primary">
-            Dobara Koshish Karein
+            Try Again
           </button>
           <Link href="/" className="btn-ghost">Home Page</Link>
           <a
-            href="https://wa.me/917454077778?text=Website%20par%20kuch%20problem%20aa%20rahi%20hai."
+            href="https://wa.me/917454077778?text=I%20am%20facing%20an%20issue%20on%20the%20website."
             target="_blank"
             rel="noopener noreferrer"
             className="btn bg-[#25D366] px-7 py-4 text-white hover:brightness-110"

@@ -49,7 +49,7 @@ export default function Footer() {
       {/* Brand marquee */}
       <div className="border-b border-white/10 py-7">
         <p className="mb-5 text-center text-[10px] font-bold uppercase tracking-[0.42em] text-cream/45">
-          Har material branded — UltraTech, Tata Steel, Astral, Jaquar, Finolex
+          Only branded material — UltraTech, Tata Steel, Astral, Jaquar, Finolex
         </p>
         <Marquee speed={42}>
           {BRANDS.map((b) => (
@@ -69,8 +69,8 @@ export default function Footer() {
           <div>
             <Logo light />
             <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-cream/65">
-              Plot purchase, loan assistance, turnkey construction aur property dealing —
-              Sri Ganganagar ki bharosemand firm.
+              Plot purchase, loan assistance, turnkey construction and property dealing —
+              Sri Ganganagar’s trusted firm.
             </p>
             <div className="mt-5 flex gap-3">
               <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"

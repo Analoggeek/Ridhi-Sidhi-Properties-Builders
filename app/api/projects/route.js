@@ -20,6 +20,7 @@ export async function POST(req) {
     location: body.location || 'Sri Ganganagar, Rajasthan',
     description: body.description || '',
     features: (body.features || '').split(',').map((f) => f.trim()).filter(Boolean),
+    image: (body.image || '').trim(),
     lat: parseFloat(body.lat) || 29.9227,
     lng: parseFloat(body.lng) || 73.878,
     featured: !!body.featured,
@@ -36,9 +37,9 @@ export async function PUT(req) {
   const db = await readDB();
   const project = db.projects.find((p) => p.id === body.id);
   if (!project) return NextResponse.json({ error: 'Not found' }, { status: 404 });
-  const fields = ['title', 'status', 'size', 'location', 'description', 'tone'];
+  const fields = ['title', 'status', 'size', 'location', 'description', 'tone', 'image'];
   fields.forEach((f) => {
-    if (body[f] !== undefined) project[f] = body[f];
+    if (body[f] !== undefined) project[f] = f === 'image' ? String(body[f]).trim() : body[f];
   });
   if (body.features !== undefined) {
     project.features = Array.isArray(body.features)
