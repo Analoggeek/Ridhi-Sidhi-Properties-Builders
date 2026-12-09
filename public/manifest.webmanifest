@@ -1,0 +1,43 @@
+{
+  "name": "Ridhi Sidhi Properties & Builders",
+  "short_name": "Ridhi Sidhi",
+  "description": "Plots, loans & turnkey construction in Sri Ganganagar. Stone Farmhouse coming soon.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F2E8",
+  "theme_color": "#14110D",
+  "categories": ["business", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Stories", "url": "/stories" },
+    { "name": "Contact", "url": "/contact" },
+    { "name": "Projects", "url": "/projects" }
+  ]
+}
