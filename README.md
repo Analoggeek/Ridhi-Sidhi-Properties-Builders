@@ -40,6 +40,24 @@ npm start
 > Brand logos/icons/OG-image regenerate karne ke liye: `npm run icons`
 > (source images `image-search/` folder mein hain)
 
+## ▲ Deploy on Vercel
+
+Repo connect karte hi Vercel auto-detect karta hai (Next.js). Build out-of-the-box
+chalta hai.
+
+**Vercel dashboard mein 2 cheezein zaroor check karein:**
+1. **Settings → Git → Production Branch = `main`** (warna sirf preview banti rahegi)
+2. **Settings → Deployment Protection → Vercel Authentication OFF** (warna site
+   par Vercel login page dikhega — "site chal nahi rahi" wahi hai)
+
+**Data persistence (stories/projects/admin edits):**
+- Default: built-in seed + in-memory — site chalti hai, admin demo ke liye best.
+- **Recommended:** free [Upstash Redis](https://upstash.com) (ya Vercel KV) bana kar
+  2 env vars add karein — phir admin ke saare edits permanently save honge:
+  - `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`
+  - (ya `KV_REST_API_URL` + `KV_REST_API_TOKEN`)
+- Admin password env var se bhi set kar sakte hain: `ADMIN_PASSWORD`
+
 ---
 
 ## 🔐 Admin Panel

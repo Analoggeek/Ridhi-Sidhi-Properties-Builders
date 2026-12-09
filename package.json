@@ -2,6 +2,9 @@
   "name": "ridhi-sidhi-properties-builders",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=18.17.0"
+  },
   "description": "Ridhi Sidhi Properties & Builders — Plots, loans & turnkey construction in Sri Ganganagar. 3D motion website + PWA.",
   "scripts": {
     "dev": "next dev -H 0.0.0.0",

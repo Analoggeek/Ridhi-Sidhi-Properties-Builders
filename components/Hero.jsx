@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import dynamic from 'next/dynamic';
+import ErrorBoundary from './ErrorBoundary';
 import { MagneticButton } from './Reveal';
 
 const Hero3D = dynamic(() => import('./Hero3D'), {
@@ -11,6 +12,24 @@ const Hero3D = dynamic(() => import('./Hero3D'), {
     <div className="absolute inset-0 bg-gradient-to-b from-[#f5e3bd] via-[#e8d3a8] to-[#8fae72]" />
   ),
 });
+
+/* Static fallback if WebGL/3D fails — hero always looks intentional */
+const HeroFallback = (
+  <div className="absolute inset-0 bg-gradient-to-b from-[#f5e3bd] via-[#e0c894] to-[#7da062]">
+    <div className="absolute inset-0 bg-blueprint opacity-60" />
+    <div className="absolute bottom-24 right-[8%] hidden w-[46%] max-w-lg lg:block">
+      <svg viewBox="0 0 400 260" className="w-full opacity-70">
+        <g stroke="#24402F" strokeWidth="3" fill="none" strokeLinecap="round">
+          <path d="M40 200h320" />
+          <path d="M90 200v-70l60-46 60 46v70" />
+          <path d="M130 200v-38h40v38" />
+          <rect x="240" y="140" width="70" height="60" rx="4" />
+          <circle cx="335" cy="180" r="14" />
+        </g>
+      </svg>
+    </div>
+  </div>
+);
 
 const SPECS = [
   { k: 'Plot Size', v: '40 × 125' },
@@ -22,8 +41,10 @@ const SPECS = [
 export default function Hero() {
   return (
     <section className="relative min-h-[100svh] w-full overflow-hidden bg-[#e9d3a7]">
-      {/* 3D canvas */}
-      <Hero3D />
+      {/* 3D canvas (with static fallback if WebGL unavailable) */}
+      <ErrorBoundary fallback={HeroFallback}>
+        <Hero3D />
+      </ErrorBoundary>
 
       {/* Warm gradient scrims for readability */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/60 via-ink/10 to-transparent" />
