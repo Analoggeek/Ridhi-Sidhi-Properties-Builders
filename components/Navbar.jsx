@@ -28,7 +28,7 @@ function Wordmark({ dark }) {
     <Link href="/" className="flex items-center gap-2.5">
       <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-[2.5px] shadow-soft">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/logo-mark.png" alt="Ridhi Sidhi Properties & Builders" className="h-full w-full object-contain" draggable="false" />
+        <img src="/brand/logo-emblem.png" alt="Ridhi Sidhi Properties & Builders" className="h-full w-full object-contain" draggable="false" />
       </span>
       <div className="leading-tight">
         <p className={`font-display text-[15px] font-semibold tracking-tight ${dark ? 'text-ink' : 'text-cream'}`}>

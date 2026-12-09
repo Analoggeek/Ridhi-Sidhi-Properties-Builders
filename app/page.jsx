@@ -1,9 +1,8 @@
 import Link from 'next/link';
-import { ArrowUpRight, Sparkles, Building2, ShieldCheck, Store, Hammer, LandPlot, BadgeCheck, Phone } from 'lucide-react';
+import { Sparkles, Building2, ShieldCheck, Store, Hammer, LandPlot, BadgeCheck, Phone } from 'lucide-react';
 import Hero from '@/components/Hero';
 import BrandStrip from '@/components/BrandStrip';
 import { Reveal, WordReveal, SectionHeading, MagneticButton, Marquee, Counter, TiltCard } from '@/components/Reveal';
-import { readDB } from '@/lib/store';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,17 +31,7 @@ const steps = [
   { n: '04', title: 'Construction & Handover', desc: 'Supervised construction with on-time handover.' },
 ];
 
-const statusChip = (s) => {
-  const v = String(s || '').toLowerCase();
-  if (v.includes('coming')) return 'bg-brass text-white';
-  if (v.includes('progress') || v.includes('construction')) return 'bg-amber-500 text-white';
-  return 'bg-emerald-500 text-white';
-};
-
-export default async function HomePage() {
-  const db = await readDB();
-  const projects = (db.projects || []).slice(0, 4);
-
+export default function HomePage() {
   return (
     <>
       <Hero />
@@ -63,7 +52,7 @@ export default async function HomePage() {
       </div>
 
       {/* about / why us */}
-      <section className="relative overflow-hidden bg-cream py-28">
+      <section className="relative overflow-hidden bg-cream py-16 sm:py-28">
         <div className="absolute inset-0 bg-blueprint opacity-40" />
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-14 px-5 lg:grid-cols-2 lg:px-8">
           <div>
@@ -96,7 +85,32 @@ export default async function HomePage() {
               ))}
             </div>
           </div>
-          <TiltCard className="relative min-h-[560px]">
+          {/* mobile: simple stacked cards */}
+          <div className="space-y-4 lg:hidden">
+            <div className="rounded-[22px] bg-gradient-to-br from-brass to-brassDeep p-[2px]">
+              <div className="rounded-[21px] bg-ink p-6">
+                <Building2 size={30} className="text-brassLight" />
+                <p className="mt-4 font-display text-[22px] font-semibold leading-tight text-cream">
+                  Property + Construction, one team.
+                </p>
+                <p className="mt-3 text-[13px] leading-relaxed text-cream/70">
+                  Deals, loans, registry, building and management — coordinated by one firm.
+                </p>
+              </div>
+            </div>
+            <div className="rounded-[22px] border border-ink/10 bg-white p-6 shadow-lift">
+              <div className="flex items-center gap-3">
+                <BadgeCheck size={22} className="shrink-0 text-brass" />
+                <p className="font-display text-[18px] font-semibold text-ink">Clear documentation</p>
+              </div>
+              <p className="mt-2.5 text-[13px] leading-relaxed text-ink-3">
+                Every deal is backed by verified papers and honest guidance.
+              </p>
+            </div>
+          </div>
+
+          {/* lg+: layered composition */}
+          <TiltCard className="relative hidden min-h-[560px] lg:block">
             <div className="absolute left-0 top-0 h-[58%] w-[82%] rounded-[26px] bg-gradient-to-br from-brass to-brassDeep p-[2px]">
               <div className="h-full w-full rounded-[25px] bg-ink p-9">
                 <Building2 size={40} className="text-brassLight" />
@@ -122,79 +136,25 @@ export default async function HomePage() {
       </section>
 
       {/* features */}
-      <section className="bg-cream-2 py-28">
+      <section className="bg-cream-2 py-16 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
             eyebrow="What We Do"
             title="All types of property solutions"
             sub="Six service lines, one accountable team — everything your land, home or investment needs."
           />
-          <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-16 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f) => (
               <Reveal key={f.title}>
-                <TiltCard className="rounded-[26px] border border-ink/8 bg-white p-8 shadow-soft">
+                <TiltCard className="rounded-[22px] border border-ink/8 bg-white p-6 shadow-soft sm:rounded-[26px] sm:p-8">
                   <div
-                    className="flex h-14 w-14 items-center justify-center rounded-2xl"
+                    className="flex h-11 w-11 items-center justify-center rounded-2xl sm:h-14 sm:w-14"
                     style={{ background: 'linear-gradient(135deg, #c99b4e, #a87f3d)' }}
                   >
                     <f.Icon size={24} className="text-white" />
                   </div>
-                  <h3 className="mt-6 font-display text-[21px] font-semibold tracking-tight text-ink">{f.title}</h3>
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-ink-3">{f.desc}</p>
-                </TiltCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* projects preview */}
-      <section className="bg-cream py-28">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-8">
-            <SectionHeading
-              center={false}
-              eyebrow="Our Projects"
-              title="Where we are building"
-              sub="A quick look at current and upcoming work across Sri Ganganagar."
-            />
-            <MagneticButton as={Link} href="/projects" className="btn-brass px-7 py-4 text-[14px]">
-              View All Projects <ArrowUpRight size={16} />
-            </MagneticButton>
-          </div>
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {projects.map((p, i) => (
-              <Reveal key={p.id || i} delay={i * 0.08}>
-                <TiltCard className="group overflow-hidden rounded-[24px] border border-ink/8 bg-white shadow-soft">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    {p.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={p.image}
-                        alt={p.title}
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div
-                        className="absolute inset-0"
-                        style={{ background: i % 2 ? 'linear-gradient(135deg,#6b5b45,#b08d57)' : 'linear-gradient(135deg,#2e2a22,#8f6a34)' }}
-                      >
-                        <div className="absolute inset-0 bg-blueprint opacity-25" />
-                        <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-white/10" />
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink/55 to-transparent opacity-70" />
-                    <div className="absolute left-3.5 top-3.5">
-                      <span className={`rounded-full px-3 py-1.5 text-[9.5px] font-bold uppercase tracking-[0.22em] ${statusChip(p.status)}`}>
-                        {p.status}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-display text-[18px] font-semibold tracking-tight text-ink">{p.title}</h3>
-                    <p className="mt-1.5 text-[12.5px] font-medium text-ink-3">{p.location}</p>
-                  </div>
+                  <h3 className="mt-4 font-display text-[18px] font-semibold tracking-tight text-ink sm:mt-6 sm:text-[21px]">{f.title}</h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-ink-3 sm:mt-3 sm:text-[14.5px]">{f.desc}</p>
                 </TiltCard>
               </Reveal>
             ))}
@@ -206,7 +166,7 @@ export default async function HomePage() {
       <BrandStrip />
 
       {/* process */}
-      <section className="bg-cream-2 py-28">
+      <section className="bg-cream-2 py-16 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
             eyebrow="How We Work"
@@ -249,7 +209,7 @@ export default async function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden bg-brass py-28">
+      <section className="relative overflow-hidden bg-brass py-16 sm:py-28">
         <div className="absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-white/10 blur-2xl" />
         <div className="absolute -bottom-28 -left-20 h-[360px] w-[360px] rounded-full bg-ink/10 blur-2xl" />
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">

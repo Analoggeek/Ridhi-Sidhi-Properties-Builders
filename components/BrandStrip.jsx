@@ -45,13 +45,13 @@ function BrandCard({ b }) {
   const [imgOk, setImgOk] = useState(true);
 
   return (
-    <div className="card-3d group flex min-w-[240px] shrink-0 flex-col items-center overflow-hidden p-7 text-center">
-      <div className="flex h-20 w-full items-center justify-center rounded-2xl border border-ink/8 bg-gradient-to-b from-white to-cream px-4">
+    <div className="card-3d group flex min-w-[186px] shrink-0 flex-col items-center overflow-hidden p-4 text-center sm:min-w-[240px] sm:p-7">
+      <div className="flex h-14 w-full items-center justify-center rounded-2xl border border-ink/8 bg-gradient-to-b from-white to-cream px-3 sm:h-20 sm:px-4">
         {imgOk ? (
           <img
             src={b.logo}
             alt={`${b.name} logo`}
-            className="max-h-14 w-auto max-w-[150px] object-contain transition-transform duration-500 group-hover:scale-110"
+            className="max-h-10 w-auto max-w-[110px] object-contain transition-transform duration-500 group-hover:scale-110 sm:max-h-14 sm:max-w-[150px]"
             onError={() => setImgOk(false)}
             loading="lazy"
           />
@@ -64,31 +64,31 @@ function BrandCard({ b }) {
           </span>
         )}
       </div>
-      <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.28em] text-brass">{b.tag}</p>
-      <p className="mt-1.5 text-[13px] font-semibold text-ink">{b.name}</p>
-      <p className="mt-1.5 text-[12px] leading-relaxed text-ink/58">{b.desc}</p>
+      <p className="mt-3 text-[9px] font-bold uppercase tracking-[0.24em] text-brass sm:mt-4 sm:text-[10px]">{b.tag}</p>
+      <p className="mt-1 text-[12px] font-semibold text-ink sm:mt-1.5 sm:text-[13px]">{b.name}</p>
+      <p className="mt-1 hidden text-[11px] leading-relaxed text-ink/58 sm:mt-1.5 sm:block sm:text-[12px]">{b.desc}</p>
     </div>
   );
 }
 
 export default function BrandStrip() {
   return (
-    <section className="relative overflow-hidden bg-cream px-5 py-24 lg:px-8">
+    <section className="relative overflow-hidden bg-cream px-5 py-14 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <Reveal>
           <div className="text-center">
             <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brass">Materials We Trust</p>
-            <h2 className="mx-auto mt-4 max-w-2xl font-display text-4xl font-semibold leading-[1.1] sm:text-5xl">
+            <h2 className="mx-auto mt-4 max-w-2xl font-display text-[1.85rem] font-semibold leading-[1.12] sm:text-4xl lg:text-5xl">
               Only <span className="text-brass">trusted brands</span> — zero compromise
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-ink/68">
+            <p className="mx-auto mt-4 max-w-xl text-[13.5px] leading-relaxed text-ink/68 sm:mt-5 sm:text-[15px]">
               Every brick, every steel bar, every pipe — from certified brands. Because your home is not built just for today, it is built for generations.
             </p>
           </div>
         </Reveal>
       </div>
 
-      <div className="mt-14 space-y-6">
+      <div className="mt-9 space-y-6 sm:mt-12">
         <Marquee speed={46}>
           {BRANDS.map((b) => (
             <BrandCard key={b.name} b={b} />

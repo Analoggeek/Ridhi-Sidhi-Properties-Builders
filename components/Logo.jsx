@@ -10,7 +10,7 @@ export function LogoMark({ size = 44, className = '' }) {
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/brand/logo-mark.png"
+        src="/brand/logo-emblem.png"
         alt="Ridhi Sidhi Properties & Builders"
         className="h-full w-full object-contain"
         draggable="false"
