@@ -24,20 +24,17 @@ const bottomLinks = [
 ];
 
 function Wordmark({ dark }) {
+  /* Full logo exactly as supplied — emblem + RIDHI SIDHI + PROPERTIES + tagline,
+     never cropped or split. */
   return (
-    <Link href="/" className="flex items-center gap-2.5">
-      <span className="glass-light flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[14px] p-[3px]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/logo-emblem.png" alt="Ridhi Sidhi Properties & Builders" className="h-full w-full object-contain" draggable="false" />
-      </span>
-      <div className="leading-tight">
-        <p className={`font-display text-[15px] font-semibold tracking-tight ${dark ? 'text-ink' : 'text-cream'}`}>
-          Ridhi Sidhi
-        </p>
-        <p className={`text-[8.5px] font-bold uppercase tracking-[0.28em] ${dark ? 'text-ink-3' : 'text-cream/70'}`}>
-          Properties & Builders
-        </p>
-      </div>
+    <Link href="/" className="flex items-center">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/logo-full.png"
+        alt="Ridhi Sidhi Properties & Builders — Building Your Better Tomorrow"
+        className="h-[52px] w-auto object-contain drop-shadow-[0_2px_10px_rgba(20,50,120,0.18)] sm:h-[60px]"
+        draggable="false"
+      />
     </Link>
   );
 }
