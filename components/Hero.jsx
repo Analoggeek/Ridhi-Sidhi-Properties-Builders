@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import ErrorBoundary from './ErrorBoundary';
 import { MagneticButton } from './Reveal';
+import HeroHUD from './HeroHUD';
 import { heroProgress, heroDrag } from '@/lib/heroScroll';
 
 const Hero3D = dynamic(() => import('./Hero3D'), {
@@ -27,6 +28,7 @@ const PHASES = [
   {
     at: 0,
     kicker: 'Sri Ganganagar · Rajasthan',
+    q: 'EST. SRI GANGANAGAR',
     title: ['Plots, Loans & Homes —', 'all under one roof.'],
     body: 'Plot purchase & registry, loan assistance and turnkey construction — with Sri Ganganagar’s own trusted firm.',
     intro: true,
@@ -34,18 +36,21 @@ const PHASES = [
   {
     at: 0.38,
     kicker: 'Stone Farmhouse · Under Construction',
+    q: 'Q2 2025',
     title: ['Built from the ground up —', 'with certified materials.'],
     body: 'UltraTech cement, Tata Steel, Astral pipes and Jaquar fittings — only branded material goes into your home.',
   },
   {
     at: 0.62,
     kicker: 'Quality Construction',
+    q: 'Q3 2025',
     title: ['Supervised daily,', 'delivered on time.'],
     body: 'Our own team checks every stage — foundation, structure, plumbing and finishing. Weekly updates on your phone.',
   },
   {
     at: 0.84,
     kicker: 'Stone Farmhouse · Coming Soon',
+    q: 'Q1 2026',
     title: ['Private Pool. Garden.', '40 × 125.'],
     body: 'Peaceful greenery, swimming pool, covered parking and signature stone elevation. Site visits are free — the decision is yours.',
     cta: true,
@@ -119,6 +124,8 @@ export default function Hero() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/55 via-ink/5 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-cream/70 via-cream/20 to-transparent" />
 
+        <HeroHUD />
+
         {/* Phase HUD */}
         <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-36 pt-28 sm:pb-28 lg:justify-center lg:pb-24 lg:pt-24">
           <div className="max-w-2xl">
@@ -130,14 +137,9 @@ export default function Hero() {
                 exit={{ opacity: 0, y: -26, filter: 'blur(8px)' }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="inline-flex items-center gap-2.5 rounded-full border border-cream/25 bg-ink/35 px-4 py-2 backdrop-blur-md">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="absolute h-full w-full animate-pulseDot rounded-full bg-brassLight" />
-                  </span>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.32em] text-cream/95">
-                    {PHASES[phase].kicker}
-                  </span>
-                </div>
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.38em] text-brassLight sm:text-[11px]">
+                  {PHASES[phase].q || PHASES[phase].kicker}
+                </p>
 
                 {PHASES[phase].intro ? (
                   <h1 className="mt-5 font-display text-[clamp(2.15rem, 6.5vw, 5.2rem)] font-semibold leading-[0.99] tracking-tight text-cream drop-shadow-[0_10px_35px_rgba(20,17,13,0.45)]">
@@ -183,32 +185,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Progress rail */}
-        <div className="absolute right-6 top-1/2 z-10 hidden h-[46%] -translate-y-1/2 lg:block">
-          <div className="relative h-full w-[2px] rounded-full bg-cream/25">
-            <div
-              ref={railDotRef}
-              className="absolute -left-[5px] h-3 w-3 rounded-full border-2 border-cream bg-brass shadow-brass"
-              style={{ top: '0%' }}
-            />
-            {PHASES.map((p, i) => (
-              <div
-                key={i}
-                className="absolute -right-1 flex -translate-y-1/2 items-center gap-2"
-                style={{ top: `${p.at * 100}%` }}
-              >
-                <span className={`h-px w-3 ${phase >= i ? 'bg-brass' : 'bg-cream/30'}`} />
-                <span className={`text-[9px] font-bold uppercase tracking-[0.22em] ${phase >= i ? 'text-brassLight' : 'text-cream/45'}`}>
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 rotate-90 whitespace-nowrap text-center text-[9px] font-bold uppercase tracking-[0.42em] text-cream/60">
-            Scroll Film
-          </p>
-        </div>
-
         <div className="pointer-events-none absolute bottom-32 right-6 hidden lg:block">
           <div className="flex items-center gap-2 rounded-full border border-cream/25 bg-ink/30 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-cream/85 backdrop-blur-md">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -218,18 +194,6 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="absolute bottom-10 left-1/2 z-10 hidden -translate-x-1/2 lg:block">
-          <div className="flex flex-col items-center gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-cream/75">Scroll</span>
-            <div className="h-11 w-[26px] rounded-full border-2 border-cream/35 p-1">
-              <motion.div
-                animate={{ y: [0, 18, 0], opacity: [1, 0.2, 1] }}
-                transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                className="h-2 w-2 rounded-full bg-brass"
-              />
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import '@fontsource-variable/manrope';
+import WelcomeScreen from '@/components/WelcomeScreen';
 import '@fontsource-variable/fraunces';
 import './globals.css';
 import Navbar from '@/components/Navbar';
@@ -118,6 +119,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="grain">
+      <WelcomeScreen />
         <SmoothScroll>
           <Navbar />
           <main>{children}</main>
