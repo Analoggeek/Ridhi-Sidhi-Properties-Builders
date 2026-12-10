@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Sparkles, Building2, ShieldCheck, Store, Hammer, LandPlot, BadgeCheck, Phone } from 'lucide-react';
 import Hero from '@/components/Hero';
 import BrandStrip from '@/components/BrandStrip';
+import TinyWorkers from '@/components/TinyWorkers';
 import { Reveal, WordReveal, SectionHeading, MagneticButton, Marquee, Counter, TiltCard } from '@/components/Reveal';
 
 export const dynamic = 'force-dynamic';
@@ -52,8 +53,9 @@ export default function HomePage() {
       </div>
 
       {/* about / why us */}
-      <section className="relative overflow-hidden bg-cream py-16 sm:py-28">
+      <section className="relative overflow-hidden bg-cream pb-24 pt-16 sm:pb-32 sm:pt-28">
         <div className="absolute inset-0 bg-blueprint opacity-40" />
+        <TinyWorkers count={3} seed={3} />
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-14 px-5 lg:grid-cols-2 lg:px-8">
           <div>
             <Reveal>
@@ -136,7 +138,8 @@ export default function HomePage() {
       </section>
 
       {/* features */}
-      <section className="bg-cream-2 py-16 sm:py-28">
+      <section className="relative overflow-hidden bg-cream-2 pb-24 pt-16 sm:pb-32 sm:pt-28">
+        <TinyWorkers count={2} seed={7} />
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
             eyebrow="What We Do"
@@ -166,7 +169,8 @@ export default function HomePage() {
       <BrandStrip />
 
       {/* process */}
-      <section className="bg-cream-2 py-16 sm:py-28">
+      <section className="relative overflow-hidden bg-cream-2 pb-24 pt-16 sm:pb-32 sm:pt-28">
+        <TinyWorkers count={3} seed={11} />
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
             eyebrow="How We Work"
@@ -209,8 +213,9 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden bg-brass py-16 sm:py-28">
+      <section className="relative overflow-hidden bg-brass pb-24 pt-16 sm:pb-32 sm:pt-28">
         <div className="absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-white/10 blur-2xl" />
+        <TinyWorkers count={2} seed={19} />
         <div className="absolute -bottom-28 -left-20 h-[360px] w-[360px] rounded-full bg-ink/10 blur-2xl" />
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
           <div className="max-w-3xl">
@@ -225,7 +230,7 @@ export default function HomePage() {
                 <MagneticButton as={Link} href="/contact" className="btn bg-ink px-9 py-5 text-[15px] font-semibold text-cream hover:bg-ink-2">
                   Book Free Site Visit
                 </MagneticButton>
-                <MagneticButton as="a" href="tel:+917454077778" className="btn border-2 border-white/40 px-9 py-5 text-[15px] font-semibold text-white hover:bg-white/12">
+                <MagneticButton as="a" href="tel:+917454077778" className="btn glass px-9 py-5 text-[15px] font-semibold text-white hover:bg-white/20">
                   <Phone size={16} className="mr-2 inline" /> +91 74540 77778
                 </MagneticButton>
               </div>

@@ -261,3 +261,48 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ------- Hero HUD (construction film) ------- */
+.hud-dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  border: 1px solid rgba(246, 241, 231, 0.55);
+  background: rgba(246, 241, 231, 0.18);
+  transition: all 0.45s ease;
+}
+.hud-timeline li.is-on .hud-dot {
+  background: var(--color-brass, #d9a22e);
+  border-color: rgba(234, 200, 120, 0.95);
+}
+.hud-timeline li.is-now .hud-dot {
+  box-shadow: 0 0 12px rgba(226, 196, 124, 0.9);
+  transform: rotate(45deg) scale(1.25);
+}
+.hud-timeline li.is-on span {
+  color: rgba(246, 241, 231, 0.98);
+}
+.hud-hint-bar {
+  display: inline-block;
+  width: 26px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(226, 196, 124, 0.95), transparent);
+  animation: hintSlide 1.6s ease-in-out infinite;
+}
+@keyframes hintSlide {
+  0% { transform: translateX(-6px); opacity: 0.35; }
+  50% { transform: translateX(6px); opacity: 1; }
+  100% { transform: translateX(-6px); opacity: 0.35; }
+}
+
+/* ------- Tiny wandering workers ------- */
+@keyframes tinyStroll {
+  0% { margin-left: 0; }
+  100% { margin-left: var(--drift, 12vw); }
+}
+@keyframes tinyBob {
+  0%, 100% { margin-bottom: 0; }
+  50% { margin-bottom: 2.5px; }
+}
