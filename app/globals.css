@@ -297,12 +297,41 @@ body {
   100% { transform: translateX(-6px); opacity: 0.35; }
 }
 
-/* ------- Tiny wandering workers ------- */
+/* ------- Tiny 3D wandering workers ------- */
 @keyframes tinyStroll {
   0% { margin-left: 0; }
-  100% { margin-left: var(--drift, 12vw); }
+  16% { margin-left: calc(var(--drift, 12vw) * 0.28); }
+  24% { margin-left: calc(var(--drift, 12vw) * 0.28); }
+  46% { margin-left: var(--drift, 12vw); }
+  58% { margin-left: var(--drift, 12vw); }
+  80% { margin-left: calc(var(--drift, 12vw) * -0.1); }
+  100% { margin-left: 0; }
 }
 @keyframes tinyBob {
   0%, 100% { margin-bottom: 0; }
   50% { margin-bottom: 2.5px; }
+}
+@keyframes tinyDig {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  28% { transform: rotate(-8deg) translateY(1.5px); }
+  52% { transform: rotate(4deg) translateY(0); }
+}
+
+/* ------- Welcome builder: 2-frame wave flipbook + sway ------- */
+.builder-frame {
+  animation-duration: 1.2s;
+  animation-timing-function: steps(1, end);
+  animation-iteration-count: infinite;
+}
+.frame-rest { animation-name: frameA; }
+.frame-wave { animation-name: frameB; }
+@keyframes frameA { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes frameB { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+.builder-sway { animation: builderSway 3.4s ease-in-out infinite; }
+@keyframes builderSway {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .builder-frame, .builder-sway, [style*="tinyStroll"], [style*="tinyDig"] { animation: none !important; }
 }

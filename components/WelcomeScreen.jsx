@@ -76,13 +76,22 @@ export default function WelcomeScreen() {
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="relative"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/welcome-builder.png"
-                alt="Ridhi Sidhi builder character welcoming you"
-                className="mx-auto h-[38vh] max-h-[330px] w-auto rounded-[28px] object-contain drop-shadow-[0_28px_60px_rgba(30,40,80,0.25)]"
-                draggable="false"
-              />
+              <div className="builder-sway relative mx-auto w-full max-w-[540px] drop-shadow-[0_28px_60px_rgba(30,40,80,0.25)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/welcome-builder.png"
+                  alt="Ridhi Sidhi builder character welcoming you"
+                  className="builder-frame frame-rest block h-auto w-full"
+                  draggable="false"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/welcome-builder-wave.png"
+                  alt=""
+                  className="builder-frame frame-wave absolute inset-0 h-full w-full object-contain"
+                  draggable="false"
+                />
+              </div>
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Reveal, TiltCard, SectionHeading, Marquee } from '@/components/Reveal';
+import TinyWorkers from '@/components/TinyWorkers';
 
 export const metadata = {
   title: 'Services — Plot, Loan, Construction & Property Dealing',
@@ -91,6 +92,7 @@ export default function ServicesPage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-ink px-5 pb-14 pt-32 text-cream lg:px-8">
+        <TinyWorkers count={2} seed={9} />
         <div className="pointer-events-none absolute inset-0 bg-blueprint" />
         <div className="relative mx-auto max-w-7xl">
           <Reveal>
