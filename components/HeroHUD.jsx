@@ -45,7 +45,7 @@ export default function HeroHUD() {
         if (dashRef.current) dashRef.current.style.top = `${top.toFixed(2)}%`;
         if (heightRef.current) heightRef.current.textContent = `${h.toFixed(1)} M`;
         if (topTagRef.current) topTagRef.current.textContent = `G+1 · ${h.toFixed(1)} M`;
-        if (lvlRef.current) lvlRef.current.textContent = String(Math.min(2, Math.floor(p * 2.999)));
+        if (lvlRef.current) lvlRef.current.textContent = String(p < 0.28 ? 0 : p < 0.5 ? 1 : 2);
         if (bricksRef.current) bricksRef.current.textContent = Math.round(64200 * p).toLocaleString('en-IN');
         if (cementRef.current) cementRef.current.textContent = (148 * p).toFixed(1);
         if (steelRef.current) steelRef.current.textContent = (9.4 * p).toFixed(2);

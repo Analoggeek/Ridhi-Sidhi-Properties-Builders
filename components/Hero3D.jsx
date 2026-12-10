@@ -20,7 +20,7 @@ const smoothstep = (a, b, x) => {
 
 /* Wraps scene parts and builds them in at a scroll range.
    mode: 'rise' (grow up from ground) | 'pop' (scale in) | 'grow' (spread flat) */
-function Build({ range, out, mode = 'rise', children }) {
+function Build({ range, out, mode = 'rise', dropFrom = 30, children }) {
   const ref = useRef();
   useFrame(() => {
     if (!ref.current) return;
@@ -30,7 +30,10 @@ function Build({ range, out, mode = 'rise', children }) {
     const e = g < 0.001 ? 0.001 : g;
     if (mode === 'rise') ref.current.scale.set(1, e, 1);
     else if (mode === 'pop') ref.current.scale.setScalar(e);
-    else ref.current.scale.set(e, 1, e);
+    else if (mode === 'drop') {
+      ref.current.scale.setScalar(1);
+      ref.current.position.y = (1 - e) * dropFrom;
+    } else ref.current.scale.set(e, 1, e);
     ref.current.visible = g > 0.002;
   });
   return <group ref={ref}>{children}</group>;
@@ -71,6 +74,7 @@ function StoneHouse() {
   const stone = { color: '#c9b291', roughness: 0.92, metalness: 0.02 };
   const stoneDark = { color: '#a88e6d', roughness: 0.95 };
   const roof = { color: '#3c3833', roughness: 0.7, metalness: 0.12 };
+  const slab = { color: '#d8c6a4', roughness: 0.85 };
   const glass = {
     color: '#223642',
     roughness: 0.12,
@@ -82,17 +86,23 @@ function StoneHouse() {
   return (
     <group position={[0, 0, -12]}>
       {/* foundation */}
-      <Build range={[0.12, 0.24]}>
+      <Build range={[0.12, 0.2]}>
         <mesh position={[0, 0.5, 0]} castShadow receiveShadow>
           <boxGeometry args={[50, 1, 30]} />
           <meshStandardMaterial color="#b5a184" roughness={0.95} />
         </mesh>
       </Build>
 
-      {/* main structure */}
-      <Build range={[0.18, 0.42]}>
-        <mesh position={[0, 7, 0]} castShadow receiveShadow>
-          <boxGeometry args={[46, 14, 26]} />
+      {/* ground floor — walls rise in two staggered halves */}
+      <Build range={[0.18, 0.28]}>
+        <mesh position={[-11.5, 4.5, 0]} castShadow receiveShadow>
+          <boxGeometry args={[23, 9, 26]} />
+          <meshStandardMaterial {...stone} />
+        </mesh>
+      </Build>
+      <Build range={[0.22, 0.32]}>
+        <mesh position={[11.5, 4.5, 0]} castShadow receiveShadow>
+          <boxGeometry args={[23, 9, 26]} />
           <meshStandardMaterial {...stone} />
         </mesh>
         <mesh position={[0, 2.2, 13.1]} castShadow>
@@ -101,24 +111,76 @@ function StoneHouse() {
         </mesh>
       </Build>
 
-      {/* roof */}
-      <Build range={[0.38, 0.53]} mode="pop">
-        <mesh position={[0, 15, 0]} castShadow>
+      {/* first-floor slab — the crane lowers it into place */}
+      <Build range={[0.3, 0.4]} mode="drop" dropFrom={30}>
+        <mesh position={[0, 9.6, 0]} castShadow receiveShadow>
+          <boxGeometry args={[50, 1.8, 30]} />
+          <meshStandardMaterial {...slab} />
+        </mesh>
+      </Build>
+
+      {/* first floor — walls rise */}
+      <Build range={[0.36, 0.46]}>
+        <mesh position={[-11.5, 15, 0]} castShadow receiveShadow>
+          <boxGeometry args={[23, 9, 26]} />
+          <meshStandardMaterial {...stone} />
+        </mesh>
+      </Build>
+      <Build range={[0.4, 0.5]}>
+        <mesh position={[11.5, 15, 0]} castShadow receiveShadow>
+          <boxGeometry args={[23, 9, 26]} />
+          <meshStandardMaterial {...stone} />
+        </mesh>
+      </Build>
+
+      {/* roof — lowered from above by the crane */}
+      <Build range={[0.5, 0.6]} mode="drop" dropFrom={36}>
+        <mesh position={[0, 20.7, 0]} castShadow>
           <boxGeometry args={[50, 2.4, 30]} />
           <meshStandardMaterial {...roof} />
         </mesh>
-        <mesh position={[0, 16.8, 0]} castShadow>
+        <mesh position={[0, 22.5, 0]} castShadow>
           <boxGeometry args={[30, 1.6, 18]} />
           <meshStandardMaterial {...roof} />
         </mesh>
-        <mesh position={[16, 18.5, -4]} castShadow>
+      </Build>
+      <Build range={[0.58, 0.64]}>
+        <mesh position={[16, 24.6, -4]} castShadow>
           <boxGeometry args={[3.4, 6, 3.4]} />
           <meshStandardMaterial {...stoneDark} />
         </mesh>
       </Build>
 
+      {/* scaffolding — wraps the structure mid-build, comes down when finishing starts */}
+      <Build range={[0.2, 0.27]} out={[0.6, 0.7]}>
+        {[-24, -8, 8, 24].map((x) => (
+          <mesh key={`f${x}`} position={[x, 11, 15.2]} castShadow>
+            <boxGeometry args={[0.7, 22, 0.7]} />
+            <meshStandardMaterial color="#d9a22e" roughness={0.6} metalness={0.3} />
+          </mesh>
+        ))}
+        {[-24, -8, 8, 24].map((x) => (
+          <mesh key={`b${x}`} position={[x, 11, -15.2]} castShadow>
+            <boxGeometry args={[0.7, 22, 0.7]} />
+            <meshStandardMaterial color="#d9a22e" roughness={0.6} metalness={0.3} />
+          </mesh>
+        ))}
+        {[5.5, 11, 16.5].map((y) => (
+          <mesh key={`pf${y}`} position={[0, y, 15.2]} castShadow>
+            <boxGeometry args={[50, 0.6, 2.8]} />
+            <meshStandardMaterial color="#c9a23f" roughness={0.7} />
+          </mesh>
+        ))}
+        {[5.5, 11, 16.5].map((y) => (
+          <mesh key={`pb${y}`} position={[0, y, -15.2]} castShadow>
+            <boxGeometry args={[50, 0.6, 2.8]} />
+            <meshStandardMaterial color="#c9a23f" roughness={0.7} />
+          </mesh>
+        ))}
+      </Build>
+
       {/* side wing */}
-      <Build range={[0.45, 0.6]}>
+      <Build range={[0.44, 0.56]}>
         <group position={[-32, 0, 12]}>
           <mesh position={[0, 5, 0]} castShadow receiveShadow>
             <boxGeometry args={[18, 10, 22]} />
@@ -135,11 +197,11 @@ function StoneHouse() {
         </group>
       </Build>
 
-      {/* porch + windows + door */}
-      <Build range={[0.52, 0.67]} mode="pop">
-        <mesh position={[2, 4.6, 17]} castShadow receiveShadow>
+      {/* porch */}
+      <Build range={[0.56, 0.66]} mode="pop">
+        <mesh position={[2, 4.6, 17]} castShadow>
           <boxGeometry args={[34, 1, 9]} />
-          <meshStandardMaterial color="#d8c6a4" roughness={0.85} />
+          <meshStandardMaterial {...slab} />
         </mesh>
         {[-12, -2, 8, 16].map((x) => (
           <mesh key={x} position={[x, 2.3, 20.5]} castShadow>
@@ -147,9 +209,19 @@ function StoneHouse() {
             <meshStandardMaterial color="#e2d2b2" roughness={0.8} />
           </mesh>
         ))}
+      </Build>
+
+      {/* windows + door — pop in as finishing */}
+      <Build range={[0.62, 0.74]} mode="pop">
         {[-16, -7, 7, 16].map((x) => (
-          <mesh key={`w${x}`} position={[x, 8.4, 13.2]} castShadow>
-            <boxGeometry args={[6, 6.2, 0.6]} />
+          <mesh key={`gw${x}`} position={[x, 5, 13.2]} castShadow>
+            <boxGeometry args={[6, 5.6, 0.6]} />
+            <meshStandardMaterial {...glass} />
+          </mesh>
+        ))}
+        {[-16, -7, 7, 16].map((x) => (
+          <mesh key={`fw${x}`} position={[x, 15, 13.2]} castShadow>
+            <boxGeometry args={[6, 5.6, 0.6]} />
             <meshStandardMaterial {...glass} />
           </mesh>
         ))}
@@ -163,35 +235,51 @@ function StoneHouse() {
   );
 }
 
-/* Simple tower crane — rises with the structure, leaves when done */
+/* Simple tower crane — jib swings with the build, hook works the levels */
 function Crane() {
+  const jibRef = useRef();
+  const hookRef = useRef();
+
+  useFrame(() => {
+    const p = heroProgress.current;
+    if (jibRef.current) jibRef.current.rotation.y = -0.3 + smoothstep(0.12, 0.62, p) * 1.5;
+    if (hookRef.current) {
+      const t = smoothstep(0.26, 0.62, p);
+      hookRef.current.position.y = -Math.sin(t * Math.PI) * 17;
+    }
+  });
+
   return (
-    <Build range={[0.1, 0.26]} out={[0.7, 0.82]}>
+    <Build range={[0.1, 0.18]} out={[0.72, 0.84]}>
       <group position={[58, 0, -20]}>
         <mesh position={[0, 26, 0]} castShadow>
           <boxGeometry args={[2.6, 52, 2.6]} />
           <meshStandardMaterial color="#c9a23f" roughness={0.6} metalness={0.35} />
         </mesh>
-        <mesh position={[-16, 51, 0]} castShadow>
-          <boxGeometry args={[34, 1.8, 1.8]} />
-          <meshStandardMaterial color="#c9a23f" roughness={0.6} metalness={0.35} />
-        </mesh>
-        <mesh position={[10, 51, 0]} castShadow>
-          <boxGeometry args={[16, 1.8, 1.8]} />
-          <meshStandardMaterial color="#c9a23f" roughness={0.6} metalness={0.35} />
-        </mesh>
-        <mesh position={[17, 48.5, 0]} castShadow>
-          <boxGeometry args={[3, 3.2, 3]} />
-          <meshStandardMaterial color="#3c3833" roughness={0.8} />
-        </mesh>
-        <mesh position={[-8, 38, 0]}>
-          <boxGeometry args={[0.35, 24, 0.35]} />
-          <meshStandardMaterial color="#5a5148" roughness={0.8} />
-        </mesh>
-        <mesh position={[-8, 25.5, 0]} castShadow>
-          <boxGeometry args={[2.4, 1.6, 2.4]} />
-          <meshStandardMaterial color="#3c3833" roughness={0.8} />
-        </mesh>
+        <group ref={jibRef} position={[0, 51, 0]}>
+          <mesh position={[-16, 0, 0]} castShadow>
+            <boxGeometry args={[34, 1.8, 1.8]} />
+            <meshStandardMaterial color="#c9a23f" roughness={0.6} metalness={0.35} />
+          </mesh>
+          <mesh position={[10, 0, 0]} castShadow>
+            <boxGeometry args={[16, 1.8, 1.8]} />
+            <meshStandardMaterial color="#c9a23f" roughness={0.6} metalness={0.35} />
+          </mesh>
+          <mesh position={[17, -2.5, 0]} castShadow>
+            <boxGeometry args={[3, 3.2, 3]} />
+            <meshStandardMaterial color="#3c3833" roughness={0.8} />
+          </mesh>
+          <group ref={hookRef} position={[-8, 0, 0]}>
+            <mesh position={[0, -13, 0]}>
+              <boxGeometry args={[0.35, 26, 0.35]} />
+              <meshStandardMaterial color="#5a5148" roughness={0.8} />
+            </mesh>
+            <mesh position={[0, -26.6, 0]} castShadow>
+              <boxGeometry args={[2.4, 1.6, 2.4]} />
+              <meshStandardMaterial color="#3c3833" roughness={0.8} />
+            </mesh>
+          </group>
+        </group>
       </group>
     </Build>
   );
@@ -578,7 +666,7 @@ export default function Hero3D() {
         shadows
         dpr={[1, 1.5]}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
-        camera={{ position: [72, 34, 96], fov: 38, near: 1, far: 700 }}
+        camera={{ position: [56, 25, 76], fov: 38, near: 1, far: 700 }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.06;
