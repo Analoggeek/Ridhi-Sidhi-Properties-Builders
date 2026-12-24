@@ -3,18 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import dynamic from 'next/dynamic';
 import ErrorBoundary from './ErrorBoundary';
 import { MagneticButton } from './Reveal';
 import HeroHUD from './HeroHUD';
-import { heroProgress, heroDrag } from '@/lib/heroScroll';
-
-const Hero3D = dynamic(() => import('./Hero3D'), {
-  ssr: false,
-  loading: () => (
-    <div className="absolute inset-0 bg-gradient-to-b from-[#f5e3bd] via-[#e8d3a8] to-[#8fae72]" />
-  ),
-});
+import { heroProgress } from '@/lib/heroScroll';
 
 const HeroFallback = (
   <div className="absolute inset-0 bg-gradient-to-b from-[#f5e3bd] via-[#e0c894] to-[#7da062]">
@@ -22,7 +14,7 @@ const HeroFallback = (
   </div>
 );
 
-/* Phase copy — swaps as the construction film progresses.
+/* Phase copy — swaps as the hero film progresses.
    Pool/farmhouse details appear only in the FINAL phase (scroll near the end). */
 const PHASES = [
   {
@@ -70,9 +62,10 @@ const lerp = (a, b, t) => a + (b - a) * t;
 
 export default function Hero() {
   const secRef = useRef(null);
-  const railDotRef = useRef(null);
+  const videoRef = useRef(null);
   const [phase, setPhase] = useState(0);
   const [reduced, setReduced] = useState(false);
+  const [videoOk, setVideoOk] = useState(true);
 
   useEffect(() => {
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
@@ -93,13 +86,22 @@ export default function Hero() {
         if (Math.abs(smooth - raw) < 0.0005) smooth = raw;
         heroProgress.current = smooth;
 
+        /* scroll-scrubbed video: map hero progress → video time */
+        const v = videoRef.current;
+        if (v && v.readyState >= 1 && Number.isFinite(v.duration) && v.duration > 0) {
+          const target = smooth * v.duration;
+          if (Math.abs(v.currentTime - target) > 0.03) {
+            try {
+              v.currentTime = target;
+            } catch {
+              /* seeking not ready yet — next frame will retry */
+            }
+          }
+        }
+
         let idx = 0;
         for (let i = 0; i < PHASES.length; i++) if (smooth >= PHASES[i].at) idx = i;
         setPhase((p) => (p === idx ? p : idx));
-
-        if (railDotRef.current) {
-          railDotRef.current.style.top = `${(smooth * 100).toFixed(2)}%`;
-        }
       }
       raf = requestAnimationFrame(tick);
     };
@@ -107,19 +109,31 @@ export default function Hero() {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  useEffect(() => {
-    const id = setInterval(() => {
-      if (!heroDrag.active) heroDrag.az *= 0.97;
-    }, 40);
-    return () => clearInterval(id);
-  }, []);
-
   return (
     <section ref={secRef} className="relative bg-[#e9d3a7]" style={{ height: reduced ? '100svh' : '340vh' }}>
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
-        <ErrorBoundary fallback={HeroFallback}>
-          <Hero3D />
-        </ErrorBoundary>
+        {/* base layer — visible while the video loads / if it can't play */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#f5e3bd] via-[#e0c894] to-[#7da062]">
+          <div className="absolute inset-0 bg-blueprint opacity-60" />
+        </div>
+
+        {/* scroll-scrubbed hero film */}
+        {videoOk && (
+          <ErrorBoundary fallback={HeroFallback}>
+            <video
+              ref={videoRef}
+              className="absolute inset-0 h-full w-full object-cover"
+              src="/hero.mp4"
+              muted
+              playsInline
+              preload="auto"
+              disablePictureInPicture
+              onError={() => setVideoOk(false)}
+              aria-hidden="true"
+              tabIndex={-1}
+            />
+          </ErrorBoundary>
+        )}
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/55 via-ink/5 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-cream/70 via-cream/20 to-transparent" />
@@ -190,7 +204,7 @@ export default function Hero() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <path d="M8 12h8M8 12l3-3M8 12l3 3M16 12l-3-3M16 12l-3 3" />
             </svg>
-            Drag to rotate
+            Scroll to play
           </div>
         </div>
 
