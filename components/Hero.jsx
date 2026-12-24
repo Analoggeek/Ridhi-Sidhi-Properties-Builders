@@ -9,8 +9,8 @@ import HeroHUD from './HeroHUD';
 import { heroProgress } from '@/lib/heroScroll';
 
 const HeroFallback = (
-  <div className="absolute inset-0 bg-gradient-to-b from-[#f5e3bd] via-[#e0c894] to-[#7da062]">
-    <div className="absolute inset-0 bg-blueprint opacity-60" />
+  <div className="absolute inset-0 bg-gradient-to-b from-[#241c11] via-[#1a140d] to-[#14100c]">
+    <div className="absolute inset-0 bg-blueprint opacity-50" />
   </div>
 );
 
@@ -110,19 +110,23 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={secRef} className="relative bg-[#e9d3a7]" style={{ height: reduced ? '100svh' : '340vh' }}>
+    <section ref={secRef} className="relative bg-[#14100c]" style={{ height: reduced ? '100svh' : '340vh' }}>
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         {/* base layer — visible while the video loads / if it can't play */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#f5e3bd] via-[#e0c894] to-[#7da062]">
-          <div className="absolute inset-0 bg-blueprint opacity-60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#241c11] via-[#1a140d] to-[#14100c]">
+          <div className="absolute inset-0 bg-blueprint opacity-50" />
         </div>
 
-        {/* scroll-scrubbed hero film */}
+        {/* soft brass glow behind the desktop video panel */}
+        <div className="pointer-events-none absolute inset-y-0 right-[-10%] hidden w-[60%] bg-[radial-gradient(closest-side,rgba(226,196,124,0.13),transparent)] blur-2xl lg:block" />
+
+        {/* scroll-scrubbed hero film — full-bleed on mobile (portrait video fills it),
+            centred portrait panel on desktop */}
         {videoOk && (
           <ErrorBoundary fallback={HeroFallback}>
             <video
               ref={videoRef}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover lg:inset-y-9 lg:left-auto lg:right-10 lg:h-auto lg:w-auto lg:aspect-[9/16] lg:max-h-[calc(100svh-4.5rem)] lg:rounded-[1.75rem] lg:ring-1 lg:ring-cream/20 lg:shadow-[0_40px_110px_-30px_rgba(0,0,0,0.65)] xl:right-14"
               src="/hero.mp4"
               muted
               playsInline
@@ -135,8 +139,9 @@ export default function Hero() {
           </ErrorBoundary>
         )}
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/55 via-ink/5 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-cream/70 via-cream/20 to-transparent" />
+        {/* legibility overlays */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/55 via-ink/10 to-transparent lg:from-[#16120d] lg:via-[#16120d]/55 lg:to-transparent lg:opacity-90" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-cream/70 via-cream/20 to-transparent lg:from-[#16120d]/80 lg:via-[#16120d]/30 lg:to-transparent" />
 
         <HeroHUD />
 
@@ -198,16 +203,6 @@ export default function Hero() {
             </AnimatePresence>
           </div>
         </div>
-
-        <div className="pointer-events-none absolute bottom-32 right-6 hidden lg:block">
-          <div className="flex items-center gap-2 rounded-full border border-cream/25 bg-ink/30 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-cream/85 backdrop-blur-md">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M8 12h8M8 12l3-3M8 12l3 3M16 12l-3-3M16 12l-3 3" />
-            </svg>
-            Scroll to play
-          </div>
-        </div>
-
       </div>
     </section>
   );

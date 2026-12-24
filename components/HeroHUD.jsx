@@ -68,7 +68,7 @@ export default function HeroHUD() {
   return (
     <div className="pointer-events-none absolute inset-0 z-10 select-none">
       {/* ---- Left height ruler (desktop) ---- */}
-      <div className="absolute left-3 top-16 bottom-28 hidden w-20 sm:block lg:left-6">
+      <div className="absolute left-3 top-16 bottom-28 hidden w-20 sm:block lg:hidden lg:left-6">
         <div className="relative h-full">
           <div className="absolute left-2 top-0 h-full w-px bg-cream/35" />
           {[10, 8, 6, 4, 2, 0].map((m, i) => (
@@ -92,7 +92,7 @@ export default function HeroHUD() {
       </div>
 
       {/* ---- Giant LEVEL number ---- */}
-      <div className="absolute right-4 top-12 text-right sm:right-7 sm:top-14 lg:right-10">
+      <div className="absolute right-4 top-12 text-right sm:right-7 sm:top-14 lg:right-10 lg:hidden">
         <p className="font-mono text-[9px] tracking-[0.55em] text-cream/70 sm:text-[10px]">LEVEL</p>
         <b
           ref={lvlRef}
@@ -103,7 +103,7 @@ export default function HeroHUD() {
       </div>
 
       {/* ---- Stat ledger (right, under the number) ---- */}
-      <dl className="absolute right-4 top-[calc(6.4rem+11vw)] space-y-3.5 text-right sm:right-7 sm:top-[calc(8.5rem+9vw)] lg:right-10 lg:top-[calc(11rem+6vw)]">
+      <dl className="absolute right-4 top-[calc(6.4rem+11vw)] space-y-3.5 text-right sm:right-7 sm:top-[calc(8.5rem+9vw)] lg:right-10 lg:top-[calc(11rem+6vw)] lg:hidden">
         {[
           { k: 'BRICKS LAID', r: bricksRef, u: '' },
           { k: 'CEMENT POURED', r: cementRef, u: ' M³' },
