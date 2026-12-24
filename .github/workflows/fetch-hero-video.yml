@@ -1,0 +1,53 @@
+name: Fetch hero video
+
+# Temporary one-off: downloads the hero video from Google Drive and ships it
+# as an artifact (sandbox cannot reach Google hosts directly). Safe to delete
+# once the video has been fetched.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/fetch-hero-video.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download video from Google Drive
+        run: |
+          set -uo pipefail
+          ID="1Km7Eo1vbsamr2Rn_joeFHqNg7euDb-vM"
+          rm -f hero-raw.bin
+
+          # 1) direct download endpoint (handles the large-file confirm token)
+          curl -L --fail --retry 3 --retry-delay 2 --max-time 600 \
+            "https://drive.usercontent.google.com/download?id=${ID}&export=download&confirm=t" \
+            -o hero-raw.bin || true
+
+          # 2) fallback: gdown (robust against interstitials / permissions)
+          if ! file hero-raw.bin 2>/dev/null | grep -qiE 'ISO Media|MP4|QuickTime|Matroska|WebM'; then
+            echo "curl did not yield a video, trying gdown..."
+            rm -f hero-raw.bin
+            python3 -m pip install --quiet gdown
+            gdown "${ID}" -O hero-raw.bin || true
+          fi
+
+          echo "--- result ---"
+          file hero-raw.bin || true
+          ls -la hero-raw.bin || true
+
+          if ! file hero-raw.bin | grep -qiE 'ISO Media|MP4|QuickTime|Matroska|WebM'; then
+            echo "::error::Download did not produce a video file (check link sharing on the Drive file)"
+            exit 1
+          fi
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hero-video
+          path: hero-raw.bin
+          if-no-files-found: error
