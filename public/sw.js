@@ -1,5 +1,5 @@
 /* Ridhi Sidhi Properties & Builders — service worker */
-const CACHE = 'rsp-cache-v4';
+const CACHE = 'rsp-cache-v5';
 const SHELL = [
   '/',
   '/about',
