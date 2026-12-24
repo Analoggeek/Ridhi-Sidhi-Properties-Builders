@@ -97,16 +97,19 @@ function ProjectCard({ p, i }) {
   );
 }
 
-export default function ProjectsClient({ initialProjects = [] }) {
-  const [projects, setProjects] = useState(initialProjects);
+export default function ProjectsClient({ initialProjects = [], limit = 0 }) {
+  const [projects, setProjects] = useState(limit > 0 ? initialProjects.slice(0, limit) : initialProjects);
 
   useEffect(() => {
     fetch('/api/projects')
       .then((r) => r.json())
       .then((d) => {
-        if (Array.isArray(d.projects) && d.projects.length > 0) setProjects(d.projects);
+        if (Array.isArray(d.projects) && d.projects.length > 0) {
+          setProjects(limit > 0 ? d.projects.slice(0, limit) : d.projects);
+        }
       })
       .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

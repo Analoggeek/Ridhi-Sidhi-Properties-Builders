@@ -70,11 +70,17 @@ export default function AboutPage() {
                 <TiltCard strength={6}>
                   <div className="card-3d overflow-hidden">
                     <div className={`relative flex h-48 items-end bg-gradient-to-br ${f.tone}`}>
-                      {/* Photo frame — client photo will be placed here later */}
-                      <div className="absolute left-7 top-1/2 flex h-24 w-24 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-cream/30 bg-cream/10 font-display text-[1.9rem] font-semibold text-cream backdrop-blur-sm">
-                        {f.initials}
+                      <div className="pointer-events-none absolute inset-0 opacity-40">
+                        <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/20 blur-2xl" />
+                        <div className="absolute -bottom-14 right-6 h-44 w-44 rounded-full bg-ink/25 blur-2xl" />
                       </div>
-                      <div className="ml-[8.5rem] pb-6">
+                      <div className="absolute left-7 top-1/2 flex h-28 w-28 -translate-y-1/2 scale-100 items-center justify-center">
+                        <div className="absolute inset-0 rounded-full border-2 border-dashed border-cream/40" />
+                        <div className="flex h-24 w-24 items-center justify-center rounded-full border-[3px] border-cream/30 bg-cream/12 font-display text-[1.9rem] font-semibold text-cream backdrop-blur-sm">
+                          {f.initials}
+                        </div>
+                      </div>
+                      <div className="ml-[9.5rem] pb-6">
                         <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-cream/70">{f.role.split('·')[0].trim()}</p>
                       </div>
                       <div className="absolute inset-0 bg-gradient-to-t from-ink/35 to-transparent" />

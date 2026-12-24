@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback } from 'react';
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 
 /* ============================================================
@@ -246,16 +247,62 @@ export default function StoriesFeed() {
     }).catch(() => {});
   };
 
+  if (!loaded) {
+    // skeleton while the feed loads — no blank flash
+    return (
+      <div className="mx-auto max-w-3xl">
+        <div className="overflow-hidden rounded-[26px] border border-ink/10 bg-white">
+          <div className="relative aspect-video w-full animate-pulse bg-ink/10">
+            <div className="absolute inset-0 bg-gradient-to-br from-cream-2/80 to-transparent" />
+          </div>
+          <div className="space-y-3 p-5 sm:p-6">
+            <div className="h-3 w-24 animate-pulse rounded-full bg-ink/15" />
+            <div className="h-5 w-3/4 animate-pulse rounded-full bg-ink/15" />
+            <div className="h-3 w-1/2 animate-pulse rounded-full bg-ink/10" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (loaded && stories.length === 0) {
     return (
-      <div className="card-3d mx-auto max-w-lg p-12 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brass/15 text-brass">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9 5 3-5 3V9z" /></svg>
+      <div className="mx-auto max-w-xl">
+        <div className="relative overflow-hidden rounded-[28px] border border-ink/10 bg-gradient-to-b from-cream-2 to-cream px-8 py-12 text-center sm:px-12 sm:py-14">
+          <div className="pointer-events-none absolute inset-0 bg-blueprint opacity-30" />
+          <div className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-brass/15 blur-2xl" />
+          <div className="pointer-events-none absolute -bottom-20 -right-16 h-64 w-64 rounded-full bg-forest/10 blur-2xl" />
+
+          <div className="relative">
+            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-2 border-brass/30 bg-brass/12 text-brass">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9 5 3-5 3V9z" /></svg>
+            </div>
+            <p className="mt-7 text-[10.5px] font-bold uppercase tracking-[0.34em] text-brass">Weekly Site Updates</p>
+            <h3 className="mt-3 font-display text-[1.65rem] font-semibold leading-tight text-ink sm:text-3xl">
+              Site stories in preparation
+            </h3>
+            <p className="mx-auto mt-4 max-w-md text-[14px] leading-relaxed text-ink/68">
+              Real site reels, weekly construction updates and project walkthroughs are being
+              prepared by the team. They will appear right here — no searching.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+              <a
+                href={`https://wa.me/91${whatsapp}?text=${encodeURIComponent('Hello! How do I get weekly site updates from Ridhi Sidhi Properties & Builders?')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-brass !px-6 !py-3 text-[13px]"
+              >
+                Get Updates on WhatsApp
+              </a>
+              <Link
+                href="/projects"
+                className="btn-ghost !px-6 !py-3 text-[13px]"
+              >
+                See Projects
+              </Link>
+            </div>
+          </div>
         </div>
-        <h3 className="mt-5 font-display text-xl font-semibold">No stories yet</h3>
-        <p className="mt-2 text-[13.5px] leading-relaxed text-ink/62">
-          Fresh site reels and construction updates are on the way — check back soon.
-        </p>
       </div>
     );
   }
