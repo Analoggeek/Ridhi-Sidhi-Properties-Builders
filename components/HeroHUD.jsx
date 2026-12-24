@@ -29,7 +29,6 @@ export default function HeroHUD() {
   const bricksRef = useRef(null);
   const cementRef = useRef(null);
   const steelRef = useRef(null);
-  const hintRef = useRef(null);
   const itemsRef = useRef([]);
   const rafRef = useRef(0);
 
@@ -55,9 +54,6 @@ export default function HeroHUD() {
           el.classList.toggle('is-on', i <= mi);
           el.classList.toggle('is-now', i === mi);
         });
-        if (hintRef.current) {
-          hintRef.current.style.opacity = p > 0.04 ? '0' : '1';
-        }
       }
       rafRef.current = requestAnimationFrame(tick);
     };
@@ -136,11 +132,14 @@ export default function HeroHUD() {
         ))}
       </ol>
 
-      {/* ---- Scroll-to-build hint ---- */}
-      <div ref={hintRef} className="absolute bottom-20 left-1/2 -translate-x-1/2 transition-opacity duration-500">
-        <div className="flex items-center gap-2.5">
-          <span className="hud-hint-bar" />
-          <span className="font-mono text-[9px] tracking-[0.32em] text-cream/85">SCROLL TO BUILD</span>
+      {/* ---- Under-construction status pill ---- */}
+      <div className="absolute bottom-[calc(3.4rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2">
+        <div className="flex items-center gap-2.5 rounded-full border border-brassLight/30 bg-ink/45 px-4 py-2 backdrop-blur-md">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brassLight opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-brassLight" />
+          </span>
+          <span className="font-mono text-[9px] tracking-[0.3em] text-cream/85">UNDER CONSTRUCTION</span>
         </div>
       </div>
     </div>
