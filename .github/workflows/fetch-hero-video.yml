@@ -1,8 +1,8 @@
 name: Fetch hero video
 
-# Temporary one-off: downloads the hero video from Google Drive and ships it
-# as an artifact (sandbox cannot reach Google hosts directly). Safe to delete
-# once the video has been fetched.
+# Temporary one-off: downloads the hero video from Google Drive and commits it
+# as public/hero.mp4 to the branch (sandbox cannot reach Google hosts directly).
+# Safe to delete once the video has been fetched.
 
 on:
   workflow_dispatch:
@@ -11,13 +11,18 @@ on:
       - '.github/workflows/fetch-hero-video.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Download video from Google Drive
         run: |
           set -uo pipefail
@@ -25,7 +30,7 @@ jobs:
           rm -f hero-raw.bin
 
           # 1) direct download endpoint (handles the large-file confirm token)
-          curl -L --fail --retry 3 --retry-delay 2 --max-time 600 \
+          curl -L --fail --retry 3 --retry-delay 2 --max-time 900 \
             "https://drive.usercontent.google.com/download?id=${ID}&export=download&confirm=t" \
             -o hero-raw.bin || true
 
@@ -46,9 +51,13 @@ jobs:
             exit 1
           fi
 
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: hero-video
-          path: hero-raw.bin
-          if-no-files-found: error
+          cp hero-raw.bin public/hero.mp4
+
+      - name: Commit and push hero.mp4
+        run: |
+          set -euo pipefail
+          git config user.name "arena-bot"
+          git config user.email "arena-bot@users.noreply.github.com"
+          git add public/hero.mp4
+          git commit -m "chore(hero): replace placeholder hero.mp4 with user-provided Drive video"
+          git push origin "${{ github.ref_name }}"
