@@ -5,6 +5,7 @@ name: Fetch hero video
 # once the video has been fetched.
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - '.github/workflows/fetch-hero-video.yml'
