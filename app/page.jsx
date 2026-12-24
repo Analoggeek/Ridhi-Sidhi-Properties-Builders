@@ -4,6 +4,9 @@ import Hero from '@/components/Hero';
 import BrandStrip from '@/components/BrandStrip';
 import TinyWorkers from '@/components/TinyWorkers';
 import { Reveal, WordReveal, SectionHeading, MagneticButton, Marquee, Counter, TiltCard } from '@/components/Reveal';
+import ProjectsClient from '@/components/ProjectsClient';
+import Testimonials from '@/components/Testimonials';
+import { readDB } from '@/lib/store';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,7 +35,10 @@ const steps = [
   { n: '04', title: 'Construction & Handover', desc: 'Supervised construction with on-time handover.' },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const db = await readDB();
+  const featured = (db.projects || []).slice(0, 3);
+
   return (
     <>
       <Hero />
@@ -211,6 +217,29 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* featured projects */}
+      <section className="relative overflow-hidden bg-cream px-5 pb-24 pt-8 sm:pb-28 sm:pt-10 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading
+            eyebrow="Featured Projects"
+            title="What we are building"
+            sub="Live list from our projects page — every project on quality material with transparent timelines."
+          />
+          <ProjectsClient initialProjects={featured} limit={3} />
+          <Reveal delay={0.2}>
+            <div className="mt-10 flex justify-center">
+              <Link href="/projects" className="btn-primary !px-9 !py-4">
+                View All Projects
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* testimonials */}
+      <Testimonials />
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-brass pb-24 pt-16 sm:pb-32 sm:pt-28">
