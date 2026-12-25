@@ -263,6 +263,78 @@ body {
 }
 
 
+/* ------- Platinum interactive map: construction animation ------- */
+/* 🔨 Hammer swing — handle (bottom-left) pivot par head upar-neeche hilta hai,
+   bilkul keel thokne jaisa motion */
+@keyframes hammerSwing {
+  0%, 100% { transform: rotate(-14deg); }
+  38% { transform: rotate(26deg); }
+  52% { transform: rotate(20deg); }
+  66% { transform: rotate(27deg); }
+}
+.hammer-swing {
+  transform-origin: 18% 88%;
+  animation: hammerSwing 1.15s ease-in-out infinite;
+}
+/* SVG ke andar hammer (vector zoom ke saath crisp rehta hai) */
+.hammer-swing-svg {
+  transform-box: fill-box;
+  transform-origin: 18% 88%;
+  animation: hammerSwing 1.15s ease-in-out infinite;
+}
+/* Search kiye hue plot par chalta hua (marching) border */
+@keyframes marchDash {
+  to { stroke-dashoffset: -28; }
+}
+.plot-march {
+  animation: marchDash 0.9s linear infinite;
+}
+/* Chhoti si dust / spark burst jab hammer neeche aata hai */
+@keyframes hammerDust {
+  0%, 58% { opacity: 0; transform: translate(-50%, 0) scale(0.5); }
+  68% { opacity: 0.9; transform: translate(-50%, -6px) scale(1.15); }
+  82%, 100% { opacity: 0; transform: translate(-50%, -13px) scale(1.5); }
+}
+.hammer-dust {
+  animation: hammerDust 1.15s ease-out infinite;
+}
+/* Native drawn map — plot cell hover */
+.native-plot {
+  transition: fill 0.15s ease;
+}
+.native-plot:hover {
+  fill: #e9c46a !important;
+}
+/* Scaffolding stripes drifting inside a construction box */
+@keyframes scaffoldDrift {
+  from { background-position: 0 0; }
+  to { background-position: 0 28px; }
+}
+.scaffold-fill {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(217, 119, 6, 0.32) 0 6px,
+    rgba(255, 255, 255, 0.18) 6px 12px
+  );
+  animation: scaffoldDrift 1.1s linear infinite;
+}
+/* Pulsing highlight ring for a searched / construction plot */
+@keyframes plotPulse {
+  0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.65), inset 0 0 0 2px rgba(225, 29, 72, 0.95); }
+  70% { box-shadow: 0 0 0 14px rgba(225, 29, 72, 0), inset 0 0 0 2px rgba(225, 29, 72, 0.95); }
+  100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0), inset 0 0 0 2px rgba(225, 29, 72, 0.95); }
+}
+.plot-pulse {
+  animation: plotPulse 1.6s ease-out infinite;
+}
+@keyframes plotPinBob {
+  0%, 100% { transform: translate(-50%, -100%) translateY(0); }
+  50% { transform: translate(-50%, -100%) translateY(-5px); }
+}
+.plot-pin-bob {
+  animation: plotPinBob 1.6s ease-in-out infinite;
+}
+
 /* ------- Hero HUD (construction film) ------- */
 .hud-dot {
   display: block;
