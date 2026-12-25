@@ -4,12 +4,21 @@ import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LogoMark } from '@/components/Logo';
+import { findPlot } from '@/lib/plotCatalog';
+import NativePlotMap from '@/components/NativePlotMap';
 
 const TABS = [
   { id: 'stories', label: 'Stories / Reels' },
   { id: 'projects', label: 'Projects' },
+  { id: 'platinum', label: '🔨 Platinum Map' },
   { id: 'settings', label: 'Settings' },
 ];
+
+const CP_STATUSES = ['Foundation', 'Structure', 'Brickwork', 'Finishing', 'Under Construction', 'Completed'];
+const emptyCp = {
+  plotNumber: '', title: '', status: 'Under Construction', progress: '10', size: '',
+  note: '', videosText: '', x: '50', y: '50', w: '6', h: '3',
+};
 
 const api = {
   get: (url) => fetch(url, { credentials: 'include' }).then((r) => r.json()),
@@ -52,6 +61,10 @@ export default function AdminDashboard() {
   const [stories, setStories] = useState([]);
   const [projects, setProjects] = useState([]);
   const [settings, setSettings] = useState(null);
+  const [constructionPlots, setConstructionPlots] = useState([]);
+  const [cpForm, setCpForm] = useState(emptyCp);
+  const [cpEditingId, setCpEditingId] = useState(null);
+  const [cpHint, setCpHint] = useState('');
 
   const [newStory, setNewStory] = useState(emptyStory);
   const [newProject, setNewProject] = useState(emptyProject);
@@ -67,10 +80,13 @@ export default function AdminDashboard() {
   };
 
   const loadAll = useCallback(async () => {
-    const [s, p, set] = await Promise.all([api.get('/api/stories'), api.get('/api/projects'), api.get('/api/settings')]);
+    const [s, p, set, cp] = await Promise.all([
+      api.get('/api/stories'), api.get('/api/projects'), api.get('/api/settings'), api.get('/api/construction-plots'),
+    ]);
     setStories(s.stories || []);
     setProjects(p.projects || []);
     setSettings(set.settings || {});
+    setConstructionPlots(cp.constructionPlots || []);
   }, []);
 
   useEffect(() => {
@@ -145,6 +161,75 @@ export default function AdminDashboard() {
   const deleteProject = async (id) => {
     await api.send('/api/projects', 'DELETE', { id });
     flash('Project deleted.');
+    loadAll();
+  };
+
+  /* ---------- Platinum Map (construction plots) actions ---------- */
+  const pickOnMap = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const cxNative = ((e.clientX - rect.left) / rect.width) * 100;
+    const cy = ((e.clientY - rect.top) / rect.height) * 100;
+    const cx = cxNative;
+    const w = parseFloat(cpForm.w) || 6;
+    const h = parseFloat(cpForm.h) || 3;
+    setCpForm((f) => ({
+      ...f,
+      x: String(Math.min(100 - w, Math.max(0, cx - w / 2)).toFixed(2)),
+      y: String(Math.min(100 - h, Math.max(0, cy - h / 2)).toFixed(2)),
+    }));
+    setCpHint(`Position set ho gayi — map par laal box dekho.`);
+  };
+  const useCatalogPosition = () => {
+    const hit = findPlot(cpForm.plotNumber);
+    if (!hit) {
+      setCpHint(`"${cpForm.plotNumber}" catalog me nahi mila — map par click karke position set karo.`);
+      return;
+    }
+    setCpForm((f) => ({
+      ...f,
+      x: String(hit.x.toFixed(2)), y: String(hit.y.toFixed(2)),
+      w: String(Math.max(hit.w, 3).toFixed(2)), h: String(Math.max(hit.h, 0.9).toFixed(2)),
+      size: f.size || hit.size,
+    }));
+    setCpHint(`Catalog position mil gayi: ${hit.display} · ${hit.size} · ${hit.zone}`);
+  };
+  const saveCp = async (ev) => {
+    ev.preventDefault();
+    if (!cpForm.plotNumber.trim()) { setCpHint('Pehle plot / house number likho — e.g. X-101'); return; }
+    const payload = { ...cpForm, videos: cpForm.videosText };
+    if (cpEditingId) {
+      await api.send('/api/construction-plots', 'PUT', { id: cpEditingId, ...payload });
+      flash(`Plot ${cpForm.plotNumber.toUpperCase()} update ho gaya!`);
+    } else {
+      await api.send('/api/construction-plots', 'POST', payload);
+      flash(`🔨 Plot ${cpForm.plotNumber.toUpperCase()} map par mark ho gaya!`);
+    }
+    setCpForm(emptyCp);
+    setCpEditingId(null);
+    setCpHint('');
+    loadAll();
+  };
+  const startEditCp = (p) => {
+    setCpEditingId(p.id);
+    setCpForm({
+      plotNumber: p.plotNumber || '', title: p.title || '', status: p.status || 'Under Construction',
+      progress: String(p.progress ?? 0), size: p.size || '', note: p.note || '',
+      videosText: (p.videos || []).join('\n'), x: String(p.x ?? 50), y: String(p.y ?? 50),
+      w: String(p.w ?? 6), h: String(p.h ?? 3),
+    });
+    setCpHint('Editing mode — map par click karke position badal sakte ho.');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const deleteCp = async (id) => {
+    await api.send('/api/construction-plots', 'DELETE', { id });
+    if (cpEditingId === id) { setCpEditingId(null); setCpForm(emptyCp); }
+    flash('Construction plot hata diya.');
+    loadAll();
+  };
+  const togglePlatinumMap = async (enabled) => {
+    setSettings((s) => ({ ...s, platinumMapEnabled: enabled }));
+    await api.send('/api/settings', 'PUT', { platinumMapEnabled: enabled });
+    flash(enabled ? 'Platinum map website par ON ho gaya.' : 'Platinum map website se hataya gaya (OFF).');
     loadAll();
   };
 
@@ -378,6 +463,160 @@ export default function AdminDashboard() {
                         </div>
                       </div>
                     )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================= PLATINUM MAP TAB ================= */}
+        {tab === 'platinum' && settings && (
+          <div className="mt-8 space-y-8">
+            {/* On/Off toggle */}
+            <div className="card-3d flex flex-col items-start justify-between gap-4 p-8 sm:flex-row sm:items-center">
+              <div>
+                <h2 className="font-display text-[1.4rem] font-semibold">Platinum Plot Map — Website par {settings.platinumMapEnabled === false ? 'OFF hai' : 'ON hai'}</h2>
+                <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-ink/60">
+                  ON = Projects page par interactive map + plot search dikhega. OFF karne par poora section website se
+                  chhup jayega (data delete nahi hoga).
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => togglePlatinumMap(settings.platinumMapEnabled === false)}
+                className={`btn shrink-0 px-6 py-3 text-[12.5px] font-bold ${settings.platinumMapEnabled === false ? 'border border-clay/40 text-clay hover:bg-clay/10' : 'bg-forest text-cream'}`}
+              >
+                {settings.platinumMapEnabled === false ? 'Map ON karo' : 'Map OFF karo'}
+              </button>
+            </div>
+
+            {/* Add / edit construction plot */}
+            <form onSubmit={saveCp} className="card-3d p-8">
+              <h2 className="font-display text-[1.4rem] font-semibold">
+                {cpEditingId ? '✏️ Construction Plot Edit Karo' : '🔨 Naya Construction Plot Add Karo'}
+              </h2>
+              <p className="mt-1.5 max-w-2xl text-[12.5px] leading-relaxed text-ink/60">
+                1) Plot / house number likho (e.g. <strong>X-101</strong>, <strong>M-12</strong>, <strong>X-101</strong>) — hammer 🔨 usi plot ke cell par lagega ·
+                2) “Catalog position” button dabao (ya neeche wale map par <strong>us plot par click karo</strong>) ·
+                3) Us house ki video links paste karo. Website par us plot par <strong>hammer 🔨 animation</strong> chalega —
+                user us par click karke video dekhega.
+              </p>
+
+              {/* Click-to-place mini map */}
+              <div className="mt-6 grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-brass">Map par plot par click karo 👇</p>
+                  <div
+                    onClick={pickOnMap}
+                    className="relative mt-2 cursor-crosshair overflow-hidden rounded-2xl border-2 border-dashed border-brass/60"
+                    style={{ aspectRatio: '2 / 3' }}
+                    title="Plot par click karke position set karo"
+                  >
+                    <NativePlotMap showText={false} constructionPlots={constructionPlots.filter((p) => p.id !== cpEditingId)} />
+                    {constructionPlots.filter((p) => p.id !== cpEditingId).map((p) => {
+                      const r = findPlot(p.plotNumber) || p;
+                      return (
+                        <span key={p.id} className="pointer-events-none absolute rounded-[2px] border border-[#d97706] bg-[#d97706]/35" style={{ left: `${r.x}%`, top: `${r.y}%`, width: `${r.w}%`, height: `${r.h}%` }} />
+                      );
+                    })}
+                    <span
+                      className="pointer-events-none absolute rounded-[2px] border-2 border-[#e11d48] bg-[#e11d48]/25 ring-2 ring-white/70"
+                      style={{
+                        left: `${parseFloat(cpForm.x) || 0}%`, top: `${parseFloat(cpForm.y) || 0}%`,
+                        width: `${parseFloat(cpForm.w) || 6}%`, height: `${parseFloat(cpForm.h) || 3}%`,
+                      }}
+                    />
+                  </div>
+                  {cpHint && <p className="mt-2.5 text-[12px] font-semibold text-forest">{cpHint}</p>}
+                  <button
+                    type="button"
+                    onClick={useCatalogPosition}
+                    className="btn mt-3 w-full border border-brass/50 bg-brass/10 px-4 py-3 text-[12.5px] font-bold text-ink hover:bg-brass/20"
+                  >
+                    🎯 Plot number ki catalog position use karo
+                  </button>
+                </div>
+
+                <div className="grid content-start gap-4 sm:grid-cols-2">
+                  <Field label="Plot / House Number *" value={cpForm.plotNumber} onChange={(v) => setCpForm({ ...cpForm, plotNumber: v })} placeholder="e.g. X-101, M-12, L-5" />
+                  <Field label="Title" value={cpForm.title} onChange={(v) => setCpForm({ ...cpForm, title: v })} placeholder="e.g. House construction — X-101" />
+                  <label className="block">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-brass">Construction Stage</span>
+                    <select
+                      value={cpForm.status}
+                      onChange={(e) => setCpForm({ ...cpForm, status: e.target.value })}
+                      className="mt-1.5 w-full rounded-xl border border-ink/12 bg-white/70 px-4 py-3 text-[13.5px] text-ink outline-none focus:border-brass/70"
+                    >
+                      {CP_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+                    </select>
+                  </label>
+                  <Field label="Progress % (0–100)" type="number" value={cpForm.progress} onChange={(v) => setCpForm({ ...cpForm, progress: v })} placeholder="40" />
+                  <Field label="Plot Size (optional)" value={cpForm.size} onChange={(v) => setCpForm({ ...cpForm, size: v })} placeholder="25′ × 50′" />
+                  <Field label="Note (optional)" value={cpForm.note} onChange={(v) => setCpForm({ ...cpForm, note: v })} placeholder="e.g. Structure complete, plaster chal raha hai" />
+                  <div className="sm:col-span-2">
+                    <Field
+                      label="🏠 Is House Ki Video Links — ek line me ek link (YouTube / Instagram Reel)"
+                      value={cpForm.videosText}
+                      onChange={(v) => setCpForm({ ...cpForm, videosText: v })}
+                      placeholder={'https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/reel/...'}
+                      area
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <Field label="X % (left)" type="number" value={cpForm.x} onChange={(v) => setCpForm({ ...cpForm, x: v })} />
+                    <Field label="Y % (top)" type="number" value={cpForm.y} onChange={(v) => setCpForm({ ...cpForm, y: v })} />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <Field label="Width % (box)" type="number" value={cpForm.w} onChange={(v) => setCpForm({ ...cpForm, w: v })} />
+                    <Field label="Height % (box)" type="number" value={cpForm.h} onChange={(v) => setCpForm({ ...cpForm, h: v })} />
+                  </div>
+                  <div className="flex flex-wrap gap-2.5 sm:col-span-2">
+                    <button type="submit" className="btn-primary px-6 py-2.5 text-[12px]">
+                      {cpEditingId ? 'Save Changes' : '🔨 Map Par Add Karo'}
+                    </button>
+                    {cpEditingId && (
+                      <button
+                        type="button"
+                        onClick={() => { setCpEditingId(null); setCpForm(emptyCp); setCpHint(''); }}
+                        className="btn border border-ink/15 px-6 py-2.5 text-[12px] font-bold text-ink"
+                      >
+                        Cancel Edit
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            {/* Current construction plots */}
+            <div className="card-3d p-8">
+              <h2 className="font-display text-[1.4rem] font-semibold">Construction Wale Plots ({constructionPlots.length})</h2>
+              <p className="mt-1.5 text-[12.5px] text-ink/60">Ye plots website ke Platinum map par hammer 🔨 animation ke saath dikhte hain. Click = unki videos.</p>
+              <div className="mt-6 space-y-3">
+                {constructionPlots.length === 0 && (
+                  <p className="rounded-2xl border border-dashed border-ink/15 bg-ink/[0.03] px-5 py-4 text-[13px] text-ink/55">
+                    Abhi koi plot add nahi hai. Upar se pehla plot add karo — e.g. X-101 — phir Projects page ke map par jaakar dekho.
+                  </p>
+                )}
+                {constructionPlots.map((p) => (
+                  <div key={p.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink/10 bg-white/60 px-5 py-4">
+                    <div className="min-w-0">
+                      <p className="text-[13.5px] font-semibold text-ink">
+                        🔨 {p.plotNumber} <span className="text-ink/55">· {p.title}</span>
+                      </p>
+                      <p className="mt-0.5 text-[11.5px] text-ink/55">
+                        {p.status} · {Math.round(p.progress || 0)}% · 🎬 {(p.videos || []).length} video(s) · x {Number(p.x).toFixed(1)}% , y {Number(p.y).toFixed(1)}%
+                      </p>
+                      <div className="mt-2 h-1.5 w-48 overflow-hidden rounded-full bg-ink/10">
+                        <div className="h-full rounded-full bg-[#d97706]" style={{ width: `${Math.min(100, Math.max(0, p.progress || 0))}%` }} />
+                      </div>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2.5">
+                      <a href={`/projects?plot=${encodeURIComponent(p.plotNumber)}#platinum-map`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-forest/35 px-3.5 py-1.5 text-[11px] font-bold text-forest transition-colors hover:bg-forest/10">Map par dekho ↗</a>
+                      <button onClick={() => startEditCp(p)} className="rounded-full border border-brass/40 px-3.5 py-1.5 text-[11px] font-bold text-brassDeep transition-colors hover:bg-brass/12">Edit</button>
+                      <button onClick={() => deleteCp(p.id)} className="rounded-full border border-clay/35 px-3.5 py-1.5 text-[11px] font-bold text-clay transition-colors hover:bg-clay/10">Delete</button>
+                    </div>
                   </div>
                 ))}
               </div>

@@ -272,6 +272,75 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Platinum map utilization band — homepage se direct map + live construction plots */}
+      {db.settings?.platinumMapEnabled !== false && (
+        <section className="relative overflow-hidden bg-ink px-5 py-16 text-cream sm:py-20 lg:px-8 lg:py-24">
+          <div className="pointer-events-none absolute inset-0 bg-blueprint" />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+            <div>
+              <Reveal>
+                <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brassLight">Ridhi Sidhi Enclave-2 · Platinum</p>
+              </Reveal>
+              <Reveal delay={0.08}>
+                <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[1.08]">
+                  🗺️ Apna plot map par dhundho
+                </h2>
+              </Reveal>
+              <Reveal delay={0.15}>
+                <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-cream/72">
+                  ~899 plots ka map — plot number search karo, map seedha wahin le jayega. 🔨 dikhe to construction ki video dekho.
+                </p>
+              </Reveal>
+              <Reveal delay={0.22}>
+                <div className="mt-8 flex flex-wrap gap-3.5">
+                  <Link href="/projects#platinum-map" className="btn-brass !px-7 !py-4 text-[14px] font-bold">
+                    🗺️ Platinum Plot Map Dekho
+                  </Link>
+                  {(db.constructionPlots || []).length > 0 && (
+                    <Link
+                      href={`/projects?plot=${encodeURIComponent(db.constructionPlots[0].plotNumber)}#platinum-map`}
+                      className="btn glass !px-7 !py-4 text-[14px] font-bold text-white hover:bg-white/20"
+                    >
+                      🔨 Live Construction: {db.constructionPlots[0].plotNumber}
+                    </Link>
+                  )}
+                </div>
+              </Reveal>
+            </div>
+
+            <Reveal delay={0.18}>
+              <div className="card-3d p-7 text-ink">
+                <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-brass">🔨 Live Construction</p>
+                <h3 className="mt-2 font-display text-[1.45rem] font-semibold">Abhi chal raha kaam</h3>
+                <div className="mt-5 space-y-3">
+                  {(db.constructionPlots || []).length === 0 && (
+                    <p className="rounded-2xl border border-dashed border-ink/15 bg-ink/[0.03] px-4 py-3.5 text-[13px] text-ink/60">
+                      Construction wale plots yahan dikhenge — map par hammer 🔨 unhi par lagega.
+                    </p>
+                  )}
+                  {(db.constructionPlots || []).map((p) => (
+                    <Link
+                      key={p.id}
+                      href={`/projects?plot=${encodeURIComponent(p.plotNumber)}#platinum-map`}
+                      className="block rounded-2xl border border-ink/10 bg-white/70 px-4 py-3.5 transition-colors hover:border-brass/60"
+                    >
+                      <span className="flex items-center justify-between gap-3">
+                        <span className="text-[14px] font-bold">🔨 {p.plotNumber}</span>
+                        <span className="text-[11px] font-bold uppercase tracking-wide text-[#92400e]">{p.status}</span>
+                      </span>
+                      <span className="mt-2 block h-2 overflow-hidden rounded-full bg-ink/10">
+                        <span className="block h-full rounded-full bg-gradient-to-r from-[#d97706] to-[#f59e0b]" style={{ width: `${Math.min(100, Math.max(0, p.progress || 0))}%` }} />
+                      </span>
+                      <span className="mt-1 block text-[11.5px] font-semibold text-ink/55">{Math.round(p.progress || 0)}% complete — video dekho →</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
       {/* testimonials */}
       <Testimonials />
 

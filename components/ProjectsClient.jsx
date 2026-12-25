@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Reveal, TiltCard } from './Reveal';
 
@@ -55,6 +56,9 @@ function ProjectVisual({ tone, title, features = [], image }) {
 }
 
 function ProjectCard({ p, i }) {
+  const pathname = usePathname();
+  /* Map Projects page ke andar hai — homepage se click ho to /projects#platinum-map par bhejo */
+  const mapHref = pathname === '/projects' ? '#platinum-map' : '/projects#platinum-map';
   const t = TONES[p.tone] || TONES.forest;
   return (
     <Reveal delay={i * 0.1}>
@@ -82,11 +86,16 @@ function ProjectCard({ p, i }) {
               </div>
             )}
 
+            {(p.id === 'pj-ridhi-enclave' || /enclave/i.test(p.title || '')) && (
+              <a href={mapHref} className="btn-brass mt-7 w-full py-4 text-[14px] font-bold">
+                🗺️ Platinum Plot Map Dekho
+              </a>
+            )}
             <a
               href={`https://wa.me/917454077778?text=${encodeURIComponent(`Hello! I would like to know more about "${p.title}".`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn mt-7 w-full border border-ink/15 py-4 text-[14px] font-bold text-ink hover:border-brass hover:bg-brass/10"
+              className="btn mt-4 w-full border border-ink/15 py-4 text-[14px] font-bold text-ink hover:border-brass hover:bg-brass/10"
             >
               Enquire Now
             </a>

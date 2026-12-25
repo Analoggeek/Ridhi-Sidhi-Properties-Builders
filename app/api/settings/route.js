@@ -19,7 +19,7 @@ export async function PUT(req) {
   const db = await readDB();
   const allowed = [
     'firmName', 'email', 'whatsappPrimary', 'whatsappSecondary', 'phoneSudhir',
-    'phoneKuldeep', 'gstin', 'address', 'lat', 'lng', 'adminUsername',
+    'phoneKuldeep', 'gstin', 'address', 'lat', 'lng', 'adminUsername', 'platinumMapEnabled',
   ];
   allowed.forEach((k) => {
     if (body[k] !== undefined && body[k] !== '') {
