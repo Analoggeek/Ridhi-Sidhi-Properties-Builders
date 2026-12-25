@@ -56,15 +56,16 @@ chalta hai.
   2 env vars add karein — phir admin ke saare edits permanently save honge:
   - `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`
   - (ya `KV_REST_API_URL` + `KV_REST_API_TOKEN`)
-- Admin password env var se bhi set kar sakte hain: `ADMIN_PASSWORD`
+- Admin credentials env vars se bhi override kar sakte hain: `ADMIN_USERNAME` + `ADMIN_PASSWORD`
 
 ---
 
 ## 🔐 Admin Panel
 
 - **URL:** `/admin/login`
-- **Demo password:** `admin@ridhi2026`
-- Settings tab se password change karein ✅
+- **Username:** `sudhir`
+- **Password:** owner-set credential (database me hashed store hota hai)
+- Settings tab se username/password change karein ✅ (password blank rakho to current password same rahega)
 
 ### Admin se kya kar sakte hain:
 1. **Stories tab** — YouTube/Instagram reel ka link paste karo → website `/stories` par turant dikhne lagegi (title, pin option, delete, likes count).

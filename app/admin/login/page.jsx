@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { LogoMark } from '@/components/Logo';
 
 export default function AdminLogin() {
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -19,13 +20,13 @@ export default function AdminLogin() {
       const res = await fetch('/api/auth', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ username, password }),
       });
       const data = await res.json();
       if (data.ok) {
         router.push('/admin');
       } else {
-        setError(data.error || 'Incorrect password. Please try again.');
+        setError(data.error || 'Incorrect username or password. Please try again.');
         setLoading(false);
       }
     } catch {
@@ -57,15 +58,30 @@ export default function AdminLogin() {
           </div>
 
           <form onSubmit={submit} className="px-8 py-8">
-            <label className="block text-[10.5px] font-bold uppercase tracking-[0.26em] text-brassLight">
+            <label className="block text-[10.5px] font-bold uppercase tracking-[0.26em] text-brassLight" htmlFor="admin-username">
+              Username
+            </label>
+            <input
+              id="admin-username"
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              autoFocus
+              required
+              autoComplete="username"
+              placeholder="Enter username"
+              className="mt-2.5 w-full rounded-2xl border border-white/12 bg-white/[0.07] px-5 py-4 text-[15px] text-cream outline-none transition-colors placeholder:text-cream/30 focus:border-brass/60"
+            />
+            <label className="mt-5 block text-[10.5px] font-bold uppercase tracking-[0.26em] text-brassLight" htmlFor="admin-password">
               Password
             </label>
             <input
+              id="admin-password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              autoFocus
               required
+              autoComplete="current-password"
               placeholder="••••••••••"
               className="mt-2.5 w-full rounded-2xl border border-white/12 bg-white/[0.07] px-5 py-4 text-[15px] text-cream outline-none transition-colors placeholder:text-cream/30 focus:border-brass/60"
             />
