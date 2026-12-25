@@ -99,7 +99,7 @@ export default function ServicesPage() {
             <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brassLight">What We Do</p>
           </Reveal>
           <Reveal delay={0.08}>
-            <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.5rem, 6vw, 4.6rem)] font-semibold leading-[1.03]">
+            <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.6rem, 5.6vw, 5rem)] font-semibold leading-[1.03]">
               Every property service <span className="text-brass">under one roof</span>.
             </h1>
           </Reveal>
@@ -113,7 +113,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Services detail */}
-      <section className="px-5 py-16 sm:py-24 lg:px-8">
+      <section className="px-5 py-16 sm:py-20 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl space-y-10">
           {SERVICES.map((s, i) => (
             <Reveal key={s.id} delay={0.05}>
@@ -162,7 +162,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Process */}
-      <section className="overflow-hidden bg-forest px-5 py-24 text-cream lg:px-8">
+      <section className="overflow-hidden bg-forest px-5 py-16 text-cream sm:py-20 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="How We Work"
@@ -174,8 +174,8 @@ export default function ServicesPage() {
               <Reveal key={p.step} delay={i * 0.09}>
                 <div className="relative h-full rounded-3xl border border-white/12 bg-white/[0.07] p-7 backdrop-blur-sm">
                   <span className="font-display text-[2.6rem] font-semibold leading-none text-brassLight/85">{p.step}</span>
-                  <h3 className="mt-4 font-display text-[1.25rem] font-semibold">{p.title}</h3>
-                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-cream/70">{p.desc}</p>
+                  <h3 className="mt-4 font-display text-[1.35rem] font-semibold">{p.title}</h3>
+                  <p className="mt-2.5 text-[14.5px] leading-[1.65] text-cream/70">{p.desc}</p>
                   {i < 3 && (
                     <svg className="absolute -right-3 top-10 hidden text-brass/50 lg:block" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                   )}
@@ -187,7 +187,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Brands */}
-      <section className="bg-[#efe6d2] px-5 py-16 sm:py-24 lg:px-8">
+      <section className="bg-[#efe6d2] px-5 py-16 sm:py-20 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Material Partners"
@@ -221,7 +221,7 @@ export default function ServicesPage() {
       </section>
 
       {/* SEO content block */}
-      <section className="px-5 py-16 sm:py-24 lg:px-8">
+      <section className="px-5 py-16 sm:py-20 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-4xl">
           <SectionHeading
             eyebrow="Why Ridhi Sidhi"

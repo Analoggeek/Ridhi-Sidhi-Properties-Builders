@@ -10,7 +10,6 @@
     "address": "C-12, Ridhi Sidhi 2nd, near Pari Chowk, Sri Ganganagar, Rajasthan 335001",
     "lat": 29.9227,
     "lng": 73.878,
-    "downloadBase": 1284,
     "adminPassword": "admin@ridhi2026"
   },
   "stories": [],
@@ -92,6 +91,6 @@
     }
   ],
   "downloads": {
-    "count": 1284
+    "count": 0
   }
 }

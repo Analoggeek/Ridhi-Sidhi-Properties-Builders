@@ -22,7 +22,7 @@ export default function StoriesPage() {
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.5rem, 6vw, 4.6rem)] font-semibold leading-[1.03]">
+            <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.6rem, 5.6vw, 5rem)] font-semibold leading-[1.03]">
               Site stories, <span className="text-brass">on your screen.</span>
             </h1>
           </Reveal>

@@ -51,7 +51,7 @@ export default function AboutPage() {
             <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brassLight">Our Identity</p>
           </Reveal>
           <Reveal delay={0.08}>
-            <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.3rem, 5.5vw, 4.2rem)] font-semibold leading-[1.05]">
+            <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.6rem, 5.6vw, 5rem)] font-semibold leading-[1.05]">
               Sri Ganganagar’s own name — <span className="text-brass">since 2014</span>.
             </h1>
           </Reveal>

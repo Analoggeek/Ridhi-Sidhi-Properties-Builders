@@ -2,6 +2,11 @@
 
 import { useEffect, useState, useCallback } from 'react';
 
+/* Real install counter — starts at 0, increments ONLY when this device
+   actually installs the app (appinstalled event). A localStorage flag
+   stops one device from being counted twice. No fake/base numbers. */
+const COUNTED_KEY = 'rsp_install_counted_v1';
+
 export default function PWARegister() {
   const [deferred, setDeferred] = useState(null);
   const [installed, setInstalled] = useState(false);
@@ -9,6 +14,23 @@ export default function PWARegister() {
   const [count, setCount] = useState(null);
   const [isIOS, setIsIOS] = useState(false);
   const [justInstalled, setJustInstalled] = useState(false);
+
+  const reportInstall = useCallback(() => {
+    try {
+      if (localStorage.getItem(COUNTED_KEY)) return;
+      localStorage.setItem(COUNTED_KEY, '1');
+    } catch {
+      /* storage unavailable — still report once for this session */
+    }
+    fetch('/api/downloads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ installed: true }),
+    })
+      .then((r) => r.json())
+      .then((d) => { if (typeof d.count === 'number') setCount(d.count); })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if ('serviceWorker' in navigator) {
@@ -25,10 +47,7 @@ export default function PWARegister() {
       setInstalled(true);
       setJustInstalled(true);
       setDeferred(null);
-      fetch('/api/downloads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
-        .then((r) => r.json())
-        .then((d) => setCount(d.count))
-        .catch(() => {});
+      reportInstall();
     };
 
     window.addEventListener('beforeinstallprompt', onPrompt);
@@ -36,7 +55,7 @@ export default function PWARegister() {
 
     fetch('/api/downloads')
       .then((r) => r.json())
-      .then((d) => setCount(d.count))
+      .then((d) => { if (typeof d.count === 'number') setCount(d.count); })
       .catch(() => {});
 
     if (window.matchMedia('(display-mode: standalone)').matches) setInstalled(true);
@@ -45,7 +64,7 @@ export default function PWARegister() {
       window.removeEventListener('beforeinstallprompt', onPrompt);
       window.removeEventListener('appinstalled', onInstalled);
     };
-  }, []);
+  }, [reportInstall]);
 
   const install = useCallback(async () => {
     if (deferred) {
@@ -53,39 +72,56 @@ export default function PWARegister() {
       const choice = await deferred.userChoice;
       if (choice.outcome === 'accepted') {
         setJustInstalled(true);
+        reportInstall();
       }
       setDeferred(null);
       setOpen(false);
     } else {
       setOpen(true);
     }
-  }, [deferred]);
+  }, [deferred, reportInstall]);
 
   if (installed && !justInstalled) return null;
 
+  const hasRealCount = typeof count === 'number' && count > 0;
+
   return (
     <>
-      {/* Floating install pill — download icon + live download count */}
+      {/* Floating install pill — app logo + real install count + install icon */}
       <div className="fixed bottom-24 left-5 z-50 print:hidden lg:bottom-5">
         <button
           onClick={install}
           aria-label="Download our app"
-          className="group flex items-center gap-3 rounded-full border border-brass/40 bg-ink/95 py-2.5 pl-3 pr-4 text-cream shadow-lift backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-brass"
+          className="group flex items-center gap-3 rounded-full border border-brass/40 bg-ink/95 py-2.5 pl-2.5 pr-4 text-left text-cream shadow-lift backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-brass"
         >
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-brass text-ink">
-            {/* download icon */}
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          {/* app logo */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/icons/icon-192.png"
+            alt="Ridhi Sidhi app icon"
+            width={42}
+            height={42}
+            className="h-[42px] w-[42px] shrink-0 rounded-[12px] object-cover ring-1 ring-white/25"
+            draggable="false"
+          />
+          <span className="flex flex-col leading-tight">
+            <span className="text-[13.5px] font-bold">Download our App</span>
+            <span className="text-[11.5px] tabular-nums text-brassLight">
+              {justInstalled
+                ? 'Thank you! Installed ✓'
+                : hasRealCount
+                  ? `${count.toLocaleString('en-IN')} ${count === 1 ? 'install' : 'installs'}`
+                  : 'Free • 1-click install'}
+            </span>
+          </span>
+          {/* install icon */}
+          <span className="relative ml-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brass text-ink transition-transform duration-300 group-hover:translate-y-0.5">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 3v11" />
               <path d="m7 10 5 5 5-5" />
               <path d="M4 20h16" />
             </svg>
-            <span className="ripple-ring absolute inset-0 rounded-full border border-brass" />
-          </span>
-          <span className="flex flex-col items-start leading-tight">
-            <span className="text-[13px] font-bold">Download our App</span>
-            <span className="text-[11px] text-brassLight tabular-nums">
-              {justInstalled ? 'Thank you! Installed ✓' : count !== null ? `${count.toLocaleString('en-IN')}+ installs` : 'Free • 1-click install'}
-            </span>
+            <span className="ripple-ring absolute inset-0 rounded-full border border-brass" aria-hidden="true" />
           </span>
         </button>
       </div>

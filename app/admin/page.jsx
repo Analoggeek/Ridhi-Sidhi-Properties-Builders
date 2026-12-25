@@ -398,7 +398,13 @@ export default function AdminDashboard() {
                 <Field label="Phone — Sudhir" value={settings.phoneSudhir || ''} onChange={(v) => setSettings({ ...settings, phoneSudhir: v })} />
                 <Field label="Phone — Kuldeep" value={settings.phoneKuldeep || ''} onChange={(v) => setSettings({ ...settings, phoneKuldeep: v })} />
                 <Field label="GSTIN" value={settings.gstin || ''} onChange={(v) => setSettings({ ...settings, gstin: v })} />
-                <Field label="Download Count (app installs — displayed)" value={String(settings.downloadCount ?? settings.downloadBase ?? '')} onChange={(v) => setSettings({ ...settings, downloadBase: v })} placeholder="1284" />
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/50">App Installs (real count)</p>
+                  <div className="mt-2 flex items-baseline gap-2 rounded-2xl border border-ink/10 bg-ink/[0.04] px-4 py-3">
+                    <span className="font-display text-[22px] font-semibold leading-none text-ink">{(settings.downloadCount ?? 0).toLocaleString('en-IN')}</span>
+                    <span className="text-[12px] text-ink/55">auto-counted on real installs · starts at 0</span>
+                  </div>
+                </div>
                 <div className="sm:col-span-2">
                   <Field label="Address" value={settings.address || ''} onChange={(v) => setSettings({ ...settings, address: v })} area />
                 </div>

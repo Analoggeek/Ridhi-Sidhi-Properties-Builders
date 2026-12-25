@@ -34,7 +34,7 @@ const SERVICES = [
 
 function SectionTitle({ children }) {
   return (
-    <h4 className="text-[10px] font-bold uppercase tracking-[0.34em] text-brassLight">{children}</h4>
+    <h4 className="text-[11px] font-bold uppercase tracking-[0.34em] text-brassLight">{children}</h4>
   );
 }
 
@@ -42,7 +42,7 @@ function GlassLink({ href, children }) {
   return (
     <Link
       href={href}
-      className="group flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-[13px] font-medium text-cream/80 transition-all hover:border-brass/45 hover:bg-white/[0.12] hover:text-cream"
+      className="group flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-[13.5px] font-medium text-cream/80 transition-all hover:border-brass/45 hover:bg-white/[0.12] hover:text-cream"
     >
       <span>{children}</span>
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="shrink-0 text-brassLight opacity-60 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -81,7 +81,7 @@ export default function Footer() {
           <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <Logo />
-              <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-cream/65">
+              <p className="mt-4 max-w-md text-[14px] leading-relaxed text-cream/65">
                 Plot purchase, loan assistance, turnkey construction and property dealing —
                 Sri Ganganagar’s trusted firm.
               </p>

@@ -19,20 +19,16 @@ export async function PUT(req) {
   const db = await readDB();
   const allowed = [
     'firmName', 'email', 'whatsappPrimary', 'whatsappSecondary', 'phoneSudhir',
-    'phoneKuldeep', 'gstin', 'address', 'lat', 'lng', 'downloadBase', 'adminPassword',
+    'phoneKuldeep', 'gstin', 'address', 'lat', 'lng', 'adminPassword',
   ];
   allowed.forEach((k) => {
     if (body[k] !== undefined && body[k] !== '') {
-      db.settings[k] = k === 'lat' || k === 'lng' || k === 'downloadBase' ? parseFloat(body[k]) : body[k];
+      db.settings[k] = k === 'lat' || k === 'lng' ? parseFloat(body[k]) : body[k];
     }
   });
-  if (body.downloadBase !== undefined) {
-    db.settings.downloadBase = parseFloat(body.downloadBase) || 0;
-    db.downloads.count = Math.max(0, parseInt(body.downloadBase, 10) || 0);
-  }
-  if (body.downloadsCount !== undefined) {
-    db.downloads.count = Math.max(0, parseInt(body.downloadsCount, 10) || 0);
-  }
+  /* NOTE: the app-install count is intentionally NOT editable here.
+     It starts at 0 and only increases when a real device installs the
+     app (see app/api/downloads) — no fake/base numbers. */
   await writeDB(db);
   return NextResponse.json({ ok: true, settings: publicSettings(db) });
 }
