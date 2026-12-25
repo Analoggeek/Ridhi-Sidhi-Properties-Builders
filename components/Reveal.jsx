@@ -83,24 +83,24 @@ export function SectionHeading({ eyebrow, title, sub, center = true, light = fal
   return (
     <div className={`${center ? 'mx-auto text-center' : ''} max-w-3xl`}>
       <Reveal>
-        <p className={`text-[11px] font-bold uppercase tracking-[0.42em] ${light ? 'text-brassLight' : 'text-brass'}`}>
+        <p className={`text-[12px] font-bold uppercase tracking-[0.42em] ${light ? 'text-brassLight' : 'text-brass'}`}>
           {eyebrow}
         </p>
       </Reveal>
       {typeof title === 'string' ? (
-        <h2 className={`mt-4 font-display text-[1.85rem] font-semibold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl ${light ? 'text-cream' : 'text-ink'}`}>
+        <h2 className={`mt-4 font-display text-[2rem] font-semibold leading-[1.08] tracking-tight sm:text-[2.7rem] lg:text-[3.3rem] ${light ? 'text-cream' : 'text-ink'}`}>
           <WordReveal text={title} />
         </h2>
       ) : (
         <Reveal delay={0.08}>
-          <h2 className={`mt-4 font-display text-[1.85rem] font-semibold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl ${light ? 'text-cream' : 'text-ink'}`}>
+          <h2 className={`mt-4 font-display text-[2rem] font-semibold leading-[1.08] tracking-tight sm:text-[2.7rem] lg:text-[3.3rem] ${light ? 'text-cream' : 'text-ink'}`}>
             {title}
           </h2>
         </Reveal>
       )}
       {sub && (
         <Reveal delay={0.16}>
-          <p className={`mt-4 text-[14px] leading-relaxed sm:mt-5 sm:text-[15.5px] ${light ? 'text-cream/70' : 'text-ink/70'}`}>{sub}</p>
+          <p className={`mt-4 max-w-2xl text-[15px] leading-relaxed sm:mt-5 sm:text-base lg:text-[17px] lg:leading-[1.7] ${center ? 'mx-auto' : ''} ${light ? 'text-cream/70' : 'text-ink/70'}`}>{sub}</p>
         </Reveal>
       )}
     </div>

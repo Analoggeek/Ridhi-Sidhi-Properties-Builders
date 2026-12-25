@@ -27,7 +27,7 @@ export default async function ProjectsPage() {
             <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brassLight">Our Projects</p>
           </Reveal>
           <Reveal delay={0.08}>
-            <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.5rem, 6vw, 4.6rem)] font-semibold leading-[1.03]">
+            <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.6rem, 5.6vw, 5rem)] font-semibold leading-[1.03]">
               What we are building. <span className="text-brass">What we have built.</span>
             </h1>
           </Reveal>
@@ -57,7 +57,7 @@ export default async function ProjectsPage() {
       </section>
 
       {/* Projects grid — live from the admin panel */}
-      <section className="px-5 py-16 sm:py-24 lg:px-8">
+      <section className="px-5 py-16 sm:py-20 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Portfolio"
@@ -71,7 +71,7 @@ export default async function ProjectsPage() {
               <div className="flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
                 <div>
                   <h3 className="font-display text-[1.55rem] font-semibold">More projects — coming soon</h3>
-                  <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-ink/68">
+                  <p className="mt-2 max-w-xl text-[15.5px] leading-relaxed text-ink/68">
                     The live projects map is ready to integrate — share your site data (Google Maps / Mapbox)
                     and your live sites will appear right here on the map.
                   </p>
@@ -84,7 +84,7 @@ export default async function ProjectsPage() {
       </section>
 
       {/* Live projects map */}
-      <section className="bg-[#efe6d2] px-5 py-16 sm:py-24 lg:px-8">
+      <section className="bg-[#efe6d2] px-5 py-16 sm:py-20 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="Live Projects Map"

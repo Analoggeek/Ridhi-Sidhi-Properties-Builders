@@ -31,14 +31,14 @@ function Wordmark({ dark }) {
       <img
         src="/brand/logo-full.png"
         alt="Ridhi Sidhi Properties & Builders — Building Your Better Tomorrow"
-        className="h-[52px] w-auto object-contain drop-shadow-[0_2px_10px_rgba(20,50,120,0.18)] sm:h-[60px]"
+        className="h-[54px] w-auto object-contain drop-shadow-[0_2px_10px_rgba(20,50,120,0.18)] sm:h-[62px] lg:h-[68px]"
         draggable="false"
       />
       <div className="leading-tight">
-        <p className={`font-display text-[15px] font-semibold tracking-tight ${dark ? 'text-ink' : 'text-cream'}`}>
+        <p className={`font-display text-[16px] font-semibold tracking-tight lg:text-[18px] ${dark ? 'text-ink' : 'text-cream'}`}>
           Ridhi Sidhi
         </p>
-        <p className={`text-[8.5px] font-bold uppercase tracking-[0.28em] ${dark ? 'text-ink-3' : 'text-cream/70'}`}>
+        <p className={`text-[9px] font-bold uppercase tracking-[0.28em] lg:text-[10px] ${dark ? 'text-ink-3' : 'text-cream/70'}`}>
           Properties & Builders
         </p>
       </div>
@@ -71,17 +71,17 @@ export default function Navbar() {
           dark ? 'border-b border-white/55 bg-white/65 shadow-soft backdrop-blur-2xl' : 'bg-gradient-to-b from-ink/35 to-transparent'
         }`}
       >
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-5 lg:px-8">
+        <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-6 px-5 lg:h-[84px] lg:px-8">
           <Wordmark dark={dark} />
 
-          <nav className="hidden items-center gap-8 lg:flex">
+          <nav className="hidden items-center gap-9 lg:flex xl:gap-11">
             {links.map((l) => {
               const active = pathname === l.href;
               return (
                 <Link
                   key={l.href}
                   href={l.href}
-                  className={`group relative text-[13.5px] font-semibold tracking-wide transition-colors ${linkColor}`}
+                  className={`group relative text-[14.5px] font-semibold tracking-wide transition-colors lg:text-[15px] ${linkColor}`}
                 >
                   {l.label}
                   <span
@@ -95,7 +95,7 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <MagneticButton as={Link} href="/contact" className="btn-brass whitespace-nowrap !px-4 !py-2 text-[11.5px]">
+            <MagneticButton as={Link} href="/contact" className="btn-brass whitespace-nowrap !px-5 !py-2.5 text-[12.5px] lg:text-[13px]">
               Book Free Site Visit
             </MagneticButton>
           </div>

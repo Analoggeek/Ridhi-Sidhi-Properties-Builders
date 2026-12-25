@@ -1,9 +1,11 @@
 'use client';
 
 /* Elevara-style construction HUD over the hero film:
-   left height-ruler with moving marker + dashed line,
-   giant serif LEVEL counter, right-side stat ledger,
-   bottom milestone timeline, "scroll to build" hint.
+   height-ruler with moving marker + dashed line, giant serif LEVEL
+   counter, right-side stat ledger, bottom milestone timeline and the
+   "under construction" status pill.
+   Lives INSIDE the film panel, so it sits perfectly on both the
+   full-bleed mobile film and the desktop panel.
    Reads the shared heroProgress ref via rAF — zero re-renders. */
 
 import { useEffect, useRef } from 'react';
@@ -19,6 +21,20 @@ const MILESTONES = [
   { q: "Q1 ’26", label: 'LANDSCAPE' },
   { q: "Q2 ’26", label: 'HANDOVER' },
 ];
+
+function StatusPill({ className = '' }) {
+  return (
+    <div className={`flex items-center gap-2.5 rounded-full border border-brassLight/35 bg-ink/50 px-4 py-2 backdrop-blur-md ${className}`}>
+      <span className="relative flex h-2 w-2 shrink-0">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brassLight opacity-75" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-brassLight" />
+      </span>
+      <span className="whitespace-nowrap font-mono text-[9px] font-medium tracking-[0.3em] text-cream/90 sm:text-[10px]">
+        UNDER CONSTRUCTION
+      </span>
+    </div>
+  );
+}
 
 export default function HeroHUD() {
   const markerRef = useRef(null);
@@ -63,51 +79,52 @@ export default function HeroHUD() {
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10 select-none">
-      {/* ---- Left height ruler (desktop) ---- */}
-      <div className="absolute left-3 top-16 bottom-28 hidden w-20 sm:block lg:hidden lg:left-6">
+      {/* ---- Left height ruler (tablet+ / desktop panel) ---- */}
+      <div className="absolute bottom-32 left-4 top-32 hidden w-16 md:block lg:bottom-32 lg:left-5 lg:top-8">
         <div className="relative h-full">
           <div className="absolute left-2 top-0 h-full w-px bg-cream/35" />
           {[10, 8, 6, 4, 2, 0].map((m, i) => (
             <div key={m} className="absolute left-2 flex items-center gap-2" style={{ top: `${(i / 5) * 100}%` }}>
               <div className={`h-px ${m % 4 === 0 ? 'w-4 bg-cream/55' : 'w-2.5 bg-cream/35'}`} />
-              <span className="-translate-y-1/2 font-mono text-[8.5px] tracking-[0.18em] text-cream/60">{m}</span>
+              <span className="-translate-y-1/2 font-mono text-[9.5px] tracking-[0.18em] text-cream/60">{m}</span>
             </div>
           ))}
-          {/* moving marker + dashed line */}
+          {/* moving marker + dashed sweep line (widths fixed to the panel,
+              never the viewport — keeps desktop perfectly contained) */}
           <div ref={markerRef} className="absolute left-0 w-full" style={{ top: '100%' }}>
             <div className="h-0 w-0 border-y-[5px] border-l-[8px] border-y-transparent border-l-brassLight drop-shadow-[0_0_6px_rgba(226,196,124,0.8)]" />
           </div>
-          <div ref={dashRef} className="absolute left-4 h-0 border-t border-dashed border-brassLight/80" style={{ top: '100%', width: '34vw' }} />
-          <div ref={heightRef} className="absolute left-[22%] font-mono text-[9px] tracking-[0.22em] text-brassLight" style={{ top: '100%' }}>
+          <div ref={dashRef} className="absolute left-4 h-0 w-40 border-t border-dashed border-brassLight/80 lg:w-44" style={{ top: '100%' }} />
+          <div ref={heightRef} className="absolute left-9 whitespace-nowrap font-mono text-[10px] tracking-[0.22em] text-brassLight" style={{ top: '100%' }}>
             0.0 M
           </div>
-          <p ref={topTagRef} className="absolute -top-6 left-2 whitespace-nowrap font-mono text-[9px] tracking-[0.22em] text-cream/75">
+          <p ref={topTagRef} className="absolute -top-7 left-2 whitespace-nowrap font-mono text-[10px] tracking-[0.22em] text-cream/75">
             G+1 · 0.0 M
           </p>
         </div>
       </div>
 
-      {/* ---- Giant LEVEL number ---- */}
-      <div className="absolute right-4 top-12 text-right sm:right-7 sm:top-14 lg:right-10 lg:hidden">
-        <p className="font-mono text-[9px] tracking-[0.55em] text-cream/70 sm:text-[10px]">LEVEL</p>
+      {/* ---- Giant LEVEL number (top-right of the panel) ---- */}
+      <div className="absolute right-4 top-[5.75rem] text-right sm:right-6 sm:top-24 lg:right-7 lg:top-7">
+        <p className="font-mono text-[10px] tracking-[0.55em] text-cream/70 lg:text-[11px]">LEVEL</p>
         <b
           ref={lvlRef}
-          className="block font-display text-[clamp(4.5rem,12vw,9.5rem)] font-semibold leading-[0.82] text-cream/95 drop-shadow-[0_12px_42px_rgba(10,8,5,0.55)]"
+          className="block font-display text-[clamp(3.4rem,9vw,5.25rem)] font-semibold leading-[0.85] text-cream/95 drop-shadow-[0_12px_42px_rgba(10,8,5,0.55)] lg:text-[4.75rem]"
         >
           0
         </b>
       </div>
 
       {/* ---- Stat ledger (right, under the number) ---- */}
-      <dl className="absolute right-4 top-[calc(6.4rem+11vw)] space-y-3.5 text-right sm:right-7 sm:top-[calc(8.5rem+9vw)] lg:right-10 lg:top-[calc(11rem+6vw)] lg:hidden">
+      <dl className="absolute right-4 top-[11rem] space-y-3 text-right sm:right-6 sm:top-[12rem] lg:right-7 lg:top-[10.75rem] lg:space-y-4">
         {[
           { k: 'BRICKS LAID', r: bricksRef, u: '' },
           { k: 'CEMENT POURED', r: cementRef, u: ' M³' },
           { k: 'STEEL PLACED', r: steelRef, u: ' T' },
         ].map((s) => (
           <div key={s.k}>
-            <dt className="font-mono text-[8px] tracking-[0.32em] text-cream/60 sm:text-[9px]">{s.k}</dt>
-            <dd className="font-display text-[22px] font-medium leading-tight text-cream/95 sm:text-[27px]">
+            <dt className="font-mono text-[8.5px] tracking-[0.32em] text-cream/60 sm:text-[9.5px]">{s.k}</dt>
+            <dd className="font-display text-[21px] font-medium leading-tight text-cream/95 sm:text-2xl lg:text-[26px]">
               <span ref={s.r}>0</span>
               <span className="text-[13px] font-normal text-cream/70 sm:text-[15px]">{s.u}</span>
             </dd>
@@ -115,33 +132,29 @@ export default function HeroHUD() {
         ))}
       </dl>
 
-      {/* ---- Milestone timeline (bottom) ---- */}
-      <ol className="hud-timeline absolute inset-x-0 bottom-0 flex items-end justify-between gap-1 border-t border-cream/15 bg-gradient-to-t from-ink/45 to-transparent px-3 pb-2.5 pt-2 sm:px-6 sm:pb-3">
+      {/* ---- Status pill : mobile/tablet top-left under the navbar,
+              desktop bottom-left inside the panel (above the timeline) ---- */}
+      <StatusPill className="absolute left-4 top-[5.75rem] sm:left-6 sm:top-24 lg:hidden" />
+      <StatusPill className="absolute bottom-28 left-5 hidden lg:flex" />
+
+      {/* ---- Milestone timeline (panel bottom) ----
+          Full labels on the wide mobile/tablet film; on the narrow
+          desktop panel only the quarter labels show, so nothing wraps. */}
+      <ol className="hud-timeline absolute inset-x-0 bottom-0 flex items-end justify-between gap-1 border-t border-cream/15 bg-gradient-to-t from-ink/50 via-ink/35 to-transparent px-3 pb-[calc(0.7rem+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-[2px] sm:px-5 lg:pb-3.5 lg:rounded-b-[1.75rem]">
         {MILESTONES.map((m, i) => (
           <li
             key={m.label}
             ref={(el) => { itemsRef.current[i] = el; }}
-            className="flex min-w-0 flex-1 flex-col items-center gap-1"
+            className="flex min-w-0 flex-1 flex-col items-center gap-1.5"
           >
             <i className="hud-dot" />
-            <span className="font-mono text-[7.5px] tracking-[0.14em] text-cream/55 sm:text-[8.5px]">{m.q}</span>
-            <span className="w-full truncate text-center font-mono text-[7px] font-bold tracking-[0.12em] text-cream/85 sm:text-[9px] sm:tracking-[0.22em]">
+            <span className="font-mono text-[8px] tracking-[0.14em] text-cream/55 sm:text-[9.5px]">{m.q}</span>
+            <span className="hidden w-full truncate text-center font-mono text-[8px] font-bold tracking-[0.2em] text-cream/85 min-[560px]:block sm:text-[9.5px] lg:hidden">
               {m.label}
             </span>
           </li>
         ))}
       </ol>
-
-      {/* ---- Under-construction status pill ---- */}
-      <div className="absolute bottom-[calc(3.4rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2">
-        <div className="flex items-center gap-2.5 rounded-full border border-brassLight/30 bg-ink/45 px-4 py-2 backdrop-blur-md">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brassLight opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-brassLight" />
-          </span>
-          <span className="font-mono text-[9px] tracking-[0.3em] text-cream/85">UNDER CONSTRUCTION</span>
-        </div>
-      </div>
     </div>
   );
 }

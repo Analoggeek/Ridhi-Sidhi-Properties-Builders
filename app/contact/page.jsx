@@ -37,7 +37,7 @@ export default function ContactPage() {
             <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-brassLight">Contact Us</p>
           </Reveal>
           <Reveal delay={0.08}>
-            <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.5rem, 6vw, 4.4rem)] font-semibold leading-[1.03]">
+            <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.6rem, 5.6vw, 5rem)] font-semibold leading-[1.03]">
               One click. <span className="text-brass">The conversation starts.</span>
             </h1>
           </Reveal>

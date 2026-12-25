@@ -68,9 +68,9 @@ function ProjectCard({ p, i }) {
               </span>
               {p.size && <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-ink/50">{p.size}</span>}
             </div>
-            <h2 className="mt-4 font-display text-[1.55rem] font-semibold leading-snug">{p.title}</h2>
+            <h2 className="mt-4 font-display text-[1.65rem] font-semibold leading-snug">{p.title}</h2>
             <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.16em] text-brass">{p.location}</p>
-            {p.description && <p className="mt-4 text-[14px] leading-relaxed text-ink/68">{p.description}</p>}
+            {p.description && <p className="mt-4 text-[15px] leading-[1.65] text-ink/68">{p.description}</p>}
 
             {(p.features || []).length > 0 && (
               <div className="mt-5 flex flex-wrap gap-2">
@@ -86,7 +86,7 @@ function ProjectCard({ p, i }) {
               href={`https://wa.me/917454077778?text=${encodeURIComponent(`Hello! I would like to know more about "${p.title}".`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn mt-7 w-full border border-ink/15 py-3.5 text-[13px] font-bold text-ink hover:border-brass hover:bg-brass/10"
+              className="btn mt-7 w-full border border-ink/15 py-4 text-[14px] font-bold text-ink hover:border-brass hover:bg-brass/10"
             >
               Enquire Now
             </a>
@@ -113,7 +113,7 @@ export default function ProjectsClient({ initialProjects = [], limit = 0 }) {
   }, []);
 
   return (
-    <div className="mt-14 grid gap-8 lg:grid-cols-3">
+    <div className="mt-10 grid gap-6 sm:mt-12 sm:gap-8 lg:grid-cols-3">
       {projects.map((p, i) => (
         <ProjectCard key={p.id || i} p={p} i={i} />
       ))}
