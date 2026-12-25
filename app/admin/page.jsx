@@ -414,7 +414,8 @@ export default function AdminDashboard() {
             <div className="card-3d p-8">
               <h2 className="font-display text-[1.4rem] font-semibold">Security</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <Field label="New Admin Password" type="password" value={settings.adminPassword || ''} onChange={(v) => setSettings({ ...settings, adminPassword: v })} placeholder="New password" />
+                <Field label="Admin Username" value={settings.adminUsername || ''} onChange={(v) => setSettings({ ...settings, adminUsername: v })} placeholder="sudhir" />
+                <Field label="New Admin Password" type="password" value={settings.adminPassword || ''} onChange={(v) => setSettings({ ...settings, adminPassword: v })} placeholder="Leave blank to keep current password" />
               </div>
               <button type="submit" className="btn-primary mt-7">Save Settings</button>
             </div>
